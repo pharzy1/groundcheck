@@ -1,7 +1,7 @@
 """Milestone 2: run the full pipeline on 5 dev responses and print everything.
 
 Selection rule, fixed before running: the first 3 Summary and the first 2 QA responses of the dev
-split, in eval/split.json order. Not a measurement; 5 responses say nothing about accuracy.
+split, in eval/split.json order. Not a measurement; 5 responses say nothing about accuracy. Runs the Milestone 2 config (BASELINE).
 """
 import json
 import statistics
@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ragtruth import record  # noqa: E402
 
 from groundcheck.llm import LLM, Meter, project_spent  # noqa: E402
-from groundcheck.pipeline import check  # noqa: E402
+from groundcheck.pipeline import BASELINE, check  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,7 +28,7 @@ def main(max_cost=0.50):
     for r in chosen:
         before = meter.cost_usd
         t0 = time.monotonic()
-        rep = check(r["answer"], r["sources"], llm=llm)
+        rep = check(r["answer"], r["sources"], llm=llm, config=BASELINE)
         d = rep.to_dict()
         d.update(record_id=r["id"], task=r["task"], generator=r["model"], gold=r["gold"],
                  wall_s=round(time.monotonic() - t0, 2), cost_usd=round(meter.cost_usd - before, 6),
@@ -51,9 +51,9 @@ def show(d):
     for g in d["gold"]:
         print(f"   gold [{g['start']}:{g['end']}] {g['label_type']}: {g['text'][:110]!r}")
     for i, c in enumerate(d["claims"], 1):
-        overlaps = any(c["answer_start"] < g["end"] and g["start"] < c["answer_end"] for g in d["gold"])
+        overlaps = any(a < g["end"] and g["start"] < b for a, b in c["spans"] for g in d["gold"])
         flag = "" if c["verdict"] == c["judge_verdict"] else f"  (judge said {c['judge_verdict']})"
-        print(f"\n [{i}] {c['verdict'].upper()}{flag}   answer[{c['answer_start']}:{c['answer_end']}]"
+        print(f"\n [{i}] {c['verdict'].upper()}{flag}   answer{c['spans']}"
               f"{'   <-- overlaps a gold span' if overlaps else ''}")
         print(f"     claim:  {c['claim']}")
         print(f"     reason: {c['reason']}")

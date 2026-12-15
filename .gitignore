@@ -8,3 +8,4 @@ data/
 
 # per-claim outputs quote source passages (CNN/DM, MS MARCO); kept local, regenerated from .cache
 results/m2-examples-*.json
+results/full/

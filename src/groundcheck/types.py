@@ -33,7 +33,8 @@ class Evidence:
 class Failure:
     code: str          # invalid_verdict | not_checkable_not_allowed | no_quotes | unknown_doc |
                        # quote_too_short | quote_not_found | quote_wrong_doc | evidence_too_short |
-                       # evidence_off_topic | unresolved_reference | entity_missing
+                       # evidence_off_topic | unresolved_reference | entity_missing | anchor_not_found |
+                       # anchor_too_far | judge_missing_parts
     message: str
 
 
@@ -42,6 +43,7 @@ class VerifyResult:
     verdict: str                     # final verdict, after verification
     proposed_verdict: str            # what the judge said
     evidence: list[Evidence] = field(default_factory=list)
+    anchors: list[Evidence] = field(default_factory=list)
     failures: list[Failure] = field(default_factory=list)
     checked_entities: list[dict] = field(default_factory=list)  # [{kind, text, found}]
 

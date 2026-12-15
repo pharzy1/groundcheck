@@ -1,4 +1,4 @@
-"""check(answer, sources) -> Report: split -> retrieve -> judge -> verify."""
+"""check(answer, sources) -> Report: split -> (coverage re-split) -> retrieve -> judge -> verify."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
@@ -12,19 +12,36 @@ from .types import Quote, Source, VerifyResult
 from .verify import PRONOUN, verify
 
 
+@dataclass(frozen=True)
+class Config:
+    split_prompt: str = "split-v3"
+    judge_prompt: str = "judge-v3"
+    coverage: bool = True       # re-split uncovered sentences once; report the rest as unchecked
+    acronyms: bool = True       # acronym/demonym name equivalence in the verifier
+    verifier: bool = True       # False = take the judge's verdict as-is (evaluation arm (b) only)
+    top_k: int = TOP_K
+
+
+BASELINE = Config(split_prompt="split-v1", judge_prompt="judge-v1", coverage=False, acronyms=False)
+
+
 @dataclass
 class ClaimResult:
     claim: str
-    answer_start: int
-    answer_end: int
+    spans: list[tuple[int, int]]
     checkable: bool
     verdict: str
     judge_verdict: str
     reason: str
+    missing_parts: list[str]
     evidence: list[dict]
+    anchors: list[dict]
     failures: list[dict]
     checked_entities: list[dict]
     passages: list[dict]
+    added_names: list[str] = field(default_factory=list)
+    forced_checkable: bool = False
+    resplit: bool = False
 
 
 @dataclass
@@ -32,6 +49,7 @@ class Report:
     answer: str
     sources: list[dict]
     claims: list[ClaimResult]
+    unchecked: list[dict]
     dropped_claims: list[dict]
     usage: dict
     config: dict
@@ -47,41 +65,58 @@ def _as_sources(sources) -> list[Source]:
     return [s if isinstance(s, Source) else Source(f"doc{i}", s) for i, s in enumerate(sources)]
 
 
-def check(answer: str, sources, *, model: str = DEFAULT_MODEL, max_cost: float = 1.00,
-          verifier: bool = True, top_k: int = TOP_K, llm: LLM | None = None, run_label: str = "") -> Report:
-    """Check every claim in `answer` against `sources` (list of Source/str, or {id: text}).
-    verifier=False takes the judge's verdict as-is (evaluation arm (b) only)."""
+def check(answer: str, sources, *, config: Config = Config(), model: str = DEFAULT_MODEL, max_cost: float = 1.00,
+          llm: LLM | None = None, run_label: str = "") -> Report:
+    """Check every claim in `answer` against `sources` (list of Source/str, or {id: text})."""
     srcs = _as_sources(sources)
     by_id = {s.id: s for s in srcs}
     llm = llm or LLM(model=model, meter=Meter(max_cost=max_cost, run_label=run_label))
     normalized = {s.id: normalize(s.text) for s in srcs}
     retriever = Retriever(srcs)
 
-    claims, dropped = split_mod.split(answer, llm)
+    claims, dropped = split_mod.split(answer, llm, config.split_prompt)
+    regions = split_mod.uncovered(answer, [sp for c in claims for sp in c.spans])
+    first_pass_uncovered = len(regions)
+    if config.coverage and regions:
+        only = split_mod.uncovered_sentences(answer, regions)
+        more, more_dropped = split_mod.split(answer, llm, config.split_prompt, only=only)
+        seen = {c.text for c in claims}
+        claims += [c for c in more if c.text not in seen]
+        dropped += more_dropped
+        regions = split_mod.uncovered(answer, [sp for c in claims for sp in c.spans])
+    claims.sort(key=lambda c: c.spans[0])
+
     results = []
     for c in claims:
-        passages = retriever.top(c.text, top_k) if c.checkable else []
+        passages = retriever.top(c.text, config.top_k) if c.checkable else []
         if c.checkable:
-            j = judge_mod.judge(c.text, passages, llm)
+            j = judge_mod.judge(c.text, passages, llm, config.judge_prompt)
         else:
-            j = {"verdict": "not_checkable", "quotes": [], "reason": "marked not checkable by the splitter"}
-        quotes = [Quote(q["doc_id"], q["text"]) for q in j["quotes"]]
-        v: VerifyResult = verify(c.text, j["verdict"], quotes, by_id, checkable=c.checkable, _normalized=normalized)
-        verdict = v.verdict if verifier else j["verdict"]
+            j = {"verdict": "not_checkable", "quotes": [], "anchors": [], "missing_parts": [],
+                 "reason": "marked not checkable by the splitter"}
+        v: VerifyResult = verify(
+            c.text, j["verdict"], [Quote(q["doc_id"], q["text"]) for q in j["quotes"]], by_id,
+            checkable=c.checkable, _normalized=normalized, missing_parts=j["missing_parts"],
+            anchors=[Quote(q["doc_id"], q["text"]) for q in j["anchors"]], acronyms=config.acronyms)
         results.append(ClaimResult(
-            claim=c.text, answer_start=c.answer_start, answer_end=c.answer_end, checkable=c.checkable,
-            verdict=verdict, judge_verdict=j["verdict"], reason=j["reason"],
-            evidence=[asdict(e) for e in v.evidence], failures=[asdict(f) for f in v.failures],
+            claim=c.text, spans=c.spans, checkable=c.checkable,
+            verdict=v.verdict if config.verifier else j["verdict"], judge_verdict=j["verdict"], reason=j["reason"],
+            missing_parts=j["missing_parts"], evidence=[asdict(e) for e in v.evidence],
+            anchors=[asdict(e) for e in v.anchors], failures=[asdict(f) for f in v.failures],
             checked_entities=v.checked_entities,
-            passages=[{"doc_id": p.doc_id, "start": p.start, "end": p.end} for p in passages]))
+            passages=[{"doc_id": p.doc_id, "start": p.start, "end": p.end} for p in passages],
+            added_names=c.added_names, forced_checkable=c.forced_checkable, resplit=c.resplit))
 
+    unchecked = [{"start": a, "end": b, "text": answer[a:b]} for a, b in regions]
     counts = {v: sum(r.verdict == v for r in results) for v in ("supported", "contradicted", "unsupported", "not_checkable")}
-    counts["claims"] = len(results)
-    counts["dropped"] = len(dropped)
-    counts["demoted_by_verifier"] = sum(r.judge_verdict != r.verdict for r in results)
-    counts["claims_with_pronoun"] = sum(bool(PRONOUN.search(r.claim)) for r in results)
-    counts["unresolved_reference"] = sum(any(f["code"] == "unresolved_reference" for f in r.failures) for r in results)
+    counts.update(
+        claims=len(results), dropped=len(dropped), unchecked_regions=len(unchecked),
+        uncovered_before_resplit=first_pass_uncovered,
+        demoted_by_verifier=sum(r.judge_verdict != r.verdict for r in results),
+        claims_with_pronoun=sum(bool(PRONOUN.search(r.claim)) for r in results),
+        unresolved_reference=sum(any(f["code"] == "unresolved_reference" for f in r.failures) for r in results),
+        claims_with_added_names=sum(bool(r.added_names) for r in results),
+        forced_checkable=sum(r.forced_checkable for r in results))
     return Report(answer=answer, sources=[{"id": s.id, "chars": len(s.text)} for s in srcs], claims=results,
-                  dropped_claims=dropped, usage=llm.meter.summary(), counts=counts,
-                  config={"model": llm.model, "verifier": verifier, "top_k": top_k,
-                          "split_prompt": split_mod.PROMPT_VERSION, "judge_prompt": judge_mod.PROMPT_VERSION})
+                  unchecked=unchecked, dropped_claims=dropped, usage=llm.meter.summary(), counts=counts,
+                  config={"model": llm.model, **asdict(config)})

@@ -32,7 +32,7 @@ def test_cost_guard_refuses_before_calling(tmp_path, monkeypatch):
     monkeypatch.setattr(L, "USAGE_LOG", tmp_path / "u.jsonl")
     llm = L.LLM(client=_NoCallClient(), meter=L.Meter(max_cost=0.05))
     with pytest.raises(L.CostLimitExceeded, match="run limit"):
-        llm.json(purpose="t", system="s", user="u", schema={"type": "object"}, max_tokens=10)
+        llm.json(purpose="t", version="t", system="s", user="u", schema={"type": "object"}, max_tokens=10)
 
 
 def test_project_cap_reads_usage_log(tmp_path, monkeypatch):
@@ -42,7 +42,7 @@ def test_project_cap_reads_usage_log(tmp_path, monkeypatch):
     monkeypatch.setattr(L, "CACHE_DIR", tmp_path / "c")
     llm = L.LLM(client=_NoCallClient(), meter=L.Meter(max_cost=100))
     with pytest.raises(L.CostLimitExceeded, match="project cap"):
-        llm.json(purpose="t", system="s", user="u", schema={"type": "object"}, max_tokens=10)
+        llm.json(purpose="t", version="t", system="s", user="u", schema={"type": "object"}, max_tokens=10)
 
 
 def test_chunks_cover_source_with_exact_offsets(ex):

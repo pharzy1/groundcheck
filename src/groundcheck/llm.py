@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -67,11 +68,14 @@ class Meter:
     input_tokens: int = 0
     output_tokens: int = 0
     cost_usd: float = 0.0
+    cost_if_uncached_usd: float = 0.0   # what every call of this run would cost without the cache
+    reserved_usd: float = 0.0           # worst case of calls in flight (parallel runs)
     latencies: list[float] = field(default_factory=list)
 
     def summary(self) -> dict:
         return {"calls": self.calls, "cached_calls": self.cached_calls, "input_tokens": self.input_tokens,
                 "output_tokens": self.output_tokens, "cost_usd": round(self.cost_usd, 6),
+                "cost_if_uncached_usd": round(self.cost_if_uncached_usd, 6),
                 "project_total_usd": round(project_spent(), 6), "project_cap_usd": PROJECT_CAP_USD}
 
 
@@ -81,68 +85,80 @@ class LLM:
         self.meter = meter or Meter()
         self._client = client
         self.cache = cache
+        self._lock = threading.Lock()
 
     @property
     def client(self):
         if self._client is None:
             import anthropic
-            self._client = anthropic.Anthropic()
+            self._client = anthropic.Anthropic(max_retries=6)
         return self._client
 
-    def json(self, *, purpose: str, system: str, user: str, schema: dict, max_tokens: int,
+    def json(self, *, purpose: str, version: str, system: str, user: str, schema: dict, max_tokens: int,
              effort: str = "low", thinking: str = "disabled") -> dict:
-        """One call with a JSON-schema output. Returns {"data", "usage", "cached", "latency_s"}."""
+        """One call with a JSON-schema output. Returns {"data", "usage", "cached", "latency_s"}.
+        `version` (the prompt version) is part of the cache key."""
         params = {
             "model": self.model, "max_tokens": max_tokens, "system": system,
             "messages": [{"role": "user", "content": user}],
             "thinking": {"type": thinking},
             "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": schema}},
         }
-        key = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()
+        key = hashlib.sha256(json.dumps({"prompt_version": version, **params}, sort_keys=True).encode()).hexdigest()
         path = CACHE_DIR / key[:2] / f"{key}.json"
         if self.cache and path.exists():
             rec = json.loads(path.read_text())
-            self.meter.cached_calls += 1
-            self._log(purpose, rec["usage"], cost=0.0, cached=True)
+            with self._lock:
+                self.meter.cached_calls += 1
+                self.meter.cost_if_uncached_usd += price(self.model, rec["usage"]["input_tokens"], rec["usage"]["output_tokens"])
+                self._log(purpose, version, rec["usage"], cost=0.0, cached=True)
             return {"data": rec["data"], "usage": rec["usage"], "cached": True, "latency_s": rec["latency_s"]}
 
         n_in = self.client.messages.count_tokens(
             model=self.model, system=system, messages=params["messages"],
             thinking=params["thinking"], output_config=params["output_config"]).input_tokens
         worst = price(self.model, n_in, max_tokens)
-        spent = project_spent()
-        if self.meter.cost_usd + worst > self.meter.max_cost:
-            raise CostLimitExceeded(f"run limit ${self.meter.max_cost:.2f}: spent ${self.meter.cost_usd:.4f}, "
-                                    f"next call could cost ${worst:.4f}")
-        if spent + worst > PROJECT_CAP_USD:
-            raise CostLimitExceeded(f"project cap ${PROJECT_CAP_USD:.2f}: spent ${spent:.4f}, next call could cost ${worst:.4f}")
-
-        t0 = time.monotonic()
-        resp = self.client.messages.create(**params)
-        latency = time.monotonic() - t0
-        if resp.stop_reason != "end_turn":
-            raise RuntimeError(f"{purpose}: stop_reason={resp.stop_reason}")
-        text = next(b.text for b in resp.content if b.type == "text")
+        with self._lock:
+            spent = project_spent()
+            if self.meter.cost_usd + self.meter.reserved_usd + worst > self.meter.max_cost:
+                raise CostLimitExceeded(f"run limit ${self.meter.max_cost:.2f}: spent ${self.meter.cost_usd:.4f}, "
+                                        f"next call could cost ${worst:.4f}")
+            if spent + self.meter.reserved_usd + worst > PROJECT_CAP_USD:
+                raise CostLimitExceeded(f"project cap ${PROJECT_CAP_USD:.2f}: spent ${spent:.4f}, next call could cost ${worst:.4f}")
+            self.meter.reserved_usd += worst
+        try:
+            t0 = time.monotonic()
+            resp = self.client.messages.create(**params)
+            latency = time.monotonic() - t0
+        finally:
+            with self._lock:
+                self.meter.reserved_usd -= worst
         u = resp.usage
         usage = {"input_tokens": u.input_tokens, "output_tokens": u.output_tokens,
                  "cache_read_input_tokens": u.cache_read_input_tokens or 0,
                  "cache_creation_input_tokens": u.cache_creation_input_tokens or 0}
         cost = price(self.model, usage["input_tokens"], usage["output_tokens"],
                      usage["cache_read_input_tokens"], usage["cache_creation_input_tokens"])
+        with self._lock:
+            self.meter.calls += 1
+            self.meter.input_tokens += usage["input_tokens"]
+            self.meter.output_tokens += usage["output_tokens"]
+            self.meter.cost_usd += cost
+            self.meter.cost_if_uncached_usd += cost
+            self.meter.latencies.append(latency)
+            self._log(purpose, version, usage, cost=cost, cached=False, latency=latency)
+        if resp.stop_reason != "end_turn":
+            raise RuntimeError(f"{purpose}: stop_reason={resp.stop_reason}")
+        text = next(b.text for b in resp.content if b.type == "text")
         data = json.loads(text)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"data": data, "usage": usage, "latency_s": latency, "model": self.model}))
-        self.meter.calls += 1
-        self.meter.input_tokens += usage["input_tokens"]
-        self.meter.output_tokens += usage["output_tokens"]
-        self.meter.cost_usd += cost
-        self.meter.latencies.append(latency)
-        self._log(purpose, usage, cost=cost, cached=False, latency=latency)
+        path.write_text(json.dumps({"data": data, "usage": usage, "latency_s": latency, "model": self.model,
+                                    "prompt_version": version}))
         return {"data": data, "usage": usage, "cached": False, "latency_s": latency}
 
-    def _log(self, purpose, usage, cost, cached, latency=None):
+    def _log(self, purpose, version, usage, cost, cached, latency=None):
         USAGE_LOG.parent.mkdir(parents=True, exist_ok=True)
         with USAGE_LOG.open("a") as f:
             f.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "run": self.meter.run_label,
-                                "purpose": purpose, "model": self.model, "cached": cached, **usage,
+                                "purpose": purpose, "prompt_version": version, "model": self.model, "cached": cached, **usage,
                                 "cost_usd": round(cost, 8), "latency_s": None if latency is None else round(latency, 3)}) + "\n")

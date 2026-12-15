@@ -13,7 +13,7 @@ import pytest
 from groundcheck.entities import extract, matches
 from groundcheck.normalize import norm, normalize
 from groundcheck.types import Quote, Source
-from groundcheck.verify import MIN_EVIDENCE_WORDS, MIN_SHARED_CONTENT_WORDS, locate, verify
+from groundcheck.verify import MIN_EVIDENCE_WORDS, MIN_SHARED_CONTENT_WORDS, check_entities, locate, verify
 
 EXCERPTS = json.loads((Path(__file__).parent / "fixtures/ragtruth_excerpts.json").read_text())
 SOURCES = {k: v["text"] for k, v in EXCERPTS.items() if v["field"] == "source"}
@@ -109,6 +109,8 @@ def _swaps():
                 rep = f"{r.text}%" if e.kind == "percent" and r.kind == "number" else r.text
                 (re_,) = [x for x in extract(rep) if x.start == 0] or [None]
                 if re_ is None or matches(re_, src_ents, src_norm):
+                    continue
+                if all(c["found"] for c in check_entities(rep, text)):  # present via acronym/demonym table
                     continue
                 out.append((name, e, rep))
     return out

@@ -1,64 +1,164 @@
-"""Split an answer into atomic, decontextualized claims, each traced to a verbatim span of the answer."""
+"""Split an answer into atomic, decontextualized claims, each traced to verbatim span(s) of the answer.
+
+Prompt versions (the version is part of the LLM cache key):
+  split-v1  Milestone 2 prompt.
+  split-v2  v1 + not_checkable limited to greetings, meta-statements and the author's own opinions;
+            reported statements ("X said Y") are checkable.
+  split-v3  v2 + pronouns replaced only with the answer's own words, no acronym expansion, no added
+            context; claims with different subjects/predicates split; 1-2 minimal answer spans.
+
+Deterministic additions (split-v2+): a claim marked not checkable that reports what someone said is
+made checkable (REPORTED); claims that name something the answer never names are logged
+(added_names). Coverage: answer text no claim span covers can be re-split once; what remains is
+returned as "unchecked".
+"""
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
+from .entities import extract
 from .llm import LLM
+from .normalize import norm
+from .sentences import sentences
 from .verify import locate
 
-PROMPT_VERSION = "split-v1"
-
-SYSTEM = """You split an answer into claims for fact-checking against sources.
+_BASE = """You split an answer into claims for fact-checking against sources.
 
 Rules:
 - One claim per atomic factual statement. A sentence with two facts becomes two claims.
 - Each claim must stand alone: replace pronouns and vague references (he, she, it, they, his, her, its, their, this, the company) with the name or noun phrase the answer itself uses for them. Use only words from the answer; never add facts, names or numbers that are not in the answer.
 - Keep every number, date, amount and name exactly as the answer writes them.
 - answer_span: copy, character for character, the shortest contiguous part of the answer that states the claim (usually a sentence or clause). It must appear verbatim in the answer.
-- checkable: false only for statements that cannot be checked against sources at all: opinions, advice, greetings, statements about the answer itself ("Here is a summary"). Everything factual is checkable, even if you doubt the sources cover it.
+{checkable}
 - Cover every factual statement in the answer."""
 
-SCHEMA = {
-    "type": "object",
-    "properties": {
-        "claims": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "claim": {"type": "string"},
-                    "answer_span": {"type": "string"},
-                    "checkable": {"type": "boolean"},
-                },
-                "required": ["claim", "answer_span", "checkable"],
-                "additionalProperties": False,
-            },
-        }
-    },
-    "required": ["claims"],
-    "additionalProperties": False,
+_CHECKABLE_V1 = """- checkable: false only for statements that cannot be checked against sources at all: opinions, advice, greetings, statements about the answer itself ("Here is a summary"). Everything factual is checkable, even if you doubt the sources cover it."""
+
+_CHECKABLE_V2 = """- checkable: false only for (a) greetings and sign-offs ("I hope that helps!"), (b) statements about the answer itself ("Here is a summary", "based on the given passages"), (c) the answer author's own hedges or opinions that say nothing about the sources. Everything else is checkable, including advice or instructions the sources give. Reported statements are always checkable: "X said Y", "the attorney stated that ...", "according to the report ..." claim that the source reports that statement."""
+
+_V3 = """You split an answer into claims for fact-checking against sources.
+
+Rules:
+- One claim per atomic factual statement. Split statements with different subjects or different predicates joined by "and", "while", "as", "but" or "whereas" into separate claims: "A father is recovering while his sons remain critical" becomes "A father is recovering" and "The father's sons remain critical".
+- Each claim must stand alone, but change as little as possible:
+  - Replace a pronoun (he, she, it, they, his, her, its, their, him, them) only with the words the answer itself uses for that person or thing elsewhere ("It is banned" -> "The pesticide is banned" if the answer calls it "the pesticide").
+  - Never expand acronyms or abbreviations (keep "EPA" as "EPA").
+  - Never add context, places, product names or qualifiers that are not in that sentence of the answer. For "Click Options in the menu", write "Click Options in the menu", not "In Outlook, click Options in the menu".
+- Keep every number, date, amount and name exactly as the answer writes them. Never add facts, names or numbers that are not in the answer.
+- answer_spans: one or two minimal excerpts of the answer that state this claim, each copied character for character. Use the shortest excerpt that states the fact (a clause, not the whole sentence, when the sentence holds several facts). Use two excerpts only when the claim's words are separated by other text in the answer.
+""" + _CHECKABLE_V2 + """
+- Cover every factual statement in the answer."""
+
+PROMPTS = {
+    "split-v1": _BASE.format(checkable=_CHECKABLE_V1),
+    "split-v2": _BASE.format(checkable=_CHECKABLE_V2),
+    "split-v3": _V3,
 }
+
+_ITEM = {"claim": {"type": "string"}, "checkable": {"type": "boolean"}}
+_SPAN_ONE = {"answer_span": {"type": "string"}}
+_SPAN_MANY = {"answer_spans": {"type": "array", "items": {"type": "string"}}}
+
+
+def _schema(version: str) -> dict:
+    props = {**_ITEM, **(_SPAN_MANY if version == "split-v3" else _SPAN_ONE)}
+    return {"type": "object", "additionalProperties": False, "required": ["claims"],
+            "properties": {"claims": {"type": "array", "items": {
+                "type": "object", "properties": props, "required": list(props), "additionalProperties": False}}}}
+
+
+REPORTED = re.compile(r"\b(?:said|says|stated|states|told|tells|according to|reported|reports|announced|"
+                      r"claimed|claims|confirmed|added|explained|wrote|testified|alleged|warned)\b", re.I)
+MAX_SPANS = 2
 
 
 @dataclass
 class Claim:
     text: str
-    answer_start: int
-    answer_end: int
+    spans: list[tuple[int, int]]
     checkable: bool
+    added_names: list[str] = field(default_factory=list)
+    forced_checkable: bool = False
+    resplit: bool = False
 
 
-def split(answer: str, llm: LLM) -> tuple[list[Claim], list[dict]]:
-    """Returns (claims, dropped). A claim whose answer_span is not found in the answer is dropped
-    and reported, never checked silently."""
-    out = llm.json(purpose="split", system=SYSTEM, user=f"<answer>\n{answer}\n</answer>",
-                   schema=SCHEMA, max_tokens=4000)
+def added_names(claim: str, answer: str) -> list[str]:
+    """Proper nouns in the claim that the answer never uses (case-insensitive token match)."""
+    toks = set(re.findall(r"[\w&'-]+", norm(answer)))
+    toks |= {re.sub(r"'s$", "", t) for t in toks}
+    return [e.text for e in extract(claim) if e.kind == "proper" and e.value not in toks]
+
+
+def _ask(answer: str, llm: LLM, version: str, only: list[str] | None) -> list[dict]:
+    user = f"<answer>\n{answer}\n</answer>"
+    purpose = "split"
+    if only:
+        joined = "\n".join(only)
+        user += (f"\n\n<split_only>\n{joined}\n</split_only>\n\nSplit only the statements in <split_only>. "
+                 "Use the rest of the answer only to resolve references.")
+        purpose = "resplit"
+    out = llm.json(purpose=purpose, version=version, system=PROMPTS[version], user=user,
+                   schema=_schema(version), max_tokens=4000)
+    return out["data"]["claims"]
+
+
+def split(answer: str, llm: LLM, version: str = "split-v1", only: list[str] | None = None) -> tuple[list[Claim], list[dict]]:
+    """Returns (claims, dropped). A claim whose span is not found in the answer is dropped and
+    reported, never checked silently."""
     claims, dropped = [], []
-    for c in out["data"]["claims"]:
-        ev = locate(c["answer_span"], answer) if re.search(r"\w", c["answer_span"]) else None
-        if ev is None:
-            dropped.append({"claim": c["claim"], "answer_span": c["answer_span"], "reason": "answer_span not found in answer"})
+    for c in _ask(answer, llm, version, only):
+        raw = c["answer_spans"][:MAX_SPANS] if "answer_spans" in c else [c["answer_span"]]
+        spans = []
+        for s in raw:
+            ev = locate(s, answer) if re.search(r"\w", s) else None
+            if ev is None:
+                spans = None
+                break
+            spans.append((ev.start, ev.end))
+        if not spans:
+            dropped.append({"claim": c["claim"], "answer_spans": raw, "reason": "answer span not found in answer"})
             continue
-        claims.append(Claim(c["claim"], ev.start, ev.end, bool(c["checkable"])))
+        cl = Claim(c["claim"], sorted(spans), bool(c["checkable"]), resplit=bool(only))
+        if version != "split-v1":
+            cl.added_names = added_names(cl.text, answer)
+            if not cl.checkable and REPORTED.search(cl.text):
+                cl.checkable, cl.forced_checkable = True, True
+        claims.append(cl)
     return claims, dropped
+
+
+# --- coverage -----------------------------------------------------------------------------------
+_LIST_MARKER = re.compile(r"(?m)^[ \t]*(?:\d{1,3}[.)]|[-*•])[ \t]+")
+
+
+def uncovered(answer: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Maximal runs of answer text outside every span that contain a letter or digit. Whitespace,
+    punctuation and list markers ("1.", "-") don't count."""
+    covered = [False] * len(answer)
+    for a, b in spans:
+        for i in range(a, b):
+            covered[i] = True
+    for m in _LIST_MARKER.finditer(answer):
+        for i in range(m.start(), m.end()):
+            covered[i] = True
+    out, i = [], 0
+    while i < len(answer):
+        if covered[i] or not answer[i].isalnum():
+            i += 1
+            continue
+        j = i
+        while j < len(answer) and not covered[j]:
+            j += 1
+        seg = answer[i:j]
+        end = i + len(seg.rstrip())
+        while end > i and not answer[end - 1].isalnum():
+            end -= 1
+        out.append((i, end))
+        i = j
+    return out
+
+
+def uncovered_sentences(answer: str, regions: list[tuple[int, int]]) -> list[str]:
+    sents = sentences(answer)
+    return [answer[a:b] for a, b in sents if any(a < re_ and rs < b for rs, re_ in regions)]

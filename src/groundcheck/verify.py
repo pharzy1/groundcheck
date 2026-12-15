@@ -21,8 +21,18 @@ The judge proposes a verdict plus quotes. Its verdict counts only if the quotes 
           it pins down who or what the evidence must be about. The claim splitter is supposed to
           resolve pronouns; this catches the ones it misses.
 
-  supported      -> check 1, minimum evidence, supported check 2, reference backstop
-  contradicted   -> check 1, minimum evidence, contradicted check 2
+  Anchors (judge-v3): a quote may refer to a name by pronoun or short form ("It's not allowed ...").
+          The judge may add an anchor quote that names it. An anchor must be found verbatim in the
+          same document, inside the same sentence as an evidence quote or the ANCHOR_WINDOW sentences
+          before it (by source offsets); otherwise anchor_too_far. Anchors only supply proper nouns
+          for check 2; they never count as evidence for numbers, dates, minimum length or overlap.
+  Missing parts (judge-v2+): the judge lists every part of the claim its quotes don't state. A
+          non-empty list makes "supported" fail (judge_missing_parts).
+  Name equivalence: a multi-word name matches its 3+ letter acronym and vice versa, and a small
+          demonym table applies (entities.equivalent_names); acronyms=False turns this off.
+
+  supported      -> check 1, anchors, missing parts, minimum evidence, supported check 2, reference backstop
+  contradicted   -> check 1, anchors, minimum evidence, contradicted check 2
   not_checkable  -> allowed only when the claim was marked checkable=False upstream (opinion, advice,
                     meta-statement); otherwise the claim is checkable and becomes unsupported
   unsupported    -> stays unsupported (no evidence needed)
@@ -37,10 +47,12 @@ from __future__ import annotations
 
 import re
 
-from .entities import extract, matches
+from .entities import equivalent_names, extract, matches
 from .normalize import Normalized, normalize
+from .sentences import index_of, sentences
 from .types import VERDICTS, Evidence, Failure, Quote, Source, VerifyResult
 
+ANCHOR_WINDOW = 2              # anchor may sit in the evidence quote's sentence or this many before
 MIN_QUOTE_WORDS = 3            # per quote
 MIN_EVIDENCE_WORDS = 4         # all located quotes together
 MIN_SHARED_CONTENT_WORDS = 1   # content words shared by claim and evidence (0 if the claim has none)
@@ -93,20 +105,49 @@ def locate(quote: str, source: Source | Normalized | str) -> Evidence | None:
                     text=original[a:b], occurrences=n)
 
 
-def check_entities(claim: str, evidence_text: str, kinds: set[str] | None = None) -> list[dict]:
-    """For each entity in the claim (optionally only some kinds): is it in the evidence text?"""
+def locate_all(quote: str, doc: Normalized) -> list[tuple[int, int]]:
+    """Every occurrence of `quote` (after normalization) in a normalized source, as original offsets."""
+    q = normalize(quote).text
+    out, i = [], doc.text.find(q) if q else -1
+    while i >= 0:
+        out.append(doc.span(i, i + len(q)))
+        i = doc.text.find(q, i + 1)
+    return out
+
+
+def check_entities(claim: str, evidence_text: str, kinds: set[str] | None = None, anchor_text: str = "",
+                   acronyms: bool = True) -> list[dict]:
+    """For each entity in the claim (optionally only some kinds): is it in the evidence text?
+    Proper nouns may also come from anchor_text, or (acronyms=True) through a name equivalence."""
     span_entities = extract(evidence_text)
     span_norm = normalize(evidence_text).text
+    names_text = evidence_text + (" … " + anchor_text if anchor_text else "")
+    names_norm = normalize(names_text).text
+    claim_entities = extract(claim)
+    equiv = equivalent_names(claim, claim_entities, names_text) if acronyms else set()
     out = []
-    for e in extract(claim):
+    for i, e in enumerate(claim_entities):
         if kinds is not None and e.kind not in kinds:
             continue
-        out.append({"kind": e.kind, "text": e.text, "found": matches(e, span_entities, span_norm)})
+        if e.kind == "proper":
+            if matches(e, span_entities, span_norm):
+                via = "evidence"
+            elif anchor_text and matches(e, [], names_norm):
+                via = "anchor"
+            elif i in equiv:
+                via = "equivalence"
+            else:
+                via = None
+        else:
+            via = "evidence" if matches(e, span_entities, span_norm) else None
+        out.append({"kind": e.kind, "text": e.text, "found": via is not None, "via": via})
     return out
 
 
 def verify(claim: str, proposed_verdict: str, quotes: list[Quote], sources: dict[str, Source],
-           checkable: bool = True, _normalized: dict[str, Normalized] | None = None) -> VerifyResult:
+           checkable: bool = True, _normalized: dict[str, Normalized] | None = None,
+           missing_parts: list[str] | None = None, anchors: list[Quote] | None = None,
+           acronyms: bool = True) -> VerifyResult:
     res = VerifyResult(verdict="unsupported", proposed_verdict=proposed_verdict)
     if proposed_verdict not in VERDICTS:
         res.failures.append(Failure("invalid_verdict", f"judge returned {proposed_verdict!r}"))
@@ -152,6 +193,37 @@ def verify(claim: str, proposed_verdict: str, quotes: list[Quote], sources: dict
     if res.failures:
         return res
 
+    # anchors
+    anchor_texts = []
+    for a in anchors or []:
+        src = sources.get(a.doc_id)
+        if src is None:
+            res.failures.append(Failure("unknown_doc", f"anchor cites unknown document {a.doc_id!r}"))
+            continue
+        hits = locate_all(a.text, cache[a.doc_id] if a.doc_id in cache else cache.setdefault(a.doc_id, normalize(src.text)))
+        if not hits:
+            res.failures.append(Failure("anchor_not_found", f"anchor not found in {a.doc_id}: {a.text!r}"))
+            continue
+        sents = sentences(src.text)
+        allowed = []
+        for ev in res.evidence:
+            if ev.doc_id == a.doc_id:
+                allowed.append((index_of(sents, ev.start) - ANCHOR_WINDOW, index_of(sents, ev.end - 1)))
+        ok = [(s, e) for s, e in hits
+              if any(lo <= index_of(sents, s) and index_of(sents, e - 1) <= hi for lo, hi in allowed)]
+        if not ok:
+            res.failures.append(Failure("anchor_too_far",
+                                        f"anchor {a.text!r} is not within {ANCHOR_WINDOW} sentences before an evidence quote"))
+            continue
+        s, e = ok[0]
+        res.anchors.append(Evidence(a.doc_id, s, e, src.text[s:e], len(hits)))
+        anchor_texts.append(src.text[s:e])
+
+    # missing parts
+    if proposed_verdict == "supported" and missing_parts:
+        res.failures.append(Failure("judge_missing_parts",
+                                    "judge says the quotes don't state: " + "; ".join(repr(m) for m in missing_parts)))
+
     # minimum evidence
     joined = " … ".join(e.text for e in res.evidence)
     n_words = len(re.findall(r"\w+", joined))
@@ -177,7 +249,7 @@ def verify(claim: str, proposed_verdict: str, quotes: list[Quote], sources: dict
 
     # check 2
     kinds = None if proposed_verdict == "supported" else {"proper"}
-    res.checked_entities = check_entities(claim, joined, kinds)
+    res.checked_entities = check_entities(claim, joined, kinds, anchor_text=" … ".join(anchor_texts), acronyms=acronyms)
     for ce in res.checked_entities:
         if not ce["found"]:
             res.failures.append(Failure("entity_missing",

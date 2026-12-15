@@ -241,3 +241,94 @@ def matches(claim_e: Entity, span_entities: list[Entity], span_text_norm: str) -
         if k == s.kind == "decade" and v == s.value:
             return True
     return False
+
+
+# --- name equivalence: acronyms and demonyms -------------------------------------------------------
+# A multi-word capitalized name matches its initials ("Environmental Protection Agency" = "EPA"),
+# with a leading country prefix optional ("U.S. Environmental Protection Agency" = "EPA" or "USEPA"),
+# and lowercase connectors skipped ("Institute for Health Metrics and Evaluation" = "IHME").
+# The reverse holds too: an acronym in the claim matches a spelled-out name in the evidence.
+# Only acronyms of 3+ letters written in capitals count; "Gordon Getty" never matches "GG".
+CONNECTORS = {"of", "and", "for", "the", "&", "on", "de", "du", "la"}
+COUNTRY_PREFIX = {"us", "u.s", "uk", "u.k", "un", "u.n", "eu", "e.u"}
+# The only demonym equivalences used. Each line is one group; any member matches any other.
+DEMONYMS = [
+    {"britain", "british", "briton", "britons"},
+    {"america", "american", "americans"},
+    {"australia", "australian", "australians"},
+    {"china", "chinese"},
+    {"france", "french"},
+    {"germany", "german", "germans"},
+    {"indonesia", "indonesian", "indonesians"},
+    {"israel", "israeli", "israelis"},
+    {"japan", "japanese"},
+    {"spain", "spanish"},
+]
+_TOKEN = re.compile(r"[A-Za-z][\w.'’&-]*")
+
+
+def _key(tok: str) -> str:
+    return re.sub(r"['’]s$", "", tok).strip(".").casefold()
+
+
+def name_runs(text: str) -> list[tuple[int, int, list[str]]]:
+    """Runs of 2+ capitalized words, connectors allowed inside: [(start, end, capitalized words)]."""
+    runs, cur, pend = [], [], []
+    for m in _TOKEN.finditer(text):
+        w = m.group(0)
+        last = (pend or cur)[-1] if cur else None
+        gap = text[last.end():m.start()] if last else ""
+        if cur and (len(gap) > 1 or (gap and not gap.isspace())):  # punctuation between: run ends
+            runs.append(cur); cur, pend = [], []
+        if w[0].isupper():
+            cur += pend + [m]; pend = []
+        elif cur and w.casefold() in CONNECTORS:
+            pend.append(m)
+        else:
+            runs.append(cur); cur, pend = [], []
+    runs.append(cur)
+    out = []
+    for r in runs:
+        while r and _key(r[0].group(0)) in COMMON:  # sentence-initial "The", "However", ...
+            r = r[1:]
+        while r and not r[0].group(0)[0].isupper():
+            r = r[1:]
+        caps = [m for m in r if m.group(0)[0].isupper()]
+        if len(caps) >= 2:
+            out.append((r[0].start(), r[-1].end(), [m.group(0) for m in caps]))
+    return out
+
+
+ACRONYM = re.compile(r"[A-Z](?:\.?[A-Z]){2,5}s?")   # 3 to 6 capitals, dots allowed: EPA, U.S.A., NGOs
+MIN_ACRONYM = 3   # 2-letter initials ("GG", "AG", "UN") are too ambiguous to equate with a name
+
+
+def initials(words: list[str]) -> set[str]:
+    out = {"".join(_key(w)[0] for w in words)}
+    if _key(words[0]) in COUNTRY_PREFIX and len(words) >= 3:
+        out.add("".join(_key(w)[0] for w in words[1:]))
+        out.add(_key(words[0]).replace(".", "") + "".join(_key(w)[0] for w in words[1:]))
+    return {x for x in out if len(x) >= MIN_ACRONYM}
+
+
+def equivalent_names(claim: str, claim_entities: list[Entity], evidence_text: str) -> set[int]:
+    """Indexes (into claim_entities) of proper nouns found in the evidence through an acronym or a
+    demonym-table equivalence."""
+    ev_tokens = {_key(m.group(0)).replace(".", "") for m in _TOKEN.finditer(evidence_text)}
+    ev_acronyms = {_key(m.group(0)).replace(".", "").rstrip("s") for m in _TOKEN.finditer(evidence_text)
+                   if ACRONYM.fullmatch(m.group(0).rstrip("."))}
+    ev_initials = {x for _, _, w in name_runs(evidence_text) for x in initials(w)}
+    found = set()
+    for a, b, words in name_runs(claim):
+        if initials(words) & ev_acronyms:
+            found |= {i for i, e in enumerate(claim_entities) if e.kind == "proper" and a <= e.start < b}
+    for i, e in enumerate(claim_entities):
+        if e.kind != "proper":
+            continue
+        t = e.text.rstrip(".")
+        if ACRONYM.fullmatch(t) and _key(t).replace(".", "").rstrip("s") in ev_initials:
+            found.add(i)
+        for g in DEMONYMS:
+            if _key(t) in g and g & ev_tokens:
+                found.add(i)
+    return found
