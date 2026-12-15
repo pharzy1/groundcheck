@@ -1,0 +1,6670 @@
+{
+ "label": "+split-v3",
+ "set": "dev-tune",
+ "config": "+split-v3",
+ "config_values": {
+  "model": "claude-haiku-5-5",
+  "split_prompt": "split-v3",
+  "judge_prompt": "judge-v2",
+  "coverage": true,
+  "acronyms": true,
+  "verifier": true,
+  "top_k": 4
+ },
+ "date": "2026-12-15",
+ "post_hoc": false,
+ "metrics": {
+  "responses": 30,
+  "gold_positive": 10,
+  "tp": 10,
+  "fp": 20,
+  "fn": 0,
+  "tn": 0,
+  "precision": 0.333,
+  "recall": 1.0,
+  "f1": 0.5,
+  "gold_unsupported_claims": 31,
+  "false_supported": 5,
+  "false_supported_rate": 0.161,
+  "judged_claims": 213,
+  "overturned": 96,
+  "overturn_rate": 0.451,
+  "gold_spans": 13,
+  "gold_spans_missed": 0,
+  "missed_by": {
+   "supported_only": 0,
+   "not_checkable": 0,
+   "unchecked": 0,
+   "nothing": 0
+  },
+  "claims": 348,
+  "supported": 114,
+  "not_checkable": 12,
+  "unchecked_regions": 21,
+  "uncovered_before_resplit": 25,
+  "claims_with_added_names": 10,
+  "forced_checkable": 0,
+  "judge_missing_parts": 0,
+  "anchors_used": 0,
+  "anchor_too_far": 0,
+  "quotes": 247,
+  "quotes_mid_sentence": 52,
+  "mid_sentence_rate": 0.211,
+  "failure_codes": {
+   "entity_missing": 133,
+   "evidence_off_topic": 6,
+   "not_checkable_not_allowed": 3,
+   "unresolved_reference": 12
+  },
+  "cost_usd": 0.0531,
+  "cost_if_uncached_usd": 0.09372,
+  "cost_per_1000_claims_usd": 0.2693,
+  "median_call_latency_s": 1.31,
+  "project_total_usd": 0.26285,
+  "wall_s": 73.7
+ },
+ "per_response": [
+  {
+   "id": "53",
+   "task": "Summary",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 5,
+    "contradicted": 0,
+    "unsupported": 9,
+    "not_checkable": 0,
+    "claims": 14,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 5,
+    "claims_with_pronoun": 4,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "In November, a former banker named Rurik Jutting was charged with two counts of murder after police discovered two women's bodies in his upscale Hong Kong apartment.",
+     "spans": [
+      [
+       0,
+       165
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The passages do not state that the crime occurred in November, though they describe the police call as last November and the bodies as buried in November; the claim's timing of the charge is not explicitly stated",
+      "The passages do not state that the apartment was his own, only that he allegedly lived there"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "One victim, Seneng Mujiasih, was found on the floor with cuts to her neck and buttocks.",
+     "spans": [
+      [
+       166,
+       252
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The passages do not state that the woman identified as Seneng Mujiasih had cuts to her neck and buttocks; the cuts are attributed to an unnamed woman in one passage."
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The other victim, Sumarti Ningsih, was found stuffed inside a suitcase on the balcony.",
+     "spans": [
+      [
+       260,
+       338
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Sumarti Ningsih was a 25-year-old mother from Indonesia.",
+     "spans": [
+      [
+       340,
+       385
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Sumarti Ningsih had been visiting Hong Kong as a tourist.",
+     "spans": [
+      [
+       386,
+       426
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Sumarti Ningsih was due to fly back to Jakarta the day after her body was found.",
+     "spans": [
+      [
+       431,
+       494
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Seneng Mujiasih was from Indonesia.",
+     "spans": [
+      [
+       496,
+       526
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Seneng Mujiasih had recently worked as a domestic worker in Hong Kong.",
+     "spans": [
+      [
+       527,
+       580
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "recently"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Seneng Mujiasih had overstayed her visa.",
+     "spans": [
+      [
+       581,
+       608
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Rurik Jutting is a 29-year-old British citizen.",
+     "spans": [
+      [
+       610,
+       649
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "citizen"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Rurik Jutting was detained at the scene.",
+     "spans": [
+      [
+       650,
+       675
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Rurik Jutting was later charged with two counts of murder.",
+     "spans": [
+      [
+       680,
+       719
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Rurik Jutting's trial was adjourned until May.",
+     "spans": [
+      [
+       721,
+       754
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The trial was adjourned to allow for the analysis of over 200 pieces of forensic and DNA evidence.",
+     "spans": [
+      [
+       755,
+       828
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "194",
+   "task": "Summary",
+   "gold_spans": 1,
+   "counts": {
+    "supported": 5,
+    "contradicted": 0,
+    "unsupported": 5,
+    "not_checkable": 0,
+    "claims": 10,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 1,
+    "claims_with_pronoun": 1,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 2,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "A Delaware father and his two sons are recovering from critical illnesses possibly caused by pesticide exposure during a vacation in the U.S. Virgin Islands.",
+     "spans": [
+      [
+       0,
+       157
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The claim says the father and both sons are recovering from critical illnesses; the passage says the father is in stable condition and improving, not critical, so the father's condition as critical is not stated."
+     ],
+     "failures": [],
+     "added_names": [
+      "U.S"
+     ],
+     "gold_overlap": true
+    },
+    {
+     "claim": "The family rented a villa at the Sirenusa resort.",
+     "spans": [
+      [
+       158,
+       206
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The family became sick at the villa and were rushed to the hospital.",
+     "spans": [
+      [
+       208,
+       262
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "rushed to the hospital (passages say paramedics were called to the villa and the mother was treated at a hospital, but not that they were rushed there)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The U.S. Environmental Protection Agency (EPA) has preliminary tested the villa.",
+     "spans": [
+      [
+       264,
+       343
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that the EPA itself tested the villa",
+      "the word 'tested' applied to the villa as the object of the EPA's testing"
+     ],
+     "failures": [],
+     "added_names": [
+      "U.S"
+     ],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The EPA found evidence of the presence of a highly toxic pesticide, methyl bromide, in the villa.",
+     "spans": [
+      [
+       348,
+       422
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "highly"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Methyl bromide is not allowed to be used indoors.",
+     "spans": [
+      [
+       424,
+       471
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Only certified professionals are permitted to use methyl bromide in certain agricultural settings.",
+     "spans": [
+      [
+       477,
+       562
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The EPA is investigating the incident and determining if any regulations or laws were violated.",
+     "spans": [
+      [
+       564,
+       658
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The family's attorney has stated that many questions remain.",
+     "spans": [
+      [
+       660,
+       719
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The family's attorney has stated that the responsible parties will be held accountable.",
+     "spans": [
+      [
+       729,
+       777
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "265",
+   "task": "Summary",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 11,
+    "contradicted": 0,
+    "unsupported": 2,
+    "not_checkable": 0,
+    "claims": 13,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 1,
+    "claims_with_pronoun": 4,
+    "unresolved_reference": 1,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Apple has released a new version of its mobile operating system that includes more diverse emojis.",
+     "spans": [
+      [
+       0,
+       99
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The update features a range of skin tones, including yellow, brown, and black.",
+     "spans": [
+      [
+       101,
+       179
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The update introduces emojis representing same-sex couples kissing with a heart above their heads.",
+     "spans": [
+      [
+       181,
+       275
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The reaction to the new emojis has been mixed.",
+     "spans": [
+      [
+       277,
+       324
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Some people celebrate the inclusivity and recognition of different ethnicities, sexual orientations, and races in the new emojis.",
+     "spans": [
+      [
+       331,
+       436
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Some people have expressed concerns about religious liberty regarding the new emojis.",
+     "spans": [
+      [
+       444,
+       498
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Some people have expressed concerns about the potential influence of the new emojis on children.",
+     "spans": [
+      [
+       503,
+       538
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Redheads are upset about the lack of representation for their hair color in the emojis.",
+     "spans": [
+      [
+       540,
+       643
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Redheads have started a petition for a redheaded emoji.",
+     "spans": [
+      [
+       648,
+       693
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Redheads have started a petition",
+      "supporters of a redheaded emoji have started a petition"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Apple has expanded the flags represented by emojis.",
+     "spans": [
+      [
+       709,
+       759
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The expansion of flag emojis has caused controversy, with Armenians feeling left out.",
+     "spans": [
+      [
+       761,
+       825
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "This update is seen as a step towards embracing diversity.",
+     "spans": [
+      [
+       836,
+       893
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Some people question why it took Apple so long to introduce these changes.",
+     "spans": [
+      [
+       904,
+       970
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "851",
+   "task": "Summary",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 4,
+    "contradicted": 1,
+    "unsupported": 6,
+    "not_checkable": 0,
+    "claims": 11,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 3,
+    "claims_with_pronoun": 1,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "A passenger on an Air Canada flight from Toronto to Atlanta reportedly tried to choke a sleeping passenger, Oliver Minatel, with a cord from his headphones.",
+     "spans": [
+      [
+       0,
+       156
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The claim that the flight was from Toronto to Atlanta is only partly stated: the passages say Atlanta-bound and from Toronto, which together support it, but the attacker's identity as a passenger is not stated as reported by witnesses alone; the passage states the suspect tried to choke Minatel with headphone cord per several witnesses, while the claim says 'reportedly' so this fits"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The suspect was not restrained.",
+     "spans": [
+      [
+       157,
+       193
+      ]
+     ],
+     "verdict": "contradicted",
+     "judge_verdict": "contradicted",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The suspect was met by authorities upon landing.",
+     "spans": [
+      [
+       194,
+       229
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The suspect was taken for medical and mental evaluation.",
+     "spans": [
+      [
+       234,
+       273
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "No federal charges are currently pending.",
+     "spans": [
+      [
+       275,
+       315
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The incident is being reviewed by the US Attorney's Office.",
+     "spans": [
+      [
+       321,
+       379
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "evidence_off_topic"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The victim, Oliver Minatel, is a professional soccer player.",
+     "spans": [
+      [
+       381,
+       422
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The victim is safe.",
+     "spans": [
+      [
+       381,
+       430
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "evidence_off_topic"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The victim is set to play in a game the following day.",
+     "spans": [
+      [
+       435,
+       474
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the following day"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Witnesses, including a nearby passenger, helped to intervene and ensure the safety of those on board.",
+     "spans": [
+      [
+       476,
+       608
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "helped to intervene",
+      "ensure the safety of those on board",
+      "a nearby passenger helped intervene"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Witnesses included members of the soccer team.",
+     "spans": [
+      [
+       520,
+       546
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "1256",
+   "task": "Summary",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 0,
+    "contradicted": 0,
+    "unsupported": 10,
+    "not_checkable": 0,
+    "claims": 10,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 1,
+    "demoted_by_verifier": 7,
+    "claims_with_pronoun": 0,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Actress Penelope Cruz has joined the cast of the upcoming sequel to \"Zoolander.\"",
+     "spans": [
+      [
+       0,
+       80
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Penelope Cruz has joined the cast of the upcoming sequel to \"Zoolander\".",
+     "spans": [
+      [
+       8,
+       80
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The sequel is titled \"Zoolander 2\".",
+     "spans": [
+      [
+       81,
+       95
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The passages refer to the upcoming sequel to the 2001 film but never state its title as \"Zoolander 2\"."
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The sequel to \"Zoolander\" is titled \"Zoolander 2.\"",
+     "spans": [
+      [
+       81,
+       95
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The sequel is titled \"Zoolander 2\"",
+      "The passages refer to the upcoming sequel only as \"Zoolander 2\" in the first line but do not explicitly state the title as the sequel's title beyond that mention"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Ben Stiller stars in \"Zoolander 2\" as male model Derek Zoolander.",
+     "spans": [
+      [
+       96,
+       149
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Zoolander 2 stars Ben Stiller as male model Derek Zoolander.",
+     "spans": [
+      [
+       96,
+       149
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "\"Zoolander 2\" is set for a February 2016 release.",
+     "spans": [
+      [
+       151,
+       195
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "\"Zoolander 2\" features a cameo appearance by Owen Wilson.",
+     "spans": [
+      [
+       200,
+       242
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "cameo appearance",
+      "features"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Ben Stiller and Owen Wilson showed up at Paris Fashion Week.",
+     "spans": [
+      [
+       244,
+       306
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "evidence_off_topic",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Ben Stiller and Owen Wilson showed up at Paris Fashion Week to promote the film.",
+     "spans": [
+      [
+       307,
+       326
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "1391",
+   "task": "Summary",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 5,
+    "contradicted": 0,
+    "unsupported": 9,
+    "not_checkable": 3,
+    "claims": 17,
+    "dropped": 0,
+    "unchecked_regions": 2,
+    "uncovered_before_resplit": 3,
+    "demoted_by_verifier": 4,
+    "claims_with_pronoun": 11,
+    "unresolved_reference": 4,
+    "claims_with_added_names": 1,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Cheryl Rios is a female businesswoman in Texas.",
+     "spans": [
+      [
+       0,
+       45
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Cheryl Rios is female",
+      "Cheryl Rios is in Texas"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Cheryl Rios has sparked controversy by suggesting that Hillary Clinton should not be president because her hormones may make her irrational and prone to starting unnecessary wars.",
+     "spans": [
+      [
+       46,
+       212
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Cheryl Rios is the speaker of the hormone remark about Hillary Clinton",
+      "has sparked controversy"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The argument that Hillary Clinton's hormones make her unfit to be president has been widely criticized.",
+     "spans": [
+      [
+       214,
+       254
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the argument is said to be widely criticized, which is not stated; the passages say only that Rios has taken a lot of flak",
+      "the passages do not say the argument is criticized specifically as an argument about Hillary Clinton's hormones making her unfit"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Many people have pointed out that male leaders have also made poor decisions due to their hormones.",
+     "spans": [
+      [
+       261,
+       348
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Studies have shown that women leaders take fewer unnecessary risks than men.",
+     "spans": [
+      [
+       350,
+       434
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "There are many examples of male politicians who have engaged in inappropriate behavior due to their hormones.",
+     "spans": [
+      [
+       440,
+       548
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Some people still argue that a woman's hormones are a legitimate concern when it comes to leadership.",
+     "spans": [
+      [
+       564,
+       664
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Some people argue that a woman's hormones are a legitimate concern when it comes to leadership.",
+     "spans": [
+      [
+       564,
+       664
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Time magazine suggested that Hillary Clinton's postmenopausal status makes her \"biologically primed\" to lead.",
+     "spans": [
+      [
+       666,
+       772
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Time magazine suggested that Clinton's postmenopausal status makes her \"biologically primed\" to lead.",
+     "spans": [
+      [
+       671,
+       772
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The perspective that a woman's hormones are a legitimate concern in leadership ignores the fact that women face significant bias in the workplace.",
+     "spans": [
+      [
+       783,
+       866
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that the hormone perspective ignores the workplace bias (the passages describe the bias but do not say the hormone view ignores it)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Women face significant bias in the workplace and are often viewed as less capable than men.",
+     "spans": [
+      [
+       822,
+       912
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Women are often viewed as less capable than men.",
+     "spans": [
+      [
+       871,
+       912
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "This bias can limit women's potential and prevent them from achieving their goals, including becoming president.",
+     "spans": [
+      [
+       914,
+       1025
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "prevent them from achieving their goals",
+      "the claim that the bias limits women's potential specifically by preventing them from becoming president is not stated; the passages only quote one person's view that a female shouldn't be president"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "It is important to recognize and challenge our own biases.",
+     "spans": [
+      [
+       1050,
+       1107
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "It is important to recognize and challenge our own biases and work towards creating a more equitable society where everyone has an equal opportunity to succeed.",
+     "spans": [
+      [
+       1050,
+       1209
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Working towards creating a more equitable society where everyone has an equal opportunity to succeed is important.",
+     "spans": [
+      [
+       1112,
+       1209
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [
+      "Working"
+     ],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 550,
+     "end": 562,
+     "text": "Despite this"
+    },
+    {
+     "start": 1027,
+     "end": 1048,
+     "text": "To address this issue"
+    }
+   ]
+  },
+  {
+   "id": "1626",
+   "task": "Summary",
+   "gold_spans": 1,
+   "counts": {
+    "supported": 5,
+    "contradicted": 0,
+    "unsupported": 8,
+    "not_checkable": 0,
+    "claims": 13,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 7,
+    "claims_with_pronoun": 4,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 2,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "A former U.S. Army enlistee was arrested and charged with attempting to detonate a car bomb at Fort Riley military base in Kansas.",
+     "spans": [
+      [
+       0,
+       129
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [
+      "U.S"
+     ],
+     "gold_overlap": false
+    },
+    {
+     "claim": "John T. Booker Jr. is also known as Mohammed Abdullah Hassan.",
+     "spans": [
+      [
+       131,
+       190
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "John T. Booker Jr. was taken into custody in a van containing what he believed to be a bomb.",
+     "spans": [
+      [
+       191,
+       263
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The bomb in the van was actually a fake created by two confidential informants.",
+     "spans": [
+      [
+       265,
+       327
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The FBI had been monitoring John T. Booker Jr. since 2014.",
+     "spans": [
+      [
+       329,
+       374
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The FBI had been monitoring John T. Booker Jr.",
+      "since 2014"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "John T. Booker Jr. posted on Facebook about his desire to die in jihad.",
+     "spans": [
+      [
+       375,
+       435
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "John T. Booker Jr. admitted to FBI agents that he had enlisted with the intention of committing an insider attack.",
+     "spans": [
+      [
+       440,
+       530
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "John T. Booker Jr. later began communicating with a confidential informant.",
+     "spans": [
+      [
+       532,
+       590
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "John T. Booker Jr. frequently discussed plans to support ISIS through violent jihad.",
+     "spans": [
+      [
+       595,
+       663
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "John T. Booker Jr. discussed a potential truck bombing at Fort Riley.",
+     "spans": [
+      [
+       665,
+       714
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Alexander E. Blair was charged with failing to report a felony.",
+     "spans": [
+      [
+       716,
+       793
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Alexander E. Blair admitted to authorities that he knew of John T. Booker Jr.'s plans.",
+     "spans": [
+      [
+       794,
+       855
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [
+      "Jr.'s"
+     ],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Alexander E. Blair loaned John T. Booker Jr. money to rent storage space for the bomb components.",
+     "spans": [
+      [
+       860,
+       926
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "1635",
+   "task": "Summary",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 1,
+    "contradicted": 0,
+    "unsupported": 6,
+    "not_checkable": 0,
+    "claims": 7,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 2,
+    "claims_with_pronoun": 1,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 1,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Roxy Walsh found an antique gold ring while snorkeling in Bali.",
+     "spans": [
+      [
+       0,
+       63
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "antique"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The ring has engravings that read \"Darling Joe, Happy 70th Birthday 2009. Love Jenny.\"",
+     "spans": [
+      [
+       64,
+       142
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [
+      "Darling"
+     ],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Roxy Walsh did not know the location of the ring's owners.",
+     "spans": [
+      [
+       143,
+       177
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "evidence_off_topic",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Roxy Walsh used social media to try to find the ring's owners.",
+     "spans": [
+      [
+       179,
+       228
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "After nine months and thousands of shares, Roxy Walsh connected with the couple.",
+     "spans": [
+      [
+       230,
+       310
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "connected with the couple",
+      "thousands of shares",
+      "After nine months"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The couple is Joe and Jenny Langley.",
+     "spans": [
+      [
+       312,
+       333
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Surname \"Langley\" for Joe and Jenny"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Joe and Jenny Langley were reunited with their ring in Noosa, Australia.",
+     "spans": [
+      [
+       335,
+       388
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The passages say the ring was returned to the Langleys in Noosa, but do not state that they were reunited with it there, and do not name Joe and Jenny Langley as the people involved."
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "1929",
+   "task": "Summary",
+   "gold_spans": 1,
+   "counts": {
+    "supported": 13,
+    "contradicted": 0,
+    "unsupported": 7,
+    "not_checkable": 0,
+    "claims": 20,
+    "dropped": 0,
+    "unchecked_regions": 2,
+    "uncovered_before_resplit": 2,
+    "demoted_by_verifier": 0,
+    "claims_with_pronoun": 2,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Nearly 6 in 10 Americans believe businesses that provide wedding-related services should be required to serve same-sex couples in the same way they would serve heterosexual couples",
+     "spans": [
+      [
+       0,
+       180
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The CNN/ORC poll is new",
+     "spans": [
+      [
+       182,
+       213
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The CNN/ORC poll's finding on wedding-related businesses represents a shift from a previous Pew Research Center poll",
+     "spans": [
+      [
+       215,
+       271
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The previous Pew Research Center poll found a closer divide on the issue",
+     "spans": [
+      [
+       273,
+       313
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "57% of Democrats and independents support allowing businesses to refuse service for religious reasons",
+     "spans": [
+      [
+       335,
+       368
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "57% of Democrats and independents",
+      "support allowing businesses to refuse service for religious reasons"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "The poll found that 57% of Democrats and independents support allowing businesses to refuse service for religious reasons.",
+     "spans": [
+      [
+       335,
+       368
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that the 57% figure refers to Democrats and independents",
+      "that 57% support allowing businesses to refuse service (the passage says 57% feel businesses should be required to serve couples)",
+      "that the 57% are Democrats and independents specifically"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "60% of Republicans and Republican leaners support allowing businesses to refuse service for religious reasons",
+     "spans": [
+      [
+       370,
+       411
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "The poll found that 60% of Republicans and Republican leaners support allowing businesses to refuse service for religious reasons.",
+     "spans": [
+      [
+       370,
+       411
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "62% of white evangelicals support allowing businesses to refuse service for religious reasons",
+     "spans": [
+      [
+       417,
+       442
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "The poll found that 62% of white evangelicals support allowing businesses to refuse service for religious reasons.",
+     "spans": [
+      [
+       417,
+       442
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "There are significant age and demographic differences in opinions on this issue",
+     "spans": [
+      [
+       521,
+       600
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "There are significant age and demographic differences in opinions on this issue.",
+     "spans": [
+      [
+       521,
+       600
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Men are more likely than in the Pew poll to say wedding-related businesses should serve same-sex couples equally",
+     "spans": [
+      [
+       602,
+       766
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the claim refers to men specifically, and the passage's statement is about the subset of respondents; the passage does state that men are more apt than in the Pew poll to say wedding-related businesses should serve same-sex couples as they do others, so the only unstated element is the word \"equally\" as a paraphrase of \"as they do others\" and \"the same way\" (which passage does state)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Women are more likely than in the Pew poll to say wedding-related businesses should serve same-sex couples equally",
+     "spans": [
+      [
+       602,
+       766
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Women being more likely than in the Pew poll is stated, but the passage does not give any figure, so the comparison cannot be confirmed as a distinct claim about women beyond the general group statement"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Whites are more likely than in the Pew poll to say wedding-related businesses should serve same-sex couples equally",
+     "spans": [
+      [
+       602,
+       766
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the claim's comparison is restricted to whites specifically, while the passage describes this shift across all groups including men, women, younger adults and senior citizens"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Younger adults are more likely than in the Pew poll to say wedding-related businesses should serve same-sex couples equally",
+     "spans": [
+      [
+       602,
+       766
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Senior citizens are more likely than in the Pew poll to say wedding-related businesses should serve same-sex couples equally",
+     "spans": [
+      [
+       602,
+       766
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "A recent example of the debate is the Michigan auto repair shop case",
+     "spans": [
+      [
+       768,
+       857
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "An auto repair shop in Michigan announced it would refuse service to homosexuals but offer services to gun owners",
+     "spans": [
+      [
+       826,
+       970
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "announced it would refuse service to homosexuals",
+      "offer services to gun owners as stated by the shop"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The Michigan auto repair shop has faced backlash",
+     "spans": [
+      [
+       863,
+       898
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The Michigan auto repair shop",
+      "has faced backlash"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 315,
+     "end": 334,
+     "text": "The poll found that"
+    },
+    {
+     "start": 443,
+     "end": 519,
+     "text": "support allowing businesses to refuse service for religious reasons. However"
+    }
+   ]
+  },
+  {
+   "id": "3257",
+   "task": "Summary",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 0,
+    "contradicted": 0,
+    "unsupported": 18,
+    "not_checkable": 0,
+    "claims": 18,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 11,
+    "claims_with_pronoun": 8,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Anthony Sideri, once a drug addict and bank robber, has turned his life around.",
+     "spans": [
+      [
+       0,
+       78
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that Sideri has turned his life around (the passages end before describing his life after the arrest)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri is now celebrating eight years of sobriety.",
+     "spans": [
+      [
+       83,
+       125
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Sideri's addiction began with experimental drug use in high school.",
+     "spans": [
+      [
+       127,
+       193
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that his addiction began with experimental drug use",
+      "the claim that the start of the addiction was in high school as a causal origin of addiction, since the passages say he cannot pinpoint when or why daily use started"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Sideri's addiction gradually escalated to daily heroin use by age 25.",
+     "spans": [
+      [
+       195,
+       245
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "age 25"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri was arrested for robbery.",
+     "spans": [
+      [
+       247,
+       274
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri spent 22 months in jail.",
+     "spans": [
+      [
+       279,
+       302
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri went through withdrawal in jail.",
+     "spans": [
+      [
+       304,
+       336
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri began his journey towards recovery in jail.",
+     "spans": [
+      [
+       337,
+       375
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Since his release, Anthony Sideri has rebuilt his life.",
+     "spans": [
+      [
+       377,
+       423
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Since his release",
+      "rebuilt his life"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri has repaired relationships with his family.",
+     "spans": [
+      [
+       425,
+       464
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri has paid off debts.",
+     "spans": [
+      [
+       466,
+       482
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri has rebuilt his reputation in his community.",
+     "spans": [
+      [
+       488,
+       530
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri is now a successful salesman for his family's business.",
+     "spans": [
+      [
+       532,
+       589
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "successful"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri is attending school to become a substance abuse counselor.",
+     "spans": [
+      [
+       591,
+       645
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri is a devoted husband and father.",
+     "spans": [
+      [
+       651,
+       682
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "devoted"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri shares his story with others to encourage them to seek help.",
+     "spans": [
+      [
+       684,
+       750
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri offers two pieces of advice for those struggling with addiction: tell everyone and surround yourself with positive influences.",
+     "spans": [
+      [
+       755,
+       880
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Anthony Sideri hopes his story will show that recovery is possible.",
+     "spans": [
+      [
+       882,
+       955
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Sideri hopes his story will show that recovery is possible: the passage says he wants to be an example of recovery and that recovery is possible, but does not say he hopes his story will show it"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "3421",
+   "task": "Summary",
+   "gold_spans": 1,
+   "counts": {
+    "supported": 6,
+    "contradicted": 1,
+    "unsupported": 19,
+    "not_checkable": 0,
+    "claims": 26,
+    "dropped": 0,
+    "unchecked_regions": 1,
+    "uncovered_before_resplit": 1,
+    "demoted_by_verifier": 11,
+    "claims_with_pronoun": 3,
+    "unresolved_reference": 1,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Former NFL star Aaron Hernandez has been found guilty of first-degree murder.",
+     "spans": [
+      [
+       0,
+       76
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Aaron Hernandez has been found guilty of unlawful possession of a firearm.",
+     "spans": [
+      [
+       78,
+       121
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Aaron Hernandez has been found guilty of unlawful possession of ammunition.",
+     "spans": [
+      [
+       126,
+       159
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The case began over 22 months ago.",
+     "spans": [
+      [
+       161,
+       194
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The case began over 22 months ago (the passage states the body was found more than 22 months ago, not when the case began)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The body of Odin Lloyd, a semipro football player, was found near a pile of construction waste.",
+     "spans": [
+      [
+       201,
+       295
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez was arrested days later.",
+     "spans": [
+      [
+       297,
+       330
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez was charged with the murder.",
+     "spans": [
+      [
+       335,
+       358
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The jury deliberated for 35 hours over the course of seven days before reaching their verdict.",
+     "spans": [
+      [
+       360,
+       423
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez was once one of the NFL's most promising tight ends.",
+     "spans": [
+      [
+       470,
+       521
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Aaron Hernandez was once one of the NFL's most promising tight ends.",
+     "spans": [
+      [
+       474,
+       521
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez signed a $40-million contract extension with the New England Patriots.",
+     "spans": [
+      [
+       523,
+       592
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Aaron Hernandez signed a $40-million contract extension with the New England Patriots just two years ago.",
+     "spans": [
+      [
+       523,
+       611
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez signed the contract extension just two years ago.",
+     "spans": [
+      [
+       593,
+       611
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "signed (the passage says 'inking'; the claim's 'signed' is a synonym, but the claim also says the contract extension was signed 'just two years ago' — the passage gives 'Just two years ago' only as the time of being a promising tight end, not explicitly the signing date)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Friends and fans were shocked by Hernandez's involvement in the murder case.",
+     "spans": [
+      [
+       613,
+       680
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Friends and fans were shocked",
+      "involvement in the murder case"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez had a troubled past, with incidents including fights, a shooting, and drug use.",
+     "spans": [
+      [
+       682,
+       770
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "fights",
+      "a shooting (Hernandez's involvement is not stated; the passage says he was at the club but never saw any shooting)",
+      "a troubled past as a characterization"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez faces murder charges in a 2012 double homicide.",
+     "spans": [
+      [
+       772,
+       826
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The case over the 2012 double homicide remains open.",
+     "spans": [
+      [
+       828,
+       877
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The claim specifies the case is over the 2012 double homicide; the passage says 'the case remains open' without naming the 2012 double homicide as that case."
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "No one has been charged in the 2012 double homicide case.",
+     "spans": [
+      [
+       854,
+       877
+      ]
+     ],
+     "verdict": "contradicted",
+     "judge_verdict": "contradicted",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez's family has a strong sports background.",
+     "spans": [
+      [
+       879,
+       928
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez's father was a major influence on him.",
+     "spans": [
+      [
+       934,
+       973
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez's father died when Hernandez was 16.",
+     "spans": [
+      [
+       984,
+       1021
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez's behavior began to change after his father's death.",
+     "spans": [
+      [
+       1027,
+       1055
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Hernandez's behavior began to change after his father's death"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The case against Hernandez for the murder of Odin Lloyd included evidence such as text messages and surveillance video.",
+     "spans": [
+      [
+       1057,
+       1175
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez was accused of being involved in a joint venture to kill Lloyd, along with two other men.",
+     "spans": [
+      [
+       1177,
+       1275
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The jury did not hear about a separate double homicide case that Hernandez is also facing.",
+     "spans": [
+      [
+       1277,
+       1366
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that the case was a double homicide",
+      "that Hernandez is facing it",
+      "that it is separate from the trial for Lloyd's death"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Hernandez has pleaded not guilty to all charges.",
+     "spans": [
+      [
+       1368,
+       1415
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "all charges"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 424,
+     "end": 469,
+     "text": "before reaching their verdict. Hernandez, who"
+    }
+   ]
+  },
+  {
+   "id": "4400",
+   "task": "Summary",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 2,
+    "contradicted": 0,
+    "unsupported": 3,
+    "not_checkable": 0,
+    "claims": 5,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 0,
+    "claims_with_pronoun": 0,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "A storm system is heading towards the Eastern US",
+     "spans": [
+      [
+       0,
+       48
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The storm system will cause a rainy weekend",
+     "spans": [
+      [
+       53,
+       79
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "After the rainy weekend, the weather is expected to improve gradually until the end of the week",
+     "spans": [
+      [
+       81,
+       163
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the claim says the rainy weekend comes before the improvement, which the passages do not directly state as a sequence ending at the end of the week",
+      "the passages describe improvement from day to day but do not explicitly tie it to ending at the end of the week"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "A few scattered showers are possible after the rainy weekend",
+     "spans": [
+      [
+       165,
+       202
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "after the rainy weekend"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Temperatures will range between the upper 50s and lower 60s",
+     "spans": [
+      [
+       204,
+       263
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Temperatures will range between the upper 50s and lower 60s as a general statement of the forecast period; the passages give specific temperatures for specific days (60s Saturday, mostly 50s Sunday, 60s Wednesday) rather than a stated range"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "4538",
+   "task": "Summary",
+   "gold_spans": 2,
+   "counts": {
+    "supported": 0,
+    "contradicted": 0,
+    "unsupported": 12,
+    "not_checkable": 0,
+    "claims": 12,
+    "dropped": 0,
+    "unchecked_regions": 1,
+    "uncovered_before_resplit": 1,
+    "demoted_by_verifier": 5,
+    "claims_with_pronoun": 7,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "The Duke and Duchess of Cambridge (William and Kate) are reportedly concerned that their children, George, Charlotte, and Louis, will become too exposed to the spotlight.",
+     "spans": [
+      [
+       0,
+       170
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing",
+      "entity_missing",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The Duke and Duchess of Cambridge want their children to have a regular childhood.",
+     "spans": [
+      [
+       171,
+       213
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The passages refer to the Prince and Princess of Wales, not the Duke and Duchess of Cambridge; the passages do not state that these are the same people or that the titles are equivalent."
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The Duke and Duchess of Cambridge want their children to avoid being seen as more relatable than the rest of the royal family.",
+     "spans": [
+      [
+       218,
+       286
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that the couple want their children to avoid being seen as more relatable than the rest of the royal family",
+      "that the concern is specifically about the monarchy seeming relatable rather than overexposure in general"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The Duke and Duchess of Cambridge have kept their children away from the public eye.",
+     "spans": [
+      [
+       288,
+       352
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The Duke and Duchess of Cambridge (passages call them Prince and Princess of Wales)",
+      "kept their children away from the public eye (passages say children have mostly avoided the spotlight, but also that they are frequently photographed at royal functions)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The Duke and Duchess of Cambridge have sent their children to school together.",
+     "spans": [
+      [
+       357,
+       385
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "George is approaching adulthood.",
+     "spans": [
+      [
+       387,
+       417
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "approaching adulthood"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The royal family is facing new challenges.",
+     "spans": [
+      [
+       419,
+       460
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The royal family is facing new challenges"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Prince Harry has stepped back from the royal family.",
+     "spans": [
+      [
+       470,
+       540
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [
+      "not_checkable_not_allowed"
+     ],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "Reports suggest the King is pressuring Prince Charles and Camilla to take on more duties.",
+     "spans": [
+      [
+       542,
+       585
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Prince Charles and Camilla",
+      "the King pressuring Prince Charles and Camilla (the passage says pressure is on his older son and daughter-in-law, William and Kate)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Reports suggest that the King is pressuring his older son, Prince Charles, and his daughter-in-law, Camilla, to take on more duties.",
+     "spans": [
+      [
+       542,
+       673
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "contradicted",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "The King is reportedly pressuring Prince Charles and Camilla to take on more duties.",
+     "spans": [
+      [
+       563,
+       673
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "contradicted",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "Prince Charles and Camilla have made it clear that they want to focus on raising their family first before taking on any more responsibilities.",
+     "spans": [
+      [
+       675,
+       800
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Prince Charles and Camilla are not named; the passages say the couple is William and Kate (the Prince and Princess of Wales) and the King is pressuring them.",
+      "The passages do not say Charles and Camilla made any such statement."
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 462,
+     "end": 469,
+     "text": "Despite"
+    }
+   ]
+  },
+  {
+   "id": "5156",
+   "task": "Summary",
+   "gold_spans": 1,
+   "counts": {
+    "supported": 1,
+    "contradicted": 0,
+    "unsupported": 8,
+    "not_checkable": 0,
+    "claims": 9,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 4,
+    "claims_with_pronoun": 1,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Lauren Spierer and Dulce Alavez are two young girls.",
+     "spans": [
+      [
+       0,
+       49
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Lauren Spierer is a young girl (passage says she is a 20-year-old Indiana University sophomore, not explicitly called a girl)",
+      "Dulce Alavez is described as a five-year-old, so 'young girl' is only implied",
+      "the claim that they are 'two young girls' together is not stated as such"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "Lauren Spierer has gone missing from New Jersey.",
+     "spans": [
+      [
+       17,
+       108
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "contradicted",
+     "missing_parts": [],
+     "failures": [
+      "evidence_off_topic",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "Dulce Alavez has gone missing from Indiana.",
+     "spans": [
+      [
+       36,
+       108
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "contradicted",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "Trent Steele is the co-founder of the Anti-Predator Project.",
+     "spans": [
+      [
+       110,
+       164
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Trent Steele has compared the cases of Lauren Spierer and Dulce Alavez.",
+     "spans": [
+      [
+       110,
+       189
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing",
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Trent Steele has revealed the lack of any trace or technology involved in the disappearances of Lauren Spierer and Dulce Alavez.",
+     "spans": [
+      [
+       194,
+       271
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Steele's revelation is only partly stated: the passages say both cases lack any trace, but the technology absence is attributed to Dulce's case alone, not to both Lauren Spierer and Dulce Alavez"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The disappearances of Lauren Spierer and Dulce Alavez are almost impossible to solve.",
+     "spans": [
+      [
+       273,
+       311
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "almost impossible to solve"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Trent Steele is bringing fresh perspectives and technologies to investigate the cases.",
+     "spans": [
+      [
+       313,
+       392
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The families of the missing individuals continue to hope for their safe return.",
+     "spans": [
+      [
+       400,
+       478
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Plural 'families of the missing individuals' is only partially stated; the passages describe hope only for Spierer's parents, not the families of both individuals"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "12174",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 6,
+    "contradicted": 0,
+    "unsupported": 2,
+    "not_checkable": 0,
+    "claims": 8,
+    "dropped": 0,
+    "unchecked_regions": 2,
+    "uncovered_before_resplit": 2,
+    "demoted_by_verifier": 1,
+    "claims_with_pronoun": 0,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 1,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "To find out how much sod you need, you should first measure the area you want to sod in square feet.",
+     "spans": [
+      [
+       35,
+       88
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Measuring the area is done by imagining the area as squares or rectangles.",
+     "spans": [
+      [
+       90,
+       149
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [
+      "Measuring"
+     ],
+     "gold_overlap": false
+    },
+    {
+     "claim": "After determining the total square footage, you need to understand how the sod is sold.",
+     "spans": [
+      [
+       151,
+       250
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the sequencing 'after determining the total square footage' is only loosely reflected; passages say to first know how much sod is needed and its thickness, not explicitly determine total square footage first"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Many sod manufacturers sell sod in rolls.",
+     "spans": [
+      [
+       252,
+       288
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Sod rolls often range from 10 to 14 square feet each.",
+     "spans": [
+      [
+       290,
+       334
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "To determine the number of rolls required, divide the total square footage by the roll size.",
+     "spans": [
+      [
+       336,
+       427
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "An area of 314 square feet with 10 square foot rolls requires 32 rolls.",
+     "spans": [
+      [
+       443,
+       537
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "If the area is 314 square feet and the rolls are 10 square feet each, you would need 32 rolls.",
+     "spans": [
+      [
+       443,
+       537
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 0,
+     "end": 33,
+     "text": "To find out how much sod you need"
+    },
+    {
+     "start": 429,
+     "end": 441,
+     "text": "For instance"
+    }
+   ]
+  },
+  {
+   "id": "12305",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 6,
+    "contradicted": 0,
+    "unsupported": 3,
+    "not_checkable": 2,
+    "claims": 11,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 0,
+    "claims_with_pronoun": 1,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "The answer gives a way to set up signatures in Outlook based on the given passages.",
+     "spans": [
+      [
+       0,
+       82
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Open Outlook and click on the File tab.",
+     "spans": [
+      [
+       87,
+       126
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Click on Options in the menu list on the left side of the Account Information screen.",
+     "spans": [
+      [
+       130,
+       215
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "On the Outlook Options dialog box, click on Mail in the list of options on the left side of the dialog box.",
+     "spans": [
+      [
+       219,
+       326
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "On the Mail screen, click on Signatures in the Compose messages section.",
+     "spans": [
+      [
+       330,
+       402
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Click on New under the Select signature to edit box on the Signatures and Stationery dialog box.",
+     "spans": [
+      [
+       406,
+       502
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Enter a descriptive name for the signature in the edit box and click OK.",
+     "spans": [
+      [
+       506,
+       578
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "In the Mail screen, click on Signatures in the Compose messages section again.",
+     "spans": [
+      [
+       582,
+       660
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "again"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Click on the signature you just created to apply it to your email.",
+     "spans": [
+      [
+       664,
+       730
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Click on the signature you just created to apply it to your email"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Signatures can also be set up by clicking on the Signature button in the toolbar while composing an email, then selecting Signatures from the menu and creating a new signature.",
+     "spans": [
+      [
+       732,
+       924
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that this can be done while composing an email (passage states starting a new email, but the claim says 'also' as an alternative method in the toolbar)",
+      "'in the toolbar' location of the Signature button is not stated"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The answer ends with a friendly sign-off inviting further questions.",
+     "spans": [
+      [
+       926,
+       991
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "12464",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 1,
+    "contradicted": 0,
+    "unsupported": 7,
+    "not_checkable": 2,
+    "claims": 10,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 3,
+    "claims_with_pronoun": 1,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 2,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "To grow spring onions in a greenhouse, follow these steps:",
+     "spans": [
+      [
+       0,
+       58
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Choose a cool-season climate or a climate-controlled greenhouse.",
+     "spans": [
+      [
+       63,
+       127
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Choose (an instruction to select a climate; the passages describe conditions, not a directive to choose)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Water frequently and keep the soil moist.",
+     "spans": [
+      [
+       131,
+       172
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Spring onions are harvested when the plants are at least 6 inches tall.",
+     "spans": [
+      [
+       176,
+       239
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Spring onions are harvested when the plants are at least 6 inches tall"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Spring onions are harvested when they are 1/2 inch to 1 inch in diameter.",
+     "spans": [
+      [
+       244,
+       274
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Passage 3 states this about green onions, not spring onions; no passage states that spring onions are harvested at 1/2 inch to 1 inch in diameter."
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Harvesting is usually around 30 days after planting sets.",
+     "spans": [
+      [
+       276,
+       326
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [
+      "Harvesting"
+     ],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Harvesting is 40 to 50 days from planting seed.",
+     "spans": [
+      [
+       330,
+       362
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [
+      "Harvesting"
+     ],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Keep the temperature of the greenhouse between 55 to 75 degrees Fahrenheit.",
+     "spans": [
+      [
+       367,
+       442
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that the greenhouse temperature should be kept (an instruction to keep the greenhouse between 55 and 75 degrees; the passages only say green onions grow best in that range)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Allow a few plants to go to seed and use the seed for the next crop.",
+     "spans": [
+      [
+       446,
+       515
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The answer is unable to answer based on given passages.",
+     "spans": [
+      [
+       517,
+       558
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "12722",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 1,
+    "contradicted": 0,
+    "unsupported": 4,
+    "not_checkable": 0,
+    "claims": 5,
+    "dropped": 0,
+    "unchecked_regions": 1,
+    "uncovered_before_resplit": 1,
+    "demoted_by_verifier": 0,
+    "claims_with_pronoun": 1,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "To remove nail polish without polish remover, the passages suggest using warm soap water or lemon juice.",
+     "spans": [
+      [
+       0,
+       104
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The instructions include soaking the hand in warm soap water for 2-3 minutes to loosen the polish.",
+     "spans": [
+      [
+       130,
+       202
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "to loosen the polish"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The instructions include removing the polish with a cotton swab.",
+     "spans": [
+      [
+       207,
+       245
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The instructions include removing the polish with a cotton swab"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Another option is to apply a top coat of a different nail polish.",
+     "spans": [
+      [
+       247,
+       311
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "a different nail polish (the passage says to apply a top coat nail polish, not a different nail polish)",
+      "'Another option' framing as an alternative method to the preceding methods"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Another option is to remove the top coat of a different nail polish when it dries.",
+     "spans": [
+      [
+       321,
+       344
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Another option is to remove the top coat of a different nail polish when it dries"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 105,
+     "end": 129,
+     "text": "The instructions include"
+    }
+   ]
+  },
+  {
+   "id": "12781",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 1,
+    "contradicted": 0,
+    "unsupported": 11,
+    "not_checkable": 0,
+    "claims": 12,
+    "dropped": 0,
+    "unchecked_regions": 1,
+    "uncovered_before_resplit": 2,
+    "demoted_by_verifier": 11,
+    "claims_with_pronoun": 2,
+    "unresolved_reference": 2,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Girls should be allowed to play on boys' sports teams.",
+     "spans": [
+      [
+       0,
+       54
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Passage 1 argues that girls and boys have the same muscle structure.",
+     "spans": [
+      [
+       76,
+       150
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Passage 1 argues that girls who seek more competitive leagues should be able to play in them.",
+     "spans": [
+      [
+       160,
+       230
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Passage 2 supports the idea that girls should be allowed to play on boys' teams.",
+     "spans": [
+      [
+       232,
+       265
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Passage 2 states that it is a matter of equality.",
+     "spans": [
+      [
+       267,
+       306
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Passage 2 states that mixed-gender play can help boys and girls learn to work together as a team.",
+     "spans": [
+      [
+       316,
+       375
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Passage 3 disagrees with the idea that girls should be allowed to play on boys' sports teams.",
+     "spans": [
+      [
+       377,
+       405
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Passage 3 disagrees with girls playing on boys' teams.",
+     "spans": [
+      [
+       386,
+       405
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Passage 3 states that girls should play on all-girl teams due to the strength and aggression differences between males and females.",
+     "spans": [
+      [
+       407,
+       528
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Passage 3 states that girls should play on all-girl teams due to strength and aggression differences between males and females.",
+     "spans": [
+      [
+       420,
+       528
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Passage 3 states that the strength and aggression differences may lead to more injuries for girls on all-male teams.",
+     "spans": [
+      [
+       530,
+       589
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Passage 3 states that strength and aggression differences may lead to more injuries for girls on all-male teams.",
+     "spans": [
+      [
+       530,
+       589
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 55,
+     "end": 75,
+     "text": "This is supported by"
+    }
+   ]
+  },
+  {
+   "id": "12935",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 5,
+    "contradicted": 0,
+    "unsupported": 7,
+    "not_checkable": 1,
+    "claims": 13,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 4,
+    "claims_with_pronoun": 0,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Based on the given passages, here are some of the uses of boron.",
+     "spans": [
+      [
+       0,
+       64
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron is used in fertilizers in agriculture.",
+     "spans": [
+      [
+       69,
+       95
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron is used in sodium perborate bleaches.",
+     "spans": [
+      [
+       99,
+       124
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron is used as a dopant for semiconductors.",
+     "spans": [
+      [
+       128,
+       153
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron is used as an intermediate in the synthesis of organic fine chemicals.",
+     "spans": [
+      [
+       157,
+       213
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron is used as a neutron-capturing agent.",
+     "spans": [
+      [
+       217,
+       240
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron is used in insecticides.",
+     "spans": [
+      [
+       244,
+       256
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron is used as insulation for fiberglass.",
+     "spans": [
+      [
+       260,
+       285
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Boron itself is used; the passage says boron is made into sodium tetraborate, which is the thing used to insulate fiberglass"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron is used in cleaning products, such as detergents and bleaches.",
+     "spans": [
+      [
+       289,
+       339
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron is used in the production of glass and ceramics.",
+     "spans": [
+      [
+       343,
+       375
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron provides resistance to thermal shock in borosilicate glass.",
+     "spans": [
+      [
+       380,
+       429
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron has a wide range of applications in various industries.",
+     "spans": [
+      [
+       443,
+       503
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "a wide range of applications",
+      "various industries"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Boron is applied in agriculture, electronics, medicine, and manufacturing.",
+     "spans": [
+      [
+       505,
+       568
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "medicine"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "15184",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 3,
+    "contradicted": 0,
+    "unsupported": 4,
+    "not_checkable": 1,
+    "claims": 8,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 3,
+    "claims_with_pronoun": 1,
+    "unresolved_reference": 1,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Based on the provided passages, the requirements for egg donation are listed below.",
+     "spans": [
+      [
+       0,
+       70
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The egg donor must be between 21 and 32 years old.",
+     "spans": [
+      [
+       75,
+       130
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The egg donor must be in good health and free of any medical conditions that could compromise the safety of the egg donation process.",
+     "spans": [
+      [
+       134,
+       275
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "free of any medical conditions that could compromise the safety of the egg donation process"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The egg donor must have obtained a high school diploma or GED.",
+     "spans": [
+      [
+       279,
+       352
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The egg donor's body mass index (BMI) must be between 18 and 29.",
+     "spans": [
+      [
+       356,
+       425
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The egg donor must be a non-smoker and drug-free, with no history of drug use.",
+     "spans": [
+      [
+       429,
+       529
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The egg donor must update their egg donor profile annually.",
+     "spans": [
+      [
+       533,
+       607
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The passages do not provide information on other potential requirements for egg donation, such as family medical history or genetic testing.",
+     "spans": [
+      [
+       609,
+       759
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [
+      "not_checkable_not_allowed"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "15189",
+   "task": "QA",
+   "gold_spans": 2,
+   "counts": {
+    "supported": 2,
+    "contradicted": 0,
+    "unsupported": 11,
+    "not_checkable": 0,
+    "claims": 13,
+    "dropped": 0,
+    "unchecked_regions": 1,
+    "uncovered_before_resplit": 1,
+    "demoted_by_verifier": 3,
+    "claims_with_pronoun": 0,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Based on the provided passages, the cost of installing drywall and ceiling tiles differ.",
+     "spans": [
+      [
+       32,
+       87
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The cost of installing drywall and ceiling tiles differ.",
+     "spans": [
+      [
+       32,
+       87
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "A direct comparison showing that the cost of drywall installation differs from the cost of ceiling tile installation is not stated; the passages give separate cost figures for drywall and for a PVC ceiling system without comparing them as differing."
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "According to passage 2, Ceiling Link is a PVC-based drop ceiling system.",
+     "spans": [
+      [
+       89,
+       159
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing",
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Ceiling Link costs approximately 1\" of space.",
+     "spans": [
+      [
+       160,
+       191
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Ceiling Link takes up significantly less space than the 3-4 inches required for traditional drywall installation.",
+     "spans": [
+      [
+       193,
+       286
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the claim that traditional drywall installation requires 3-4 inches of space (passages state 3-4 inches for dropped ceiling tiles, not drywall)",
+      "the word 'significantly' comparing the spaces"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The cost of Ceiling Link materials for a 1000 sqft basement is estimated to be $707.",
+     "spans": [
+      [
+       288,
+       371
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The cost of drywall materials for a 1000 sqft basement is estimated to be $700-$900.",
+     "spans": [
+      [
+       379,
+       464
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that the $700-$900 figure is for drywall materials (the passage gives it for ceiling link system panels, not drywall)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Ceiling Link is likely to be more expensive than drywall.",
+     "spans": [
+      [
+       466,
+       534
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Comparison of Ceiling Link cost to drywall cost",
+      "Statement that Ceiling Link is more expensive than drywall"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The cost of installation can vary depending on factors such as the complexity of the job, the location, and the contractor hired.",
+     "spans": [
+      [
+       568,
+       696
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the complexity of the job",
+      "the location",
+      "the contractor hired"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "Drywall provides a more solid and durable finish compared to drop ceiling tiles.",
+     "spans": [
+      [
+       712,
+       791
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Drywall provides a more solid finish compared to drop ceiling tiles",
+      "durable"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "Drop ceiling tiles may have some structural limitations.",
+     "spans": [
+      [
+       793,
+       835
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "structural limitations"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "The cost of installing drywall is likely to be higher than that of Ceiling Link.",
+     "spans": [
+      [
+       879,
+       958
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "a direct cost comparison of drywall installation versus Ceiling Link installation",
+      "a statement that drywall costs more than Ceiling Link"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The exact cost difference will depend on various factors.",
+     "spans": [
+      [
+       964,
+       1020
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [
+      "not_checkable_not_allowed"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 0,
+     "end": 30,
+     "text": "Based on the provided passages"
+    }
+   ]
+  },
+  {
+   "id": "15583",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 6,
+    "contradicted": 0,
+    "unsupported": 2,
+    "not_checkable": 0,
+    "claims": 8,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 1,
+    "claims_with_pronoun": 0,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Based on the given passages, a sigma bond is formed by the end-to-end overlap of hybrid orbitals.",
+     "spans": [
+      [
+       29,
+       96
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "A pi bond is formed by the side-to-side overlap of unhybridized p-orbitals.",
+     "spans": [
+      [
+       104,
+       178
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Sigma bonds are always the first bond between two atoms.",
+     "spans": [
+      [
+       180,
+       235
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Sigma bonds are used in hybridization.",
+     "spans": [
+      [
+       236,
+       265
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Pi bonds are second and third bonds between two atoms.",
+     "spans": [
+      [
+       267,
+       308
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Pi bonds are formed by unhybridized orbitals.",
+     "spans": [
+      [
+       309,
+       348
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Sigma bonds are used in saturated molecules, such as single bonds.",
+     "spans": [
+      [
+       350,
+       415
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Pi bonds are used in unsaturated molecules, such as double bonds.",
+     "spans": [
+      [
+       417,
+       487
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the claim that pi bonds are used in unsaturated molecules"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "15749",
+   "task": "QA",
+   "gold_spans": 2,
+   "counts": {
+    "supported": 0,
+    "contradicted": 1,
+    "unsupported": 11,
+    "not_checkable": 1,
+    "claims": 13,
+    "dropped": 0,
+    "unchecked_regions": 1,
+    "uncovered_before_resplit": 1,
+    "demoted_by_verifier": 0,
+    "claims_with_pronoun": 6,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Based on the given passages, here are the steps to make a perfect pork roast.",
+     "spans": [
+      [
+       0,
+       77
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Preheat the oven to 500 degrees F (260 degrees C).",
+     "spans": [
+      [
+       82,
+       132
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "F (260 degrees C)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Season the pork roast as desired.",
+     "spans": [
+      [
+       136,
+       169
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Season the pork roast as desired"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Place the seasoned pork in an uncovered roasting pan on a shelf in the bottom 1/3 of the oven.",
+     "spans": [
+      [
+       173,
+       267
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the pork (passages state tenderloin/meat, and passage3 places pork on a roasting rack, not a shelf in the bottom 1/3 of the oven)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Bake the pork roast for 5 1/2 minutes per pound, adjusting the time up or down according to the oven's accuracy and heat retention.",
+     "spans": [
+      [
+       271,
+       402
+      ]
+     ],
+     "verdict": "contradicted",
+     "judge_verdict": "contradicted",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Remove the pork roast from the oven and let it rest uncovered at room temperature for 30 minutes.",
+     "spans": [
+      [
+       406,
+       503
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the pork roast (passage says 'pork', not specifically a roast)",
+      "'Remove the pork roast from the oven' is stated, but the rest period follows a step where the source text is garbled and the order of steps is unclear"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Reduce the oven heat to 325 degrees F (165 degrees C) and return the pork roast to the oven.",
+     "spans": [
+      [
+       507,
+       599
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "return the pork roast to the oven"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Continue roasting the pork roast for an additional 1 hour and 40 minutes, or until it reaches an internal temperature of 145 degrees F (63 degrees C).",
+     "spans": [
+      [
+       603,
+       753
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Continue roasting for an additional 1 hour and 40 minutes (passage states cook for 1 hour and 40 minutes, not 'additional' continuation)",
+      "until it reaches an internal temperature of 145 degrees F (63 degrees C)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Remove the pork roast from the oven and let it rest for 10-15 minutes before slicing and serving.",
+     "spans": [
+      [
+       757,
+       854
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Remove the pork roast from the oven and let it rest for 10-15 minutes before slicing and serving: the passages say to rest the pork for 30 minutes uncovered at room temperature before roasting, not after roasting; no resting time of 10-15 minutes after roasting or any slicing and serving instruction is stated"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "The cooking time and temperature may vary depending on the size and thickness of the pork roast.",
+     "spans": [
+      [
+       884,
+       979
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The cooking time and temperature may vary depending on the size and thickness of the pork roast"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "It's important to note that the cooking time and temperature may vary depending on the size and thickness of the pork roast.",
+     "spans": [
+      [
+       884,
+       979
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that cooking time and temperature may vary depending on the size and thickness of the pork roast"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "It is important to use a meat thermometer to ensure the pork reaches a safe internal temperature.",
+     "spans": [
+      [
+       984,
+       1079
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "It is important to use a meat thermometer",
+      "ensure the pork reaches a safe internal temperature"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "It's important to use a meat thermometer to ensure the pork reaches a safe internal temperature.",
+     "spans": [
+      [
+       984,
+       1079
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "It's important to use a meat thermometer",
+      "ensure the pork reaches a safe internal temperature"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 856,
+     "end": 883,
+     "text": "It's important to note that"
+    }
+   ]
+  },
+  {
+   "id": "15972",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 4,
+    "contradicted": 0,
+    "unsupported": 1,
+    "not_checkable": 0,
+    "claims": 5,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 0,
+    "claims_with_pronoun": 0,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 1,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "To purl in knitting, hold the needle with cast-on stitches in your left hand and the working yarn (ball end) in front of the work, wrapped around your left index finger.",
+     "spans": [
+      [
+       0,
+       169
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "To purl, insert the point of the right-hand needle, from back to front, into the first cast-on stitch on the left-hand needle.",
+     "spans": [
+      [
+       170,
+       287
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Purling opens up a stitch.",
+     "spans": [
+      [
+       288,
+       311
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Purling (the passage describes inserting the needle to open up a stitch as step 1 of purling, but does not state that purling as a whole opens up a stitch)"
+     ],
+     "failures": [],
+     "added_names": [
+      "Purling"
+     ],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The working yarn is held in the front of the project when purling.",
+     "spans": [
+      [
+       312,
+       364
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The needle is inserted from the back to the front when purling.",
+     "spans": [
+      [
+       370,
+       420
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "16041",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 3,
+    "contradicted": 0,
+    "unsupported": 2,
+    "not_checkable": 0,
+    "claims": 5,
+    "dropped": 0,
+    "unchecked_regions": 0,
+    "uncovered_before_resplit": 0,
+    "demoted_by_verifier": 0,
+    "claims_with_pronoun": 2,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Based on the provided passages, \"clutch\" in golf refers to a putt that a player must make, often under high pressure.",
+     "spans": [
+      [
+       0,
+       116
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "A clutch putt can be a short par putt for an average golfer.",
+     "spans": [
+      [
+       118,
+       164
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "A clutch putt can be a longer putt to win a tournament or get into a playoff for a professional.",
+     "spans": [
+      [
+       165,
+       242
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The term \"clutch\" is used to describe this type of putt because it is critical to the outcome of the game.",
+     "spans": [
+      [
+       244,
+       349
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the word \"clutch\" being used because the putt is critical to the outcome of the game"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "A player's performance in clutch putting situations can be influenced by their beliefs and confidence levels.",
+     "spans": [
+      [
+       355,
+       456
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "performance in clutch putting situations specifically",
+      "confidence levels influencing performance"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "id": "16678",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 1,
+    "contradicted": 0,
+    "unsupported": 8,
+    "not_checkable": 1,
+    "claims": 10,
+    "dropped": 0,
+    "unchecked_regions": 2,
+    "uncovered_before_resplit": 3,
+    "demoted_by_verifier": 1,
+    "claims_with_pronoun": 1,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "The answer is based on the given passages.",
+     "spans": [
+      [
+       0,
+       27
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "To save money to leave a marriage, one should focus on the fact that money will be available to leave the husband.",
+     "spans": [
+      [
+       108,
+       171
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "To save money to leave a marriage, focus on the fact that you will get money to leave your husband.",
+     "spans": [
+      [
+       108,
+       171
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "To save money",
+      "as a means to leave a marriage (the passage addresses leaving a husband, not a marriage in general, and does not say the reader should save money)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "One should take action towards planning and negotiating fairly when leaving a marriage.",
+     "spans": [
+      [
+       177,
+       228
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "negotiating fairly is not stated as part of leaving a marriage in the passages; passage2 discusses negotiating fairly as a way to save a marriage, not to leave one"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "To save money to leave a marriage, take action towards planning and negotiating fairly.",
+     "spans": [
+      [
+       177,
+       228
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the claim's advice to save money is not stated; passage1 speaks of getting money, not saving it",
+      "negotiating fairly is stated in passage2 as a way one spouse saves a marriage, not as a means to leave a marriage with money"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Money may provide help when leaving a marriage.",
+     "spans": [
+      [
+       258,
+       280
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "when leaving a marriage",
+      "may provide help (passage says money is helpful, not that it provides help in leaving a marriage)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Money may provide help when leaving a marriage, but it won't bring happiness.",
+     "spans": [
+      [
+       258,
+       310
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "when leaving a marriage"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Money won't bring happiness.",
+     "spans": [
+      [
+       286,
+       310
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "evidence_off_topic"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "One should seek wisdom, guidance, and clarity from one's Creator to navigate this situation.",
+     "spans": [
+      [
+       312,
+       364
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "One should seek (a prescriptive stance; the passage only states the author's own prayer, not that one should seek it)",
+      "from one's Creator (the passage mentions 'a strong connection with your Creator' as a wish, not as the source of wisdom, guidance and clarity)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Seek wisdom, guidance, and clarity from your Creator to navigate this challenging situation.",
+     "spans": [
+      [
+       312,
+       403
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Seek (as a directive to the reader)",
+      "from your Creator",
+      "to navigate this challenging situation"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 29,
+     "end": 106,
+     "text": "here is a brief answer to the question:\n\nTo save money to leave your marriage"
+    },
+    {
+     "start": 230,
+     "end": 257,
+     "text": "Additionally, remember that"
+    }
+   ]
+  },
+  {
+   "id": "16783",
+   "task": "QA",
+   "gold_spans": 0,
+   "counts": {
+    "supported": 3,
+    "contradicted": 0,
+    "unsupported": 3,
+    "not_checkable": 0,
+    "claims": 6,
+    "dropped": 0,
+    "unchecked_regions": 1,
+    "uncovered_before_resplit": 1,
+    "demoted_by_verifier": 3,
+    "claims_with_pronoun": 3,
+    "unresolved_reference": 2,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Pork chops can be baked at 425 degrees F for 20 minutes or until the internal temperature reaches 145 degrees F.",
+     "spans": [
+      [
+       35,
+       132
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "To make pork chops, you can bake them at 425 degrees F for 20 minutes or until the internal temperature reaches 145 degrees F.",
+     "spans": [
+      [
+       35,
+       132
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Pork chops can be sautéed in a skillet with a little oil over medium heat.",
+     "spans": [
+      [
+       137,
+       195
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "To make pork chops, you can sauté them in a skillet with a little oil over medium heat.",
+     "spans": [
+      [
+       137,
+       195
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Pork chops can be stuffed by cutting a pocket in the side and filling it with a mixture of feta cheese, pesto, and pine nuts.",
+     "spans": [
+      [
+       210,
+       329
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The edges of the pocket can be secured with toothpicks if needed.",
+     "spans": [
+      [
+       331,
+       388
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 0,
+     "end": 34,
+     "text": "To make pork chops, you can either"
+    }
+   ]
+  },
+  {
+   "id": "17084",
+   "task": "QA",
+   "gold_spans": 1,
+   "counts": {
+    "supported": 6,
+    "contradicted": 0,
+    "unsupported": 8,
+    "not_checkable": 0,
+    "claims": 14,
+    "dropped": 0,
+    "unchecked_regions": 4,
+    "uncovered_before_resplit": 4,
+    "demoted_by_verifier": 1,
+    "claims_with_pronoun": 2,
+    "unresolved_reference": 1,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "To sketch realistic faces, start by drawing a circle and making a horizontal line below it for the chin.",
+     "spans": [
+      [
+       27,
+       103
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "unresolved_reference"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Draw the jawline and make sure both sides of the face are symmetrical.",
+     "spans": [
+      [
+       105,
+       180
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Draw guidelines on the face using either a ruler or without one.",
+     "spans": [
+      [
+       188,
+       251
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Guidelines on the face can be drawn using either a ruler or without one.",
+     "spans": [
+      [
+       188,
+       251
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "If using a ruler, make a ruler beside the drawing that is the same height as the drawing.",
+     "spans": [
+      [
+       271,
+       327
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "If using a ruler, draw faint lines through the face on labeled markings such as CENTER LINE, 2, 3, A, and C.",
+     "spans": [
+      [
+       332,
+       421
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Drawing guidelines on the face helps ensure symmetry and balance in the face.",
+     "spans": [
+      [
+       423,
+       477
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that drawing guidelines helps ensure symmetry and balance"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Drawing faint lines on labeled markings helps ensure symmetry and balance in the face.",
+     "spans": [
+      [
+       423,
+       477
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that the faint lines help ensure symmetry",
+      "that the faint lines help ensure balance"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "When drawing a heroic male character, focus on placing facial features optimally and emphasizing features that make the character appear manly and heroic.",
+     "spans": [
+      [
+       479,
+       632
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "For a heroic male character, place the eyes slightly above the center of the face.",
+     "spans": [
+      [
+       647,
+       699
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "place the eyes slightly above the center of the face",
+      "heroic male character eye placement"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "For a heroic male character, the eyes are placed slightly above the center of the face.",
+     "spans": [
+      [
+       647,
+       699
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the eyes are placed slightly above the center of the face",
+      "eyes placement for a heroic male character"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "For a heroic male character, draw the eyebrows thicker and more arched.",
+     "spans": [
+      [
+       704,
+       745
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "draw the eyebrows thicker",
+      "more arched",
+      "eyebrows"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "For a heroic male character, the eyebrows are drawn thicker and more arched.",
+     "spans": [
+      [
+       704,
+       745
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "the eyebrows are drawn thicker",
+      "the eyebrows are drawn more arched"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "For a heroic male character, consider drawing the nose larger and giving it a slight upturn.",
+     "spans": [
+      [
+       761,
+       823
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "drawing the nose larger",
+      "giving it a slight upturn"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 0,
+     "end": 25,
+     "text": "To sketch realistic faces"
+    },
+    {
+     "start": 182,
+     "end": 186,
+     "text": "Next"
+    },
+    {
+     "start": 253,
+     "end": 269,
+     "text": "If using a ruler"
+    },
+    {
+     "start": 634,
+     "end": 645,
+     "text": "For example"
+    }
+   ]
+  },
+  {
+   "id": "17662",
+   "task": "QA",
+   "gold_spans": 1,
+   "counts": {
+    "supported": 8,
+    "contradicted": 0,
+    "unsupported": 13,
+    "not_checkable": 1,
+    "claims": 22,
+    "dropped": 0,
+    "unchecked_regions": 2,
+    "uncovered_before_resplit": 2,
+    "demoted_by_verifier": 7,
+    "claims_with_pronoun": 1,
+    "unresolved_reference": 0,
+    "claims_with_added_names": 0,
+    "forced_checkable": 0
+   },
+   "claims": [
+    {
+     "claim": "Based on the given passages, here is how to grow and prune cilantro.",
+     "spans": [
+      [
+       6,
+       73
+      ]
+     ],
+     "verdict": "not_checkable",
+     "judge_verdict": "not_checkable",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Cilantro seeds should be planted 1/4 inch deep.",
+     "spans": [
+      [
+       97,
+       126
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Plant the cilantro seeds 1/4 inch deep.",
+     "spans": [
+      [
+       97,
+       126
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Cilantro seeds should be spaced 6-8 inches apart.",
+     "spans": [
+      [
+       128,
+       151
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Plant the cilantro seeds spaced 6-8 inches apart.",
+     "spans": [
+      [
+       128,
+       151
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Cilantro rows should be 1 foot apart.",
+     "spans": [
+      [
+       153,
+       173
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Plant the cilantro seeds in rows 1 foot apart.",
+     "spans": [
+      [
+       153,
+       173
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Cilantro seeds should be watered frequently to ensure plenty of moisture for germination.",
+     "spans": [
+      [
+       178,
+       249
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Water the cilantro seeds frequently to ensure plenty of moisture for germination.",
+     "spans": [
+      [
+       178,
+       249
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The cilantro plant grows to an average height of 25-30 cm.",
+     "spans": [
+      [
+       254,
+       306
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The claim concerns cilantro, while the passage describes Culantro, a different plant"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "Cilantro leaves grow as rosettes.",
+     "spans": [
+      [
+       307,
+       338
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The passage describes Culantro plants, not cilantro, and does not state that cilantro leaves grow as rosettes."
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "Each cilantro leaf is around 25-30 cm long.",
+     "spans": [
+      [
+       340,
+       370
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": true
+    },
+    {
+     "claim": "Cilantro should be pruned regularly, about every 5-7 days.",
+     "spans": [
+      [
+       396,
+       443
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Prune the cilantro plant regularly, about every 5-7 days.",
+     "spans": [
+      [
+       396,
+       443
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Cilantro should be pruned when new foliage is produced, which takes about a week.",
+     "spans": [
+      [
+       448,
+       518
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Cilantro should be pruned when new foliage is produced (passage says prune every five to seven days, not when new foliage is produced)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Prune the cilantro plant when new foliage is produced, which takes about a week.",
+     "spans": [
+      [
+       448,
+       518
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "Prune the plant when new foliage is produced (passage says prune every five to seven days, not when new foliage is produced)"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Pruning should continue until the cilantro plant produces flowers, which signals the production of seeds.",
+     "spans": [
+      [
+       523,
+       611
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "contradicted",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "Continue pruning the cilantro plant until it produces flowers, which signals the production of seeds.",
+     "spans": [
+      [
+       523,
+       611
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [
+      "entity_missing"
+     ],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The cilantro plant usually produces flowers within 3 weeks of the start of pruning.",
+     "spans": [
+      [
+       613,
+       671
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "that the three weeks are counted from the start of pruning",
+      "the word 'usually'"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The passages do not provide information on the specific timing of watering or fertilization.",
+     "spans": [
+      [
+       684,
+       775
+      ]
+     ],
+     "verdict": "unsupported",
+     "judge_verdict": "unsupported",
+     "missing_parts": [
+      "The claim is a negative statement that the passages lack information on watering timing and fertilization; passage1 does give watering timing (frequent watering, about an inch per week), contradicting it"
+     ],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The passages mention that the cilantro plant needs about an inch of water per week.",
+     "spans": [
+      [
+       781,
+       849
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    },
+    {
+     "claim": "The passages mention that cilantro needs about an inch of water per week.",
+     "spans": [
+      [
+       781,
+       849
+      ]
+     ],
+     "verdict": "supported",
+     "judge_verdict": "supported",
+     "missing_parts": [],
+     "failures": [],
+     "added_names": [],
+     "gold_overlap": false
+    }
+   ],
+   "unchecked": [
+    {
+     "start": 75,
+     "end": 91,
+     "text": "To grow cilantro"
+    },
+    {
+     "start": 373,
+     "end": 390,
+     "text": "To prune cilantro"
+    }
+   ]
+  }
+ ]
+}

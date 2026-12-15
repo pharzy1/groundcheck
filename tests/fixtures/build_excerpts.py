@@ -1,6 +1,6 @@
 """Cut the short RAGTruth excerpts the unit tests use, verbatim, from the downloaded dataset.
 
-Only records from RAGTruth's *train* split are used (the held-out test sample comes from its test
+Only records from RAGTruth's *train* split are used (some are in our dev-tune sample, where tuning is allowed) (the held-out test sample comes from its test
 split). Each excerpt is one or two sentences, located by a regex, with its record and source id.
 RAGTruth annotations: MIT License, (c) 2023 Particle Media. Source texts carry their own terms;
 only the short excerpts below are stored.
@@ -34,6 +34,12 @@ WANT = {
     "duggar_source": ("5570", "source", r"Seeing Jackson sitting on a chair in one of the rented homes was shocking\. He is the youngest Duggar son and hasn’t been featured much on social media since Counting On was canceled over three years ago\."),
     "duggar_response": ("5570", "response", r"He is the youngest Duggar son and hasn't been featured much on social media since Counting On was canceled over three years ago\."),
     "frank_source": ("2", "source", r"witnesses at the camp said the sisters both had symptoms before February 7\."),
+    # dev-tune records (dev is drawn from RAGTruth train), used for the dev-tune fixes:
+    "epa_source": ("194", "source", r"Elias Rodriguez, an EPA spokesman, said the agency's preliminary test results \"do show that there was a presence of methyl bromide in the unit where the family was staying\.\""),
+    "villa_source": ("194", "source", r"Paramedics were called to the villa, which the family was renting\."),
+    "indoors_source": ("194", "source", r"The use of the pesticide is restricted in the United States because of its acute toxicity\. It's not allowed to be used indoors\."),
+    "jutting_source": ("53", "source", r"A former banker, 29-year-old Briton Rurik Jutting, was charged with two counts of murder\."),
+    "outlook_response": ("12305", "response", r"(?s)Sure! Here's how you can set up signatures in Outlook.*any further questions\."),
 }
 
 

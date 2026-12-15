@@ -175,5 +175,50 @@
   "field": "source",
   "text": "witnesses at the camp said the sisters both had symptoms before February 7.",
   "labels": null
+ },
+ "epa_source": {
+  "response_id": "194",
+  "source_id": "15625",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "Elias Rodriguez, an EPA spokesman, said the agency's preliminary test results \"do show that there was a presence of methyl bromide in the unit where the family was staying.\"",
+  "labels": null
+ },
+ "villa_source": {
+  "response_id": "194",
+  "source_id": "15625",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "Paramedics were called to the villa, which the family was renting.",
+  "labels": null
+ },
+ "indoors_source": {
+  "response_id": "194",
+  "source_id": "15625",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "The use of the pesticide is restricted in the United States because of its acute toxicity. It's not allowed to be used indoors.",
+  "labels": null
+ },
+ "jutting_source": {
+  "response_id": "53",
+  "source_id": "15600",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "A former banker, 29-year-old Briton Rurik Jutting, was charged with two counts of murder.",
+  "labels": null
+ },
+ "outlook_response": {
+  "response_id": "12305",
+  "source_id": "14367",
+  "split": "train",
+  "task_type": "QA",
+  "field": "response",
+  "text": "Sure! Here's how you can set up signatures in Outlook based on the given passages:\n\n1. Open Outlook and click on the File tab.\n2. Click on Options in the menu list on the left side of the Account Information screen.\n3. On the Outlook Options dialog box, click on Mail in the list of options on the left side of the dialog box.\n4. On the Mail screen, click on Signatures in the Compose messages section.\n5. Click on New under the Select signature to edit box on the Signatures and Stationery dialog box.\n6. Enter a descriptive name for the signature in the edit box and click OK.\n7. In the Mail screen, click on Signatures in the Compose messages section again.\n8. Click on the signature you just created to apply it to your email.\n\nAlternatively, you can also set up signatures by clicking on the Signature button in the toolbar while composing an email, then selecting Signatures from the menu and creating a new signature.\n\nI hope that helps! Let me know if you have any further questions.",
+  "labels": []
  }
 }

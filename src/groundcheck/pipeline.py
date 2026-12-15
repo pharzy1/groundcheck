@@ -14,8 +14,8 @@ from .verify import PRONOUN, verify
 
 @dataclass(frozen=True)
 class Config:
-    split_prompt: str = "split-v3"
-    judge_prompt: str = "judge-v3"
+    split_prompt: str = "split-v4"
+    judge_prompt: str = "judge-v4"
     coverage: bool = True       # re-split uncovered sentences once; report the rest as unchecked
     acronyms: bool = True       # acronym/demonym name equivalence in the verifier
     verifier: bool = True       # False = take the judge's verdict as-is (evaluation arm (b) only)

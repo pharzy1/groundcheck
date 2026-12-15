@@ -42,9 +42,10 @@ CONFIGS = {
     "+split-v2": replace(BASELINE, coverage=True, judge_prompt="judge-v2", split_prompt="split-v2"),
     "+acronyms": replace(BASELINE, coverage=True, judge_prompt="judge-v2", split_prompt="split-v2", acronyms=True),
     "+split-v3": replace(BASELINE, coverage=True, judge_prompt="judge-v2", split_prompt="split-v3", acronyms=True),
-    "+judge-v3": Config(),   # = final
+    "+judge-v3": replace(BASELINE, coverage=True, judge_prompt="judge-v3", split_prompt="split-v3", acronyms=True),
+    "+v4": Config(),   # split-v4 + judge-v4 = final
 }
-CONFIGS["final"] = CONFIGS["+judge-v3"]
+CONFIGS["final"] = CONFIGS["+v4"]
 
 
 def overlaps(spans, a, b):

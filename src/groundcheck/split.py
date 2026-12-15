@@ -6,6 +6,8 @@ Prompt versions (the version is part of the LLM cache key):
             reported statements ("X said Y") are checkable.
   split-v3  v2 + pronouns replaced only with the answer's own words, no acronym expansion, no added
             context; claims with different subjects/predicates split; 1-2 minimal answer spans.
+  split-v4  v3 + an explicit compound-subject rule and example ("A and B did X" -> two claims);
+            on dev-tune v3 still kept compound subjects together.
 
 Deterministic additions (split-v2+): a claim marked not checkable that reports what someone said is
 made checkable (REPORTED); claims that name something the answer never names are logged
@@ -21,7 +23,7 @@ from .entities import extract
 from .llm import LLM
 from .normalize import norm
 from .sentences import sentences
-from .verify import locate
+from .verify import STOPWORDS, locate
 
 _BASE = """You split an answer into claims for fact-checking against sources.
 
@@ -50,10 +52,16 @@ Rules:
 """ + _CHECKABLE_V2 + """
 - Cover every factual statement in the answer."""
 
+_V4 = _V3.replace(
+    "\n- Each claim must stand alone, but change as little as possible:",
+    """\n- A compound subject is several subjects: "The mayor and two council members resigned" becomes "The mayor resigned" and "Two council members resigned". Split it even when the predicate is the same, because each subject can be true or false on its own.
+- Each claim must stand alone, but change as little as possible:""")
+
 PROMPTS = {
     "split-v1": _BASE.format(checkable=_CHECKABLE_V1),
     "split-v2": _BASE.format(checkable=_CHECKABLE_V2),
     "split-v3": _V3,
+    "split-v4": _V4,
 }
 
 _ITEM = {"claim": {"type": "string"}, "checkable": {"type": "boolean"}}
@@ -62,7 +70,7 @@ _SPAN_MANY = {"answer_spans": {"type": "array", "items": {"type": "string"}}}
 
 
 def _schema(version: str) -> dict:
-    props = {**_ITEM, **(_SPAN_MANY if version == "split-v3" else _SPAN_ONE)}
+    props = {**_ITEM, **(_SPAN_MANY if version in ("split-v3", "split-v4") else _SPAN_ONE)}
     return {"type": "object", "additionalProperties": False, "required": ["claims"],
             "properties": {"claims": {"type": "array", "items": {
                 "type": "object", "properties": props, "required": list(props), "additionalProperties": False}}}}
@@ -85,8 +93,10 @@ class Claim:
 
 def added_names(claim: str, answer: str) -> list[str]:
     """Proper nouns in the claim that the answer never uses (case-insensitive token match)."""
-    toks = set(re.findall(r"[\w&'-]+", norm(answer)))
-    toks |= {re.sub(r"'s$", "", t) for t in toks}
+    toks = set()
+    for t in re.findall(r"[\w&.'-]+", norm(answer)):
+        for x in (t, t.strip(".'-")):
+            toks |= {x, re.sub(r"'s$", "", x)}
     return [e.text for e in extract(claim) if e.kind == "proper" and e.value not in toks]
 
 
@@ -120,8 +130,8 @@ def split(answer: str, llm: LLM, version: str = "split-v1", only: list[str] | No
             dropped.append({"claim": c["claim"], "answer_spans": raw, "reason": "answer span not found in answer"})
             continue
         cl = Claim(c["claim"], sorted(spans), bool(c["checkable"]), resplit=bool(only))
+        cl.added_names = added_names(cl.text, answer)   # logged for every version
         if version != "split-v1":
-            cl.added_names = added_names(cl.text, answer)
             if not cl.checkable and REPORTED.search(cl.text):
                 cl.checkable, cl.forced_checkable = True, True
         claims.append(cl)
@@ -132,9 +142,17 @@ def split(answer: str, llm: LLM, version: str = "split-v1", only: list[str] | No
 _LIST_MARKER = re.compile(r"(?m)^[ \t]*(?:\d{1,3}[.)]|[-*•])[ \t]+")
 
 
+# Uncovered text made only of these words carries no checkable fact ("and", "However,",
+# "In summary, based on the given passages"): it is not reported as unchecked.
+GLUE_WORDS = STOPWORDS | set("""although though whereas while sure yes okay ok summary conclusion based given
+passage passages worth noting note notably importantly finally firstly secondly lastly instead hence
+in on at overall additionally furthermore however moreover example instance next despite remember
+important""".split())
+
+
 def uncovered(answer: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
     """Maximal runs of answer text outside every span that contain a letter or digit. Whitespace,
-    punctuation and list markers ("1.", "-") don't count."""
+    punctuation, list markers ("1.", "-") and runs made only of GLUE_WORDS don't count."""
     covered = [False] * len(answer)
     for a, b in spans:
         for i in range(a, b):
@@ -154,7 +172,9 @@ def uncovered(answer: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]
         end = i + len(seg.rstrip())
         while end > i and not answer[end - 1].isalnum():
             end -= 1
-        out.append((i, end))
+        words = re.findall(r"[^\W_]+(?:'[^\W_]+)?", answer[i:end].casefold())
+        if not all(w in GLUE_WORDS or w.replace("’", "'") in GLUE_WORDS for w in words):
+            out.append((i, end))
         i = j
     return out
 
