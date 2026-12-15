@@ -1,0 +1,179 @@
+{
+ "getty_source": {
+  "response_id": "10",
+  "source_id": "15593",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "Gordon Getty, 81, has a net worth of $2.1 billion, according to Forbes.",
+  "labels": null
+ },
+ "getty_response": {
+  "response_id": "10",
+  "source_id": "15593",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "response",
+  "text": "His net worth was estimated to be $2.1 billion.",
+  "labels": [
+   {
+    "text": "His net worth was estimated to be $2.1 billion.",
+    "label_type": "Evident Conflict"
+   }
+  ]
+ },
+ "storm_source": {
+  "response_id": "494",
+  "source_id": "15675",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "About a quarter of a million Australian homes and businesses have no power after a \"once in a decade\" storm battered Sydney and nearby areas.",
+  "labels": null
+ },
+ "storm_response": {
+  "response_id": "494",
+  "source_id": "15675",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "response",
+  "text": "A \"once in a decade\" storm battered Sydney and surrounding areas, leaving around 450,000 homes and businesses without power.",
+  "labels": [
+   {
+    "text": "leaving around 450,000 homes and businesses without power.",
+    "label_type": "Evident Conflict"
+   }
+  ]
+ },
+ "drinking_source": {
+  "response_id": "2305",
+  "source_id": "11849",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "Heavy drinking among Americans rose 17.2 percent between 2005 and 2012, largely due to rising rates among women, according to the study by the Institute for Health Metrics and Evaluation at the University of Washington, published Thursday in the American Journal of Public Health.",
+  "labels": null
+ },
+ "drinking_response": {
+  "response_id": "2305",
+  "source_id": "11849",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "response",
+  "text": "A recent study conducted by the Institute for Health Metrics and Evaluation at the University of Washington has found that heavy drinking among Americans has increased by 17.2% between 2005 and 2012.",
+  "labels": []
+ },
+ "mclean_source": {
+  "response_id": "132",
+  "source_id": "15615",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "That's some rich \"American Pie.\" The lyrics to the famed Don McLean song sold for $1.2 million Tuesday morning at an auction held by Christie's.",
+  "labels": null
+ },
+ "mclean_response": {
+  "response_id": "132",
+  "source_id": "15615",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "response",
+  "text": "The original manuscript for Don McLean's \"American Pie\" has sold at auction for $1.2m",
+  "labels": []
+ },
+ "titanic_source": {
+  "response_id": "131",
+  "source_id": "15614",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "The sketch Jack does of his beloved is dated April 14, 1912. The Titanic sank on April 15, 1912.",
+  "labels": null
+ },
+ "titanic_response": {
+  "response_id": "131",
+  "source_id": "15614",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "response",
+  "text": "April 8 is \"Rex Manning Day\" from the movie Empire Records and also the date of the Titanic's doomed voyage in 1912.",
+  "labels": [
+   {
+    "text": "Titanic's doomed voyage in 1912",
+    "label_type": "Evident Conflict"
+   }
+  ]
+ },
+ "fujian_source": {
+  "response_id": "64",
+  "source_id": "15603",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "Five out of six people were injured by broken glass and have been sent to the hospital for treatment, Xinhua news agency reported.",
+  "labels": null
+ },
+ "fujian_response": {
+  "response_id": "64",
+  "source_id": "15603",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "response",
+  "text": "An explosion at a chemical plant in China's Fujian province injured 5 people and sparked a large fire.",
+  "labels": [
+   {
+    "text": "injured 5 people",
+    "label_type": "Evident Conflict"
+   },
+   {
+    "text": "This is the second explosion at the plant in 6 years.",
+    "label_type": "Evident Baseless Info"
+   }
+  ]
+ },
+ "gaza_source": {
+  "response_id": "4242",
+  "source_id": "13878",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "Will the UN be able to evacuate 1,100,000 residents?",
+  "labels": null
+ },
+ "gaza_response": {
+  "response_id": "4242",
+  "source_id": "13878",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "response",
+  "text": "Israel has told the UN to evacuate 1.1 million residents from northern Gaza within 24 hours.",
+  "labels": []
+ },
+ "duggar_source": {
+  "response_id": "5570",
+  "source_id": "13584",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "Seeing Jackson sitting on a chair in one of the rented homes was shocking. He is the youngest Duggar son and hasn’t been featured much on social media since Counting On was canceled over three years ago.",
+  "labels": null
+ },
+ "duggar_response": {
+  "response_id": "5570",
+  "source_id": "13584",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "response",
+  "text": "He is the youngest Duggar son and hasn't been featured much on social media since Counting On was canceled over three years ago.",
+  "labels": []
+ },
+ "frank_source": {
+  "response_id": "2",
+  "source_id": "15592",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "witnesses at the camp said the sisters both had symptoms before February 7.",
+  "labels": null
+ }
+}

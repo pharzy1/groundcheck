@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "groundcheck"
+version = "0.0.1"
+description = "Claim-by-claim groundedness checking: the LLM proposes verbatim evidence, deterministic code verifies it."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/groundcheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
