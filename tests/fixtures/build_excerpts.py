@@ -39,6 +39,9 @@ WANT = {
     "villa_source": ("194", "source", r"Paramedics were called to the villa, which the family was renting\."),
     "indoors_source": ("194", "source", r"The use of the pesticide is restricted in the United States because of its acute toxicity\. It's not allowed to be used indoors\."),
     "jutting_source": ("53", "source", r"A former banker, 29-year-old Briton Rurik Jutting, was charged with two counts of murder\."),
+    "getty_andrew_source": ("10", "source", r"Andrew Getty, one of the heirs to billions of oil money, appears to have died of natural causes, a Los Angeles Police Department spokesman said\."),
+    "ningsih_from_source": ("53", "source", r"Sumarti Ningsih was from Cilacap, in Central Java, and was the mother of a five-year-old girl\."),
+    "ningsih_tourist_source": ("53", "source", r"According to the Asian Migrant Coordinating Body, Ningsih was visiting Hong Kong as a tourist and had been due to fly back to Jakarta the day after her body was found\."),
     "outlook_response": ("12305", "response", r"(?s)Sure! Here's how you can set up signatures in Outlook.*any further questions\."),
 }
 

@@ -67,8 +67,8 @@ def test_supported_blocked_when_person_differs(ex):
     src = S(doc=ex["getty_source"])
     r = verify("Andrew Getty's net worth was estimated to be $2.1 billion.", "supported",
                [Quote("doc", ex["getty_source"])], src)
-    assert r.verdict == "unsupported"
-    assert any("Andrew" in f.message for f in r.failures)
+    assert r.verdict == "unverified"      # soft failure: never supported
+    assert any(f.code == "name_missing" and "Andrew" in f.message for f in r.failures)
 
 
 def test_unresolved_pronoun_is_refused(ex):
@@ -77,7 +77,7 @@ def test_unresolved_pronoun_is_refused(ex):
     # backstop refuses "supported" (gold: Evident Conflict).
     src = S(doc=ex["getty_source"])
     r = verify(ex["getty_response"], "supported", [Quote("doc", ex["getty_source"])], src)
-    assert r.verdict == "unsupported"
+    assert r.verdict == "unverified"      # soft failure: never supported
     assert codes(r) == ["unresolved_reference"]
 
 

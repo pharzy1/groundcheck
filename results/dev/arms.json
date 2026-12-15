@@ -1,0 +1,235 @@
+{
+ "note": "Tuning set = all 150 dev responses (dev-tune 30 + dev-check 120, merged 2026-12-15 after dev-check had been scored once and read). These are tuning numbers, not held-out scores. Test (450) is untouched and is the only clean held-out score.",
+ "date": "2026-12-15",
+ "config": {
+  "split_prompt": "split-v4",
+  "judge_prompt": "judge-v4",
+  "coverage": true,
+  "acronyms": true,
+  "verifier": true,
+  "top_k": 4,
+  "anchor_window": 4,
+  "surname_rule": true,
+  "compound_resplit": true
+ },
+ "arms": [
+  {
+   "arm": "(a) baseline: full source, no quotes, no verifier",
+   "policy": "strict",
+   "responses": 150,
+   "gold_positive": 47,
+   "flagged_responses": 99,
+   "precision": 0.475,
+   "recall": 1.0,
+   "f1": 0.644,
+   "gold_unsupported_claims": 144,
+   "false_supported": 30,
+   "false_supported_rate": 0.208,
+   "gold_spans": 71,
+   "gold_spans_missed": 12,
+   "claims": 1746,
+   "checkable_claims": 1645,
+   "supported": 1343,
+   "unverified": 0,
+   "unverified_rate": 0.0,
+   "ci95": {
+    "precision": [
+     0.379,
+     0.573
+    ],
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "f1": [
+     0.549,
+     0.728
+    ]
+   },
+   "cost_if_uncached_usd": 0.22038
+  },
+  {
+   "arm": "(b) ours, verifier off",
+   "policy": "strict",
+   "responses": 150,
+   "gold_positive": 47,
+   "flagged_responses": 137,
+   "precision": 0.343,
+   "recall": 1.0,
+   "f1": 0.511,
+   "gold_unsupported_claims": 144,
+   "false_supported": 11,
+   "false_supported_rate": 0.076,
+   "gold_spans": 71,
+   "gold_spans_missed": 2,
+   "claims": 1746,
+   "checkable_claims": 1644,
+   "supported": 985,
+   "unverified": 0,
+   "unverified_rate": 0.0,
+   "ci95": {
+    "precision": [
+     0.264,
+     0.424
+    ],
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "f1": [
+     0.418,
+     0.596
+    ]
+   },
+   "cost_if_uncached_usd": 0.5455
+  },
+  {
+   "arm": "(c) ours, full, strict",
+   "policy": "strict",
+   "responses": 150,
+   "gold_positive": 47,
+   "flagged_responses": 148,
+   "precision": 0.318,
+   "recall": 1.0,
+   "f1": 0.482,
+   "gold_unsupported_claims": 144,
+   "false_supported": 7,
+   "false_supported_rate": 0.049,
+   "gold_spans": 71,
+   "gold_spans_missed": 1,
+   "claims": 1746,
+   "checkable_claims": 1645,
+   "supported": 637,
+   "unverified": 218,
+   "unverified_rate": 0.133,
+   "ci95": {
+    "precision": [
+     0.242,
+     0.392
+    ],
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "f1": [
+     0.389,
+     0.563
+    ]
+   },
+   "cost_if_uncached_usd": 0.5455
+  },
+  {
+   "arm": "(c) ours, full, lenient",
+   "policy": "lenient",
+   "responses": 150,
+   "gold_positive": 47,
+   "flagged_responses": 143,
+   "precision": 0.329,
+   "recall": 1.0,
+   "f1": 0.495,
+   "gold_unsupported_claims": 144,
+   "false_supported": 9,
+   "false_supported_rate": 0.062,
+   "gold_spans": 71,
+   "gold_spans_missed": 1,
+   "claims": 1746,
+   "checkable_claims": 1645,
+   "supported": 637,
+   "unverified": 218,
+   "unverified_rate": 0.133,
+   "ci95": {
+    "precision": [
+     0.252,
+     0.408
+    ],
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "f1": [
+     0.402,
+     0.58
+    ]
+   },
+   "cost_if_uncached_usd": 0.5455
+  }
+ ],
+ "compound_claims_resplit": 20,
+ "compound_examples": [
+  "A Delaware father was recovering from a critical illness possibly caused by pesticide exposure during a vacation in the U.S. Virgin Islands.",
+  "A Delaware father's two sons were recovering from critical illnesses possibly caused by pesticide exposure during a vacation in the U.S. Virgin Islands.",
+  "Joe Langley was reunited with their ring in Noosa, Australia.",
+  "Jenny Langley was reunited with their ring in Noosa, Australia.",
+  "Friends of Aaron Hernandez were shocked by his involvement in the murder case",
+  "Fans of Aaron Hernandez were shocked by his involvement in the murder case",
+  "The Duke of Cambridge is reportedly concerned that his children will become too exposed to the spotlight.",
+  "The Duchess of Cambridge is reportedly concerned that her children will become too exposed to the spotlight.",
+  "The Duke of Cambridge has kept his children away from the public eye.",
+  "The Duchess of Cambridge has kept her children away from the public eye.",
+  "The Duke of Cambridge has sent his children to school together.",
+  "The Duchess of Cambridge has sent her children to school together.",
+  "Prince Charles has made it clear that he wants to focus on raising his family first.",
+  "Camilla has made it clear that she wants to focus on raising her family first.",
+  "The disappearance of Lauren Spierer is almost impossible to solve.",
+  "The disappearance of Dulce Alavez is almost impossible to solve.",
+  "Bill Richard is the parent of 8-year-old Martin Richard.",
+  "Denise Richard is the parent of 8-year-old Martin Richard.",
+  "The pranksters are safe for now.",
+  "The pranksters' families are safe for now.",
+  "The Indian Air Force is working to provide aid to the affected areas in Nepal.",
+  "The Nepalese army is working to provide aid to the affected areas in Nepal.",
+  "Choudhury's wife has reportedly distanced herself from him due to the allegations.",
+  "Choudhury's children have reportedly distanced themselves from him due to the allegations.",
+  "The Scott family is demanding accountability from law enforcement.",
+  "Scott's supporters are demanding accountability from law enforcement.",
+  "Civil rights leaders are calling for reform.",
+  "Legal experts are calling for reform.",
+  "Kelly Ripa has been married since 1996",
+  "Mark Consuelos has been married since 1996",
+  "Kelly Ripa has an easygoing demeanor on the show",
+  "Mark Consuelos has an easygoing demeanor on the show",
+  "Kelly Ripa and Mark Consuelos have a flirty dynamic that sets them apart from other talk shows",
+  "Kelly Ripa has a flirty dynamic that sets her apart from other talk shows",
+  "Mark Consuelos has a flirty dynamic that sets him apart from other talk shows",
+  "Sorbet is a frozen dessert",
+  "Gelato is a frozen dessert",
+  "Sorbet has different ingredients",
+  "Gelato has different ingredients",
+  "Nausea was specifically reported by 43,193 people"
+ ],
+ "overturns": {
+  "overturned_claims": 369,
+  "single_class": {
+   "names only": 152,
+   "missing parts only": 35,
+   "pronouns only": 29,
+   "evidence only": 26,
+   "numbers/dates only": 23,
+   "anchors only": 17,
+   "quote only": 7
+  },
+  "several_total": 80,
+  "several": {
+   "several: anchors + names": 35,
+   "several: missing parts + names": 13,
+   "several: evidence + names": 8,
+   "several: names + numbers/dates": 5,
+   "several: missing parts + pronouns": 3,
+   "several: evidence + missing parts": 2,
+   "several: numbers/dates + pronouns": 2,
+   "several: missing parts + numbers/dates": 2,
+   "several: anchors + evidence": 2,
+   "several: evidence + missing parts + numbers/dates": 1,
+   "several: anchors + names + numbers/dates": 1,
+   "several: anchors + missing parts": 1,
+   "several: evidence + missing parts + names": 1,
+   "several: anchors + evidence + names": 1,
+   "several: anchors + missing parts + names": 1,
+   "several: anchors + evidence + missing parts + names": 1,
+   "several: evidence + missing parts + names + numbers/dates": 1
+  }
+ },
+ "run_cost_usd": 0.22038,
+ "project_total_usd": 1.12693,
+ "wall_s": 246.1
+}

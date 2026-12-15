@@ -37,8 +37,16 @@ The judge proposes a verdict plus quotes. Its verdict counts only if the quotes 
                     meta-statement); otherwise the claim is checkable and becomes unsupported
   unsupported    -> stays unsupported (no evidence needed)
 
-Any failure makes the final verdict "unsupported", with the reasons recorded. Nothing can become
-"supported" without passing every check.
+Hard and soft failures. A failed name match (name_missing), an anchor outside the window
+(anchor_too_far) and the pronoun backstop (unresolved_reference) are soft: if the judge proposed
+"supported" and only soft checks failed, the final verdict is "unverified" (never "supported").
+Every other failure is hard and makes the verdict "unsupported". Nothing becomes "supported"
+without passing every check. Reasons are always recorded.
+
+Surname rule (surname_rule=True, soft-check relief): a multi-word name in the claim ("Sumarti
+Ningsih") counts as matched if the quotes contain its surname ("Ningsih"), the full name appears
+earlier in the same document than the quote, and no other full name in that document ends in the
+same surname ("Andrew Getty" vs "Gordon Getty": no relief).
 
 Known blind spot: negation and other meaning changes that keep the same words and entities ("rose"
 vs "did not rise") pass these checks; only the judge can catch them.
@@ -47,12 +55,14 @@ from __future__ import annotations
 
 import re
 
-from .entities import equivalent_names, extract, matches
+from .entities import equivalent_names, extract, matches, name_runs, _key
 from .normalize import Normalized, normalize
 from .sentences import index_of, sentences
-from .types import VERDICTS, Evidence, Failure, Quote, Source, VerifyResult
+from .types import SOFT_FAILURES, VERDICTS, Evidence, Failure, Quote, Source, VerifyResult
 
-ANCHOR_WINDOW = 2              # anchor may sit in the evidence quote's sentence or this many before
+ANCHOR_WINDOW = 2              # default: anchor may sit in the evidence quote's sentence or this many before
+                               # (anchor_window="paragraph": anywhere in the quote's paragraph, by line breaks)
+NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
 MIN_QUOTE_WORDS = 3            # per quote
 MIN_EVIDENCE_WORDS = 4         # all located quotes together
 MIN_SHARED_CONTENT_WORDS = 1   # content words shared by claim and evidence (0 if the claim has none)
@@ -116,7 +126,7 @@ def locate_all(quote: str, doc: Normalized) -> list[tuple[int, int]]:
 
 
 def check_entities(claim: str, evidence_text: str, kinds: set[str] | None = None, anchor_text: str = "",
-                   acronyms: bool = True) -> list[dict]:
+                   acronyms: bool = True, surname_found: set[int] | None = None) -> list[dict]:
     """For each entity in the claim (optionally only some kinds): is it in the evidence text?
     Proper nouns may also come from anchor_text, or (acronyms=True) through a name equivalence."""
     span_entities = extract(evidence_text)
@@ -136,6 +146,8 @@ def check_entities(claim: str, evidence_text: str, kinds: set[str] | None = None
                 via = "anchor"
             elif i in equiv:
                 via = "equivalence"
+            elif surname_found and i in surname_found:
+                via = "surname"
             else:
                 via = None
         else:
@@ -144,10 +156,49 @@ def check_entities(claim: str, evidence_text: str, kinds: set[str] | None = None
     return out
 
 
+def _paragraphs(text: str) -> list[tuple[int, int]]:
+    out, start = [], 0
+    for m in re.finditer(r"\n+", text):
+        out.append((start, m.start()))
+        start = m.end()
+    out.append((start, len(text)))
+    return out
+
+
+def surname_relief(claim: str, claim_entities, evidence: list[Evidence], sources: dict[str, Source],
+                   cache: dict[str, Normalized]) -> set[int]:
+    """Indexes of claim proper nouns matched by the surname rule (see module docstring)."""
+    found = set()
+    for a, b, words in name_runs(claim):
+        keys = [_key(w) for w in words]
+        core = [k for k in keys if k.replace(".", "") not in NAME_SUFFIXES]
+        if len(core) < 2:
+            continue
+        first, surname = core[0], core[-1]
+        full = re.sub(r"['’]s$", "", claim[a:b])
+        for ev in evidence:
+            ev_keys = {_key(m.group(0)) for m in re.finditer(r"[A-Za-z][\w.'’&-]*", ev.text)}
+            if surname not in ev_keys:
+                continue
+            doc = sources[ev.doc_id].text
+            earlier = [s for s, _ in locate_all(full, cache[ev.doc_id]) if s < ev.start]
+            if not earlier:
+                continue
+            clash = [w for _, _, w in name_runs(doc)
+                     if [_key(x) for x in w if _key(x).replace(".", "") not in NAME_SUFFIXES][-1:] == [surname]
+                     and _key(w[0]) != first]
+            if clash:
+                continue
+            found |= {i for i, e in enumerate(claim_entities) if e.kind == "proper" and a <= e.start < b}
+            break
+    return found
+
+
 def verify(claim: str, proposed_verdict: str, quotes: list[Quote], sources: dict[str, Source],
            checkable: bool = True, _normalized: dict[str, Normalized] | None = None,
            missing_parts: list[str] | None = None, anchors: list[Quote] | None = None,
-           acronyms: bool = True) -> VerifyResult:
+           acronyms: bool = True, anchor_window: int | str = ANCHOR_WINDOW,
+           surname_rule: bool = False) -> VerifyResult:
     res = VerifyResult(verdict="unsupported", proposed_verdict=proposed_verdict)
     if proposed_verdict not in VERDICTS:
         res.failures.append(Failure("invalid_verdict", f"judge returned {proposed_verdict!r}"))
@@ -204,16 +255,19 @@ def verify(claim: str, proposed_verdict: str, quotes: list[Quote], sources: dict
         if not hits:
             res.failures.append(Failure("anchor_not_found", f"anchor not found in {a.doc_id}: {a.text!r}"))
             continue
-        sents = sentences(src.text)
+        sents = _paragraphs(src.text) if anchor_window == "paragraph" else sentences(src.text)
+        back = 0 if anchor_window == "paragraph" else int(anchor_window)
         allowed = []
         for ev in res.evidence:
             if ev.doc_id == a.doc_id:
-                allowed.append((index_of(sents, ev.start) - ANCHOR_WINDOW, index_of(sents, ev.end - 1)))
+                lo, hi = index_of(sents, ev.start) - back, index_of(sents, ev.end - 1)
+                allowed.append((lo, hi if anchor_window != "paragraph" else lo))
         ok = [(s, e) for s, e in hits
               if any(lo <= index_of(sents, s) and index_of(sents, e - 1) <= hi for lo, hi in allowed)]
         if not ok:
-            res.failures.append(Failure("anchor_too_far",
-                                        f"anchor {a.text!r} is not within {ANCHOR_WINDOW} sentences before an evidence quote"))
+            where = "the evidence quote's paragraph" if anchor_window == "paragraph" else \
+                f"{anchor_window} sentences before an evidence quote"
+            res.failures.append(Failure("anchor_too_far", f"anchor {a.text!r} is not within {where}"))
             continue
         s, e = ok[0]
         res.anchors.append(Evidence(a.doc_id, s, e, src.text[s:e], len(hits)))
@@ -249,11 +303,15 @@ def verify(claim: str, proposed_verdict: str, quotes: list[Quote], sources: dict
 
     # check 2
     kinds = None if proposed_verdict == "supported" else {"proper"}
-    res.checked_entities = check_entities(claim, joined, kinds, anchor_text=" … ".join(anchor_texts), acronyms=acronyms)
+    relief = surname_relief(claim, claim_entities, res.evidence, sources, cache) if surname_rule else set()
+    res.checked_entities = check_entities(claim, joined, kinds, anchor_text=" … ".join(anchor_texts), acronyms=acronyms,
+                                          surname_found=relief)
     for ce in res.checked_entities:
         if not ce["found"]:
-            res.failures.append(Failure("entity_missing",
-                                        f"{ce['kind']} {ce['text']!r} from the claim is not in the quoted evidence"))
+            code = "name_missing" if ce["kind"] == "proper" else "entity_missing"
+            res.failures.append(Failure(code, f"{ce['kind']} {ce['text']!r} from the claim is not in the quoted evidence"))
     if not res.failures:
         res.verdict = proposed_verdict
+    elif proposed_verdict == "supported" and all(f.code in SOFT_FAILURES for f in res.failures):
+        res.verdict = "unverified"
     return res

@@ -3,7 +3,13 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 
-VERDICTS = ("supported", "unsupported", "contradicted", "not_checkable")
+VERDICTS = ("supported", "unsupported", "contradicted", "not_checkable")   # what the judge may propose
+# Final verdicts add "unverified": the judge said supported, the quotes exist and every number, date
+# and amount matches, but a soft check failed (a name not matched in the quotes, an anchor outside
+# the window, an unresolved pronoun). Never counted as supported.
+FINAL_VERDICTS = VERDICTS + ("unverified",)
+SOFT_FAILURES = frozenset({"name_missing", "anchor_too_far", "unresolved_reference"})
+# Every other failure code is hard: the claim is "unsupported".
 
 
 @dataclass
@@ -33,8 +39,9 @@ class Evidence:
 class Failure:
     code: str          # invalid_verdict | not_checkable_not_allowed | no_quotes | unknown_doc |
                        # quote_too_short | quote_not_found | quote_wrong_doc | evidence_too_short |
-                       # evidence_off_topic | unresolved_reference | entity_missing | anchor_not_found |
-                       # anchor_too_far | judge_missing_parts
+                       # evidence_off_topic | unresolved_reference | entity_missing (number, date,
+                       # percent, currency) | name_missing (proper noun) | anchor_not_found |
+                       # anchor_too_far | judge_missing_parts. SOFT_FAILURES are soft, the rest hard.
     message: str
 
 

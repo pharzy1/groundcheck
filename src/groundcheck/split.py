@@ -89,6 +89,7 @@ class Claim:
     added_names: list[str] = field(default_factory=list)
     forced_checkable: bool = False
     resplit: bool = False
+    compound_resplit: bool = False
 
 
 def added_names(claim: str, answer: str) -> list[str]:
@@ -100,7 +101,27 @@ def added_names(claim: str, answer: str) -> list[str]:
     return [e.text for e in extract(claim) if e.kind == "proper" and e.value not in toks]
 
 
-def _ask(answer: str, llm: LLM, version: str, only: list[str] | None) -> list[dict]:
+# Deterministic compound-subject check (after splitting). A claim whose text still has a compound
+# subject -- "X and his/her/their/its Y <verb>", or a sentence starting "X and Y are/were/have/had" -- goes back to the splitter once with
+# COMPOUND_INSTRUCTION. Cache/version key: "<split version>+compound-v1".
+COMPOUND = re.compile(
+    r"\band (?:his|her|their|its) (?:\w+ ){0,2}\w+ (?:are|were|is|was|have|has|had|became|will)\b"
+    r"|^(?:the |a |an )?[\w'-]+(?: [\w'-]+){0,3} and (?:the |a |an )?[\w'-]+(?: [\w'-]+){0,3} (?:are|were|have|had)\b",
+    re.IGNORECASE)
+COMPOUND_VERSION = "compound-v1"
+COMPOUND_INSTRUCTION = (
+    "The statement in <split_only> has a compound subject (several people or things joined by \"and\"). "
+    "Write one claim per subject, each with the full predicate: \"A mother and her daughter were injured\" "
+    "becomes \"A mother was injured\" and \"The mother's daughter was injured\". Keep each subject's own "
+    "details with it, and use the same answer_spans rules as always.")
+
+
+def has_compound_subject(claim: str) -> bool:
+    return bool(COMPOUND.search(claim))
+
+
+def _ask(answer: str, llm: LLM, version: str, only: list[str] | None, instruction: str = "",
+         key_version: str = "") -> list[dict]:
     user = f"<answer>\n{answer}\n</answer>"
     purpose = "split"
     if only:
@@ -108,16 +129,20 @@ def _ask(answer: str, llm: LLM, version: str, only: list[str] | None) -> list[di
         user += (f"\n\n<split_only>\n{joined}\n</split_only>\n\nSplit only the statements in <split_only>. "
                  "Use the rest of the answer only to resolve references.")
         purpose = "resplit"
-    out = llm.json(purpose=purpose, version=version, system=PROMPTS[version], user=user,
+    if instruction:
+        user += "\n\n" + instruction
+        purpose = "compound"
+    out = llm.json(purpose=purpose, version=key_version or version, system=PROMPTS[version], user=user,
                    schema=_schema(version), max_tokens=4000)
     return out["data"]["claims"]
 
 
-def split(answer: str, llm: LLM, version: str = "split-v1", only: list[str] | None = None) -> tuple[list[Claim], list[dict]]:
+def split(answer: str, llm: LLM, version: str = "split-v1", only: list[str] | None = None,
+          instruction: str = "", key_version: str = "") -> tuple[list[Claim], list[dict]]:
     """Returns (claims, dropped). A claim whose span is not found in the answer is dropped and
     reported, never checked silently."""
     claims, dropped = [], []
-    for c in _ask(answer, llm, version, only):
+    for c in _ask(answer, llm, version, only, instruction, key_version):
         raw = c["answer_spans"][:MAX_SPANS] if "answer_spans" in c else [c["answer_span"]]
         spans = []
         for s in raw:
@@ -182,3 +207,25 @@ def uncovered(answer: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]
 def uncovered_sentences(answer: str, regions: list[tuple[int, int]]) -> list[str]:
     sents = sentences(answer)
     return [answer[a:b] for a, b in sents if any(a < re_ and rs < b for rs, re_ in regions)]
+
+
+def split_compounds(answer: str, claims: list[Claim], llm: LLM, version: str) -> tuple[list[Claim], int, list[dict]]:
+    """Send each claim with a compound subject back to the splitter once. A claim is replaced only if
+    the splitter returns 2+ claims for it. Returns (claims, number replaced, dropped)."""
+    out, changed, dropped = [], 0, []
+    for c in claims:
+        if not (c.checkable and has_compound_subject(c.text)):
+            out.append(c)
+            continue
+        span_text = " ... ".join(answer[a:b] for a, b in c.spans)
+        new, d = split(answer, llm, version, only=[f"{span_text}  (claim: {c.text})"],
+                       instruction=COMPOUND_INSTRUCTION, key_version=f"{version}+{COMPOUND_VERSION}")
+        dropped += d
+        if len(new) >= 2:
+            changed += 1
+            for n in new:
+                n.compound_resplit = True
+            out += new
+        else:
+            out.append(c)
+    return out, changed, dropped

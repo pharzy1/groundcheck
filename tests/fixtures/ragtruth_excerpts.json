@@ -212,6 +212,33 @@
   "text": "A former banker, 29-year-old Briton Rurik Jutting, was charged with two counts of murder.",
   "labels": null
  },
+ "getty_andrew_source": {
+  "response_id": "10",
+  "source_id": "15593",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "Andrew Getty, one of the heirs to billions of oil money, appears to have died of natural causes, a Los Angeles Police Department spokesman said.",
+  "labels": null
+ },
+ "ningsih_from_source": {
+  "response_id": "53",
+  "source_id": "15600",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "Sumarti Ningsih was from Cilacap, in Central Java, and was the mother of a five-year-old girl.",
+  "labels": null
+ },
+ "ningsih_tourist_source": {
+  "response_id": "53",
+  "source_id": "15600",
+  "split": "train",
+  "task_type": "Summary",
+  "field": "source",
+  "text": "According to the Asian Migrant Coordinating Body, Ningsih was visiting Hong Kong as a tourist and had been due to fly back to Jakarta the day after her body was found.",
+  "labels": null
+ },
  "outlook_response": {
   "response_id": "12305",
   "source_id": "14367",
