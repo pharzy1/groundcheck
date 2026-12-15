@@ -6,17 +6,24 @@ Only these changes are made, and only to compare text (offsets always refer to t
   quotes       all single/double quote and apostrophe variants (' " ‘ ’ ‚ ‛ “ ” „ ‟ ′ ″ « » `) -> '
   dashes       hyphen and dash variants (‐ ‑ ‒ – — ― − ﹘ ﹣ －) -> -
   compat       Unicode NFKC per character (ligatures like "ﬁ" -> "fi", full-width forms, "…" -> "...")
+  hyphens      a hyphen or dash directly between two letters is dropped, including one followed by
+               a line break ("inter-\nnational" = "international"; "well-known" = "wellknown";
+               "Bergen–Belsen" = "Bergen-Belsen"), on both sides, so line-break hyphenation in PDFs
+               and hyphen/dash variants compare equal. Spaced dashes (" — ") become "-".
   case         casefold
 Nothing else: no stemming, no punctuation removal, no number rewriting.
 """
 from __future__ import annotations
 
+import re
 import unicodedata
 from dataclasses import dataclass
 
 QUOTES = set("'\"‘’‚‛“”„‟′″«»`´")
 DASHES = set("‐‑‒–—―−﹘﹣－")
-ZERO_WIDTH = set("​‌‍⁠﻿­")
+ZERO_WIDTH = set("\u200b\u200c\u200d\u2060\ufeff\u00ad")  # zero-width space/joiners, word joiner, BOM, soft hyphen
+HYPHEN_BETWEEN_LETTERS = re.compile(
+    r"(?<=[^\W\d_])[-\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe58\ufe63\uff0d](?:[ \t]*\r?\n[ \t]*)?(?=[^\W\d_])")
 
 
 @dataclass(frozen=True)
@@ -48,8 +55,11 @@ def normalize(text: str) -> Normalized:
     out: list[str] = []
     starts: list[int] = []
     ends: list[int] = []
+    drop = set()
+    for m in HYPHEN_BETWEEN_LETTERS.finditer(text):
+        drop.update(range(m.start(), m.end()))
     for i, c in enumerate(text):
-        rep = _char(c)
+        rep = "" if i in drop else _char(c)
         for ch in rep:
             if ch == " " and (not out or out[-1] == " "):
                 if out and out[-1] == " ":

@@ -31,8 +31,9 @@ class Evidence:
 
 @dataclass
 class Failure:
-    code: str          # quote_not_found | unknown_doc | quote_too_short | no_quotes | entity_missing |
-                       # not_checkable_not_allowed | invalid_verdict
+    code: str          # invalid_verdict | not_checkable_not_allowed | no_quotes | unknown_doc |
+                       # quote_too_short | quote_not_found | quote_wrong_doc | evidence_too_short |
+                       # evidence_off_topic | unresolved_reference | entity_missing
     message: str
 
 

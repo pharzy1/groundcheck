@@ -19,14 +19,17 @@ supported):
   - any decimal digits (0-9 and other Unicode Nd digits) not claimed by a rule above become a number
     entity, so no digit goes unchecked; superscripts in units ("cm³") are not quantities and are skipped
   - proper nouns: capitalized tokens or acronyms, except single letters and common English words
-    (COMMON), which are capitalized mostly because they start a sentence. Month names are dates
-    ("in April" = (None, 4, None)); "May" alone is not, because it is also a verb
+    (COMMON), which are capitalized mostly because they start a sentence. Weekday names are common
+    words (not required). Month names are dates, not proper nouns: "in April" = (None, 4, None) and
+    is checked as a date; "May" alone is not, because it is also a verb
 """
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
+
+from .normalize import norm
 
 SCALE = {"thousand": 10**3, "k": 10**3, "million": 10**6, "mn": 10**6, "m": 10**6,
          "billion": 10**9, "bn": 10**9, "b": 10**9, "trillion": 10**12, "tn": 10**12}
@@ -58,7 +61,12 @@ yesterday tomorrow now then according based is are was were be been being has ha
 can could will would shall should may might must not yes one two three four five six seven eight
 nine ten many several local officials police authorities researchers scientists experts residents
 people students users customers report reports study studies data analysis results result article
-summary passage text source sources answer response question overall in-addition some""".split())
+summary passage text source sources answer response question overall in-addition some
+monday tuesday wednesday thursday friday saturday sunday mon tue tues wed thu thur thurs fri sat sun
+instead indeed likewise similarly nevertheless nonetheless consequently hence accordingly besides
+otherwise rather perhaps maybe certainly clearly notably specifically generally typically usually
+often sometimes always never once twice following given including regarding concerning amid
+among upon via per""".split())
 
 _NUM = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+"
 _SCALE_WORD = r"thousand|million|billion|trillion|mn|bn|tn"
@@ -171,8 +179,8 @@ def extract(text: str) -> list[Entity]:
         if not free(a, b):
             continue
         tok = m.group(0).rstrip(".")
-        low = re.sub(r"['’]s$", "", tok.casefold())
-        if len(tok) == 1 or low in COMMON:
+        low = re.sub(r"'s$", "", norm(tok))
+        if len(tok) == 1 or low in COMMON or re.sub(r"'s$", "", tok.casefold()) in COMMON:
             continue
         taken.append((a, a + len(tok)))
         out.append(Entity("proper", tok, a, a + len(tok), low))
@@ -212,12 +220,11 @@ def matches(claim_e: Entity, span_entities: list[Entity], span_text_norm: str) -
     """Is the claim entity present, in an equivalent form, among the span's entities?"""
     k, v = claim_e.kind, claim_e.value
     if k == "proper":
-        raw = re.findall(r"[\w&.'’-]+", span_text_norm)
         toks = set()
-        for t in raw:
-            for x in (t, t.strip(".'’-")):
+        for t in re.findall(r"[\w&.'-]+", span_text_norm):
+            for x in (t, t.strip(".'-")):
                 toks.add(x)
-                toks.add(re.sub(r"['’]s$", "", x))
+                toks.add(re.sub(r"'s$", "", x))
         return v in toks
     for s in span_entities:
         if k == "number" and v in _num_values(s):

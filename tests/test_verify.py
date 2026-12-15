@@ -28,10 +28,10 @@ def test_supported_with_equivalent_percent_passes(ex):
 
 
 def test_supported_across_two_quotes_passes_and_records_offsets(ex):
-    # 132: "American Pie" is in the first source sentence, "$1.2 million" in the second
+    # 132: "American Pie" is in the first source sentence, "$1.2 million" and "auction" in the second
     src = S(doc=ex["mclean_source"])
     quotes = [Quote("doc", "That's some rich \"American Pie.\""),
-              Quote("doc", "The lyrics to the famed Don McLean song sold for $1.2 million")]
+              Quote("doc", "The lyrics to the famed Don McLean song sold for $1.2 million Tuesday morning at an auction held by Christie's.")]
     r = verify(ex["mclean_response"], "supported", quotes, src)
     assert r.verdict == "supported", r.failures
     for ev in r.evidence:
@@ -71,13 +71,14 @@ def test_supported_blocked_when_person_differs(ex):
     assert any("Andrew" in f.message for f in r.failures)
 
 
-def test_limitation_unresolved_pronoun_passes(ex):
+def test_unresolved_pronoun_is_refused(ex):
     # 10 again, with the response's own wording "His net worth ...": nothing in the claim names the
-    # person, so the entity check has nothing to catch. Documented limitation: claims must be
-    # decontextualized by the splitter for the verifier to catch person swaps.
+    # person, so the entity check alone could not catch the Andrew/Gordon swap. The reference
+    # backstop refuses "supported" (gold: Evident Conflict).
     src = S(doc=ex["getty_source"])
     r = verify(ex["getty_response"], "supported", [Quote("doc", ex["getty_source"])], src)
-    assert r.verdict == "supported"
+    assert r.verdict == "unsupported"
+    assert codes(r) == ["unresolved_reference"]
 
 
 # --- check 1 failures ---------------------------------------------------------------------------
@@ -97,7 +98,8 @@ def test_quote_with_ellipsis_is_not_verbatim(ex):
 def test_quote_from_wrong_or_unknown_document(ex):
     src = S(a=ex["storm_source"], b=ex["getty_source"])
     claim = ex["drinking_response"]
-    assert codes(verify(claim, "supported", [Quote("a", ex["getty_source"])], src)) == ["quote_not_found"]
+    assert codes(verify(claim, "supported", [Quote("a", ex["getty_source"])], src)) == ["quote_wrong_doc"]
+    assert codes(verify(claim, "supported", [Quote("a", ex["drinking_source"])], src)) == ["quote_not_found"]
     assert codes(verify(claim, "supported", [Quote("zzz", ex["getty_source"])], src)) == ["unknown_doc"]
 
 

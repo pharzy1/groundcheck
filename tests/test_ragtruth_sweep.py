@@ -2,7 +2,9 @@
 
 1. The extractor runs on every response and source, and leaves no decimal digit unchecked.
 2. Every response sentence (5+ words) that appears verbatim in its source is accepted as supported
-   when quoted in full: normalization and entity parsing must not cause false rejections.
+   when quoted in full: normalization, entity parsing and the minimum-evidence rule must not cause
+   false rejections. Sentences refused only by the reference backstop (a pronoun and no proper
+   noun, e.g. "He had been shot six times.") are counted separately: that refusal is intended.
 """
 import json
 import re
@@ -44,7 +46,7 @@ def test_no_unchecked_digits(train):
 
 
 def test_verbatim_sentences_are_accepted(train):
-    total, rejected = 0, []
+    total, backstop, rejected = 0, 0, []
     for r, s in train:
         ns = norm(s)
         for sent in re.split(r"(?<=[.!?])\s+", r["response"]):
@@ -52,7 +54,11 @@ def test_verbatim_sentences_are_accepted(train):
                 continue
             total += 1
             v = verify(sent, "supported", [Quote("d", sent)], {"d": Source("d", s)})
-            if v.verdict != "supported":
+            codes = {f.code for f in v.failures}
+            if codes == {"unresolved_reference"}:
+                backstop += 1
+            elif v.verdict != "supported":
                 rejected.append((r["id"], sent, [f.message for f in v.failures]))
+    print(f"verbatim sentences: {total}; refused by the reference backstop only: {backstop}")
     assert total > 2000
     assert not rejected, rejected[:5]
