@@ -1,0 +1,703 @@
+{
+ "label": "analysis after the test run (descriptive only; not pre-registered; nothing re-scored)",
+ "source": "results/test/test-results.json run; final arm judge-q1 quotes before verification",
+ "quotes_total": 6103,
+ "not_found_total": 83,
+ "classes": {
+  "punctuation_whitespace": {
+   "count": 19,
+   "per_1000_quotes": 3.11
+  },
+  "ellipsis_splice": {
+   "count": 0,
+   "per_1000_quotes": 0.0
+  },
+  "truncated_at_boundary": {
+   "count": 53,
+   "per_1000_quotes": 8.68
+  },
+  "names_or_numbers": {
+   "count": 7,
+   "per_1000_quotes": 1.15
+  },
+  "words_changed": {
+   "count": 2,
+   "per_1000_quotes": 0.33
+  },
+  "not_in_source": {
+   "count": 2,
+   "per_1000_quotes": 0.33
+  }
+ },
+ "cut_mid_word": 0,
+ "content_changing": {
+  "count": 9,
+  "per_1000_quotes": 1.47
+ },
+ "items": [
+  {
+   "record": "57",
+   "claim_index": 3,
+   "quote_index": 1,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "204",
+   "claim_index": 7,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "206",
+   "claim_index": 1,
+   "quote_index": 1,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "465",
+   "claim_index": 11,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "601",
+   "claim_index": 2,
+   "quote_index": 1,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "616",
+   "claim_index": 9,
+   "quote_index": 0,
+   "class": "words_changed",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.98
+  },
+  {
+   "record": "620",
+   "claim_index": 3,
+   "quote_index": 0,
+   "class": "names_or_numbers",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.977
+  },
+  {
+   "record": "927",
+   "claim_index": 1,
+   "quote_index": 0,
+   "class": "names_or_numbers",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.982
+  },
+  {
+   "record": "1109",
+   "claim_index": 6,
+   "quote_index": 1,
+   "class": "not_in_source",
+   "integrity_kind": "not_in_source",
+   "similarity": 0.429
+  },
+  {
+   "record": "1109",
+   "claim_index": 8,
+   "quote_index": 0,
+   "class": "names_or_numbers",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.929
+  },
+  {
+   "record": "1112",
+   "claim_index": 4,
+   "quote_index": 0,
+   "class": "names_or_numbers",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.97
+  },
+  {
+   "record": "1185",
+   "claim_index": 8,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "1186",
+   "claim_index": 5,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "1454",
+   "claim_index": 4,
+   "quote_index": 0,
+   "class": "names_or_numbers",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.973
+  },
+  {
+   "record": "1598",
+   "claim_index": 4,
+   "quote_index": 2,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "1621",
+   "claim_index": 0,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "1623",
+   "claim_index": 1,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "1623",
+   "claim_index": 2,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "1624",
+   "claim_index": 1,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "1624",
+   "claim_index": 2,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "1624",
+   "claim_index": 4,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "1625",
+   "claim_index": 0,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "1625",
+   "claim_index": 5,
+   "quote_index": 1,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "2798",
+   "claim_index": 10,
+   "quote_index": 0,
+   "class": "words_changed",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.974
+  },
+  {
+   "record": "3080",
+   "claim_index": 10,
+   "quote_index": 0,
+   "class": "not_in_source",
+   "integrity_kind": "not_in_source",
+   "similarity": 0.789
+  },
+  {
+   "record": "3637",
+   "claim_index": 0,
+   "quote_index": 1,
+   "class": "names_or_numbers",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.97
+  },
+  {
+   "record": "3637",
+   "claim_index": 9,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "3640",
+   "claim_index": 2,
+   "quote_index": 2,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "4750",
+   "claim_index": 3,
+   "quote_index": 0,
+   "class": "names_or_numbers",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.981
+  },
+  {
+   "record": "12105",
+   "claim_index": 3,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.992
+  },
+  {
+   "record": "12619",
+   "claim_index": 13,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_numbers",
+   "similarity": 0.963
+  },
+  {
+   "record": "12695",
+   "claim_index": 2,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.984
+  },
+  {
+   "record": "13108",
+   "claim_index": 4,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.978
+  },
+  {
+   "record": "13108",
+   "claim_index": 9,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.978
+  },
+  {
+   "record": "13108",
+   "claim_index": 16,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.978
+  },
+  {
+   "record": "13442",
+   "claim_index": 0,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.97
+  },
+  {
+   "record": "13442",
+   "claim_index": 1,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.974
+  },
+  {
+   "record": "13443",
+   "claim_index": 2,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.97
+  },
+  {
+   "record": "13443",
+   "claim_index": 3,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.981
+  },
+  {
+   "record": "13443",
+   "claim_index": 8,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.974
+  },
+  {
+   "record": "13488",
+   "claim_index": 10,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.989
+  },
+  {
+   "record": "13491",
+   "claim_index": 12,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.987
+  },
+  {
+   "record": "13917",
+   "claim_index": 3,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_numbers",
+   "similarity": 0.98
+  },
+  {
+   "record": "13942",
+   "claim_index": 6,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.985
+  },
+  {
+   "record": "13942",
+   "claim_index": 7,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.985
+  },
+  {
+   "record": "13942",
+   "claim_index": 8,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.985
+  },
+  {
+   "record": "13943",
+   "claim_index": 1,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.985
+  },
+  {
+   "record": "13943",
+   "claim_index": 3,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.985
+  },
+  {
+   "record": "13943",
+   "claim_index": 6,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.985
+  },
+  {
+   "record": "14774",
+   "claim_index": 3,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.979
+  },
+  {
+   "record": "14814",
+   "claim_index": 8,
+   "quote_index": 0,
+   "class": "punctuation_whitespace",
+   "integrity_kind": "near_miss_words",
+   "cut_mid_word": false
+  },
+  {
+   "record": "14860",
+   "claim_index": 1,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.978
+  },
+  {
+   "record": "14860",
+   "claim_index": 2,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.978
+  },
+  {
+   "record": "14860",
+   "claim_index": 7,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.978
+  },
+  {
+   "record": "14860",
+   "claim_index": 8,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.978
+  },
+  {
+   "record": "14861",
+   "claim_index": 1,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.978
+  },
+  {
+   "record": "14861",
+   "claim_index": 2,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.978
+  },
+  {
+   "record": "14861",
+   "claim_index": 4,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.978
+  },
+  {
+   "record": "14861",
+   "claim_index": 5,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.978
+  },
+  {
+   "record": "15554",
+   "claim_index": 0,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.986
+  },
+  {
+   "record": "15554",
+   "claim_index": 1,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.986
+  },
+  {
+   "record": "15674",
+   "claim_index": 3,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.968
+  },
+  {
+   "record": "15685",
+   "claim_index": 2,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.986
+  },
+  {
+   "record": "15685",
+   "claim_index": 2,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.986
+  },
+  {
+   "record": "15685",
+   "claim_index": 3,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.986
+  },
+  {
+   "record": "15685",
+   "claim_index": 3,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.986
+  },
+  {
+   "record": "15685",
+   "claim_index": 5,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.973
+  },
+  {
+   "record": "15901",
+   "claim_index": 4,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.982
+  },
+  {
+   "record": "16849",
+   "claim_index": 7,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.986
+  },
+  {
+   "record": "16849",
+   "claim_index": 9,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.986
+  },
+  {
+   "record": "16849",
+   "claim_index": 11,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.986
+  },
+  {
+   "record": "16849",
+   "claim_index": 25,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.97
+  },
+  {
+   "record": "16849",
+   "claim_index": 26,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.97
+  },
+  {
+   "record": "16849",
+   "claim_index": 27,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.97
+  },
+  {
+   "record": "16849",
+   "claim_index": 28,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.97
+  },
+  {
+   "record": "16851",
+   "claim_index": 5,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.97
+  },
+  {
+   "record": "16851",
+   "claim_index": 6,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.97
+  },
+  {
+   "record": "16851",
+   "claim_index": 33,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.986
+  },
+  {
+   "record": "16851",
+   "claim_index": 34,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.986
+  },
+  {
+   "record": "16851",
+   "claim_index": 36,
+   "quote_index": 1,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_words",
+   "similarity": 0.97
+  },
+  {
+   "record": "16906",
+   "claim_index": 8,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_numbers",
+   "similarity": 0.971
+  },
+  {
+   "record": "16907",
+   "claim_index": 7,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_numbers",
+   "similarity": 0.941
+  },
+  {
+   "record": "16907",
+   "claim_index": 8,
+   "quote_index": 0,
+   "class": "truncated_at_boundary",
+   "integrity_kind": "near_miss_numbers",
+   "similarity": 0.971
+  }
+ ]
+}

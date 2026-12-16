@@ -310,25 +310,29 @@ def _plot(res):
     fig.savefig(ROOT / "results/dev-grid.png")
 
 
-def _plot_curve(curves, ops):
+STYLE = [("#000000", "o", "-"), ("#0072B2", "s", "--"), ("#D55E00", "^", ":"), ("#009E73", "D", "-.")]   # Okabe-Ito + marker + dash
+
+
+def _plot_curve(curves, ops, title="Confidence sweep, merged dev (150); circles = current operating points",
+                out=None):
+    """One curve per arm. Arms get colour, marker and dash in turn, so they stay apart in grayscale
+    (fixes the KeyError the test run hit when arm names were not in a fixed colour table)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(6.6, 4.8), dpi=150)
-    colors = {"(a) baseline": "#555555", "(b) verifier off": "#e09f3e", "(c) strict": "#2a6f97", "(c) lenient": "#c1121f"}
-    for name, pts in curves.items():
+    for (name, pts), (color, marker, dash) in zip(curves.items(), STYLE * 2):
         xs = [p["false_alarm_rate"] for p in pts]; ys = [p["false_supported_rate"] for p in pts]
-        ax.plot(xs, ys, "-o", ms=3, lw=1.2, color=colors[name], label=name)
+        ax.plot(xs, ys, linestyle=dash, marker=marker, ms=4, lw=1.3, color=color, label=name)
         op = ops[name]
-        ax.scatter([op["false_alarm_rate"]], [op["false_supported_rate"]], s=90, facecolors="none",
-                   edgecolors=colors[name], linewidths=1.6)
+        ax.scatter([op["false_alarm_rate"]], [op["false_supported_rate"]], s=110, facecolors="none",
+                   edgecolors=color, linewidths=1.6)
     ax.set_xlabel("claim-level false-alarm rate (gold-supported claims not called supported)")
     ax.set_ylabel("false-supported rate (gold-unsupported claims called supported)")
-    ax.set_title("Confidence sweep, merged dev (150); circles = current operating points", fontsize=9)
+    ax.set_title(title, fontsize=9)
     ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.grid(alpha=0.3); ax.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(ROOT / "results/dev-curve.png")
-
+    fig.savefig(out or ROOT / "results/dev-curve.png")
 
 if __name__ == "__main__":
     main()
