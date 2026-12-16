@@ -3,11 +3,12 @@
 LLM answers built from documents can state things the documents don't say, and a reader can't
 tell which sentences to trust without re-reading the sources.
 
-[![Demo report: the answer with each claim marked by verdict, and the selected claim's quote highlighted in the source](demo/old-faithful/screenshots/desktop-1280.jpg)](demo/old-faithful/report.html)
+[![Demo report: the answer with each claim marked by verdict, and the selected claim's quote highlighted in the source](demo/old-faithful/screenshots/desktop-1280.jpg)](https://pharzy1.github.io/groundcheck/)
 
-*The demo report ([`demo/old-faithful/report.html`](demo/old-faithful/report.html), one self-contained
-file): a real Claude Haiku 5.5 answer checked against a National Park Service page. Download it
-and open it in a browser to click through the claims.*
+*Live demo: [pharzy1.github.io/groundcheck](https://pharzy1.github.io/groundcheck/). Click a claim
+to see its verified quote in the source. A real Claude Haiku 5.5 answer checked against a National
+Park Service page; the same self-contained file is in the repo at
+[`demo/old-faithful/report.html`](demo/old-faithful/report.html).*
 
 ## What it gives you
 
