@@ -22,6 +22,10 @@ and open it in a browser to click through the claims.*
 | Original rule-based design (numbers, names, anchors, pronouns) | = 5 | 0.126 [0.099, 0.154] | 3.6% [1.1, 6.1] | 58.0% [55.7, 60.5] |
 
 RAGTruth test sample: 450 responses (102 with a human-marked hallucination), 4,803 checkable claims (223 overlap a marked hallucination). Run once on 2026-12-16; 95% bootstrap intervals over responses (1,000 resamples). False-supported: hallucinated claims called supported. False-alarm: correct claims not called supported. Full numbers, including response-level scores and matched-point comparisons: `results/test/test-results.json`.
+
+Configuration, metrics and thresholds were fixed in TEST_PLAN.md before the run (commit [`1812b8c`](../../blob/1812b8c9ebd51a300dfd38c517021827595863db/TEST_PLAN.md)).
+
+Cost per 1,000 checkable claims (Claude Haiku 5.5, both including $0.061 of splitting): groundcheck $0.261, plain judge $0.205. Median latency per claim check (uncached API call): groundcheck 0.79 s, plain judge 0.57 s; splitting takes 2.49 s per answer (median). From `results/test/cost-latency.json`.
 <!-- results:end -->
 
 ## What we found
@@ -147,7 +151,14 @@ the path of the HTML report. Outside pytest: `from groundcheck.testing import as
   Response-level scores and evidence integrity are in the results file.
 - **Uncertainty.** 95% percentile intervals from 1,000 bootstrap resamples of responses; paired
   resamples for comparisons between systems.
-- **Reproducing.** `make eval` replays the test run from the LLM cache in cache-only mode ($0; it
+- **Check our numbers.** `make data && make score`. The per-claim outputs of the test run are committed
+  (`results/test/scored-claims.json`: response id, claim answer-span offsets, verdict, confidence, and
+  each quote's document id, offsets and a hash; no text). `make score` rebuilds the scored claims
+  from them and RAGTruth's human labels and recomputes every test number in this README with the
+  scoring code the run used. No API key, no cache. It checks each displayed quote against the source
+  text at its offsets. It can't recompute how the dropped quotes split into near misses and quotes not
+  in the source, or the post-hoc quote classes: those need the judge's quote text, which isn't committed.
+- **Replaying the run.** `make eval` replays the test run from the LLM cache in cache-only mode ($0; it
   stops on any cache miss) and checks every number against `results/test/test-results.json`.
   `make readme` regenerates the results table above. The cache isn't committed because cached
   outputs quote CNN/Daily Mail and MS MARCO text; it stays with the person who ran the test.
@@ -200,9 +211,11 @@ absence can't be quoted. Both answers, the prompt and every attempt are in
 - groundcheck's code: MIT.
 - RAGTruth annotations: MIT License, Copyright (c) 2023 Particle Media
   ([LICENSE](https://github.com/ParticleMedia/RAGTruth/blob/main/LICENSE)). The data is downloaded
-  at evaluation time (`make data`) and not redistributed. Its source texts (CNN/Daily Mail and recent
-  news articles, MS MARCO passages) carry their own terms; they are not committed here beyond short
-  excerpts used as test fixtures.
+  at evaluation time (`make data`); its source texts (CNN/Daily Mail and recent news articles, MS MARCO
+  passages) carry their own terms.
+- Tests and results here contain short excerpts (at most 45 words) of RAGTruth's source texts, which
+  the [RAGTruth repository itself distributes](https://github.com/ParticleMedia/RAGTruth/tree/c103204b9ce28d6bbad859304bf30de72b8ed8fe)
+  (pinned commit); the full source texts and the LLM cache are not committed.
 - Demo source: National Park Service, public domain (17 U.S.C. § 105); retrieval details in
   [`demo/old-faithful/README.md`](demo/old-faithful/README.md). No claim to original U.S. Government
   works.

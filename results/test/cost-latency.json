@@ -1,0 +1,16 @@
+{
+ "label": "test run cost and latency, from usage/usage.jsonl (uncached calls of run 'test:test-results')",
+ "checkable_claims": 4803,
+ "splitting_cost_per_1000_claims_usd": 0.061,
+ "median_split_call_latency_s": 2.49,
+ "(final)": {
+  "judge_calls": 4734,
+  "cost_per_1000_claims_usd": 0.261,
+  "median_judge_call_latency_s": 0.79
+ },
+ "(a) plain baseline": {
+  "judge_calls": 4753,
+  "cost_per_1000_claims_usd": 0.205,
+  "median_judge_call_latency_s": 0.57
+ }
+}

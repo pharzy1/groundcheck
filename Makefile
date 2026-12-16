@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup data test eval readme demo
+.PHONY: setup data test score eval readme demo
 
 setup:
 	python3.11 -m venv .venv && $(PY) -m pip install -q -e '.[llm,dev]'
@@ -10,6 +10,9 @@ data:            # RAGTruth at the pinned commit, with sha256 checks
 
 test:
 	$(PY) -m pytest -q
+
+score:           # recompute every test number from results/test/scored-claims.json + RAGTruth labels (no key, no cache)
+	$(PY) eval/score.py
 
 eval:            # replay the single test run from the LLM cache ($0, cache-only) and check every number
 	$(PY) eval/reproduce.py

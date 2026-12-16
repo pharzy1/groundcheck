@@ -120,3 +120,7 @@ project cap is enforced on every call.
 - Later library changes (Milestones 3 and 5: CLI, HTML report, configurable cache, cache-only mode,
   the race fix, pytest plugin) also change the code hash; none touches prompts, verdict rules or
   scoring.
+- Exported after the run for outside checking (no re-scoring, no API calls): per-claim outputs in
+  `results/test/scored-claims.json` and cost/latency in `results/test/cost-latency.json`, both by
+  `eval/export_scored.py` from the run's own outputs and usage log. `make score` recomputes the test
+  numbers from them and RAGTruth's labels.
