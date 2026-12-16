@@ -1,0 +1,1873 @@
+{
+ "note": "Tuning set = all 150 dev responses (dev-tune 30 + dev-check 120, merged 2026-12-15 after dev-check had been scored once and read). These are tuning numbers, not held-out scores. Test (450) is untouched and is the only clean held-out score. Dev has been tuned on heavily. Claim-level gold is projected from human spans. On reading, I disagreed with 18 of 88 judge-v5 'supported' calls in results/dev/judge-v5-review.json.",
+ "date": "2026-12-16",
+ "rules_on_top_of_b": {
+  "arm_b_false_alarm_rate": 0.163,
+  "baseline_marginal": {
+   "at_false_alarm_rate": 0.163,
+   "step_t": 9,
+   "claims": 396,
+   "gold_unsupported": 15,
+   "precision": 0.038,
+   "precision_ci95": [
+    0.017,
+    0.062
+   ],
+   "all_steps": [
+    {
+     "t": 1,
+     "claims_refused_by_step": 23,
+     "gold_unsupported": 14,
+     "precision": 0.609,
+     "fa_before": 0.0,
+     "fa_after": 0.006
+    },
+    {
+     "t": 2,
+     "claims_refused_by_step": 112,
+     "gold_unsupported": 58,
+     "precision": 0.518,
+     "fa_before": 0.006,
+     "fa_after": 0.042
+    },
+    {
+     "t": 3,
+     "claims_refused_by_step": 132,
+     "gold_unsupported": 33,
+     "precision": 0.25,
+     "fa_before": 0.042,
+     "fa_after": 0.107
+    },
+    {
+     "t": 4,
+     "claims_refused_by_step": 25,
+     "gold_unsupported": 5,
+     "precision": 0.2,
+     "fa_before": 0.107,
+     "fa_after": 0.12
+    },
+    {
+     "t": 5,
+     "claims_refused_by_step": 4,
+     "gold_unsupported": 0,
+     "precision": 0.0,
+     "fa_before": 0.12,
+     "fa_after": 0.123
+    },
+    {
+     "t": 7,
+     "claims_refused_by_step": 1,
+     "gold_unsupported": 1,
+     "precision": 1.0,
+     "fa_before": 0.123,
+     "fa_after": 0.123
+    },
+    {
+     "t": 8,
+     "claims_refused_by_step": 59,
+     "gold_unsupported": 4,
+     "precision": 0.068,
+     "fa_before": 0.123,
+     "fa_after": 0.159
+    },
+    {
+     "t": 9,
+     "claims_refused_by_step": 396,
+     "gold_unsupported": 15,
+     "precision": 0.038,
+     "fa_before": 0.159,
+     "fa_after": 0.412
+    },
+    {
+     "t": 10,
+     "claims_refused_by_step": 900,
+     "gold_unsupported": 11,
+     "precision": 0.012,
+     "fa_before": 0.412,
+     "fa_after": 1.0
+    }
+   ]
+  },
+  "table": [
+   {
+    "rule": "quote_not_found",
+    "refuses": 12,
+    "gold_unsupported": 1,
+    "precision": 0.083,
+    "precision_ci95": [
+     0.0,
+     0.286
+    ],
+    "delta_false_supported_rate": -0.0071,
+    "delta_false_alarm_rate": 0.0073,
+    "baseline_marginal_precision": 0.038,
+    "worth_it": true,
+    "examples": [
+     {
+      "record": "1719",
+      "claim": "Freddie Gray died a week after his arrest",
+      "gold_unsupported": false,
+      "codes": [
+       "quote_not_found"
+      ]
+     },
+     {
+      "record": "2224",
+      "claim": "Local officials and residents reported finding over 400 corpses",
+      "gold_unsupported": false,
+      "codes": [
+       "quote_not_found"
+      ]
+     },
+     {
+      "record": "12935",
+      "claim": "Boron is used as a neutron-capturing agent.",
+      "gold_unsupported": false,
+      "codes": [
+       "quote_not_found"
+      ]
+     },
+     {
+      "record": "12964",
+      "claim": "In the Properties window, click on the \"Security\" tab.",
+      "gold_unsupported": false,
+      "codes": [
+       "quote_not_found"
+      ]
+     },
+     {
+      "record": "3808",
+      "claim": "Christine Williams confronts Phyllis Summers over their past.",
+      "gold_unsupported": false,
+      "codes": [
+       "quote_not_found"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "quote_wrong_doc",
+    "refuses": 0,
+    "gold_unsupported": 0,
+    "precision": null,
+    "precision_ci95": null,
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0,
+    "baseline_marginal_precision": 0.038,
+    "worth_it": false,
+    "examples": []
+   },
+   {
+    "rule": "no_quotes / quote_too_short / unknown_doc",
+    "refuses": 2,
+    "gold_unsupported": 0,
+    "precision": 0.0,
+    "precision_ci95": [
+     0.0,
+     0.0
+    ],
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0013,
+    "baseline_marginal_precision": 0.038,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "15184",
+      "claim": "The passages do not provide information on other potential requirements for egg donation, such as family medical history or genetic testing.",
+      "gold_unsupported": false,
+      "codes": [
+       "no_quotes"
+      ]
+     },
+     {
+      "record": "16066",
+      "claim": "Passage 2 does not specify what has been done with the tax revenue so far",
+      "gold_unsupported": false,
+      "codes": [
+       "no_quotes"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "number/date/percent/currency mismatch",
+    "refuses": 46,
+    "gold_unsupported": 0,
+    "precision": 0.0,
+    "precision_ci95": [
+     0.0,
+     0.0
+    ],
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0304,
+    "baseline_marginal_precision": 0.038,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "14589",
+      "claim": "Set a minimum or reserve price for your item is supported by Passage 1.",
+      "gold_unsupported": false,
+      "codes": [
+       "entity_missing"
+      ]
+     },
+     {
+      "record": "1256",
+      "claim": "Ben Stiller stars in \"Zoolander 2\".",
+      "gold_unsupported": false,
+      "codes": [
+       "entity_missing",
+       "evidence_off_topic"
+      ]
+     },
+     {
+      "record": "3066",
+      "claim": "There are many differences in the two incidents.",
+      "gold_unsupported": false,
+      "codes": [
+       "entity_missing"
+      ]
+     },
+     {
+      "record": "13653",
+      "claim": "Passage 1 says sesame seeds can be used as a topping for salads, adding a nutty flavor and crunchy texture.",
+      "gold_unsupported": false,
+      "codes": [
+       "entity_missing"
+      ]
+     },
+     {
+      "record": "14589",
+      "claim": "Use the quick listing tool to help guide you through the process of pricing and shipping your item is supported by Passage 1.",
+      "gold_unsupported": false,
+      "codes": [
+       "entity_missing",
+       "name_missing"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "name_missing",
+    "refuses": 325,
+    "gold_unsupported": 5,
+    "precision": 0.015,
+    "precision_ci95": [
+     0.0,
+     0.036
+    ],
+    "delta_false_supported_rate": -0.0355,
+    "delta_false_alarm_rate": 0.2118,
+    "baseline_marginal_precision": 0.038,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "3429",
+      "claim": "The video shows Walter Scott running away from Michael Slager before the officer fires.",
+      "gold_unsupported": false,
+      "codes": [
+       "name_missing"
+      ]
+     },
+     {
+      "record": "2999",
+      "claim": "Conor McDonnell has taken photos of Drake",
+      "gold_unsupported": false,
+      "codes": [
+       "anchor_not_found",
+       "evidence_off_topic",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "3316",
+      "claim": "Bikram Choudhury attributes the accusations to lawyers manipulating the women.",
+      "gold_unsupported": false,
+      "codes": [
+       "anchor_too_far",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "12871",
+      "claim": "Coat the cod fillets with a breadcrumb mixture.",
+      "gold_unsupported": false,
+      "codes": [
+       "name_missing"
+      ]
+     },
+     {
+      "record": "13653",
+      "claim": "Sesame seeds can be toasted over the stovetop by heating them over medium-low heat, stirring occasionally, for two to three minutes or until they turn brown, glisten, and occasionally pop or jump.",
+      "gold_unsupported": false,
+      "codes": [
+       "name_missing"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "anchor_too_far",
+    "refuses": 74,
+    "gold_unsupported": 0,
+    "precision": 0.0,
+    "precision_ci95": [
+     0.0,
+     0.0
+    ],
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.049,
+    "baseline_marginal_precision": 0.038,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "194",
+      "claim": "The family's attorney has stated that many questions remain.",
+      "gold_unsupported": false,
+      "codes": [
+       "anchor_too_far"
+      ]
+     },
+     {
+      "record": "2299",
+      "claim": "Both sides see this case as a legacy-making moment for Roberts.",
+      "gold_unsupported": false,
+      "codes": [
+       "anchor_too_far",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "3421",
+      "claim": "Aaron Hernandez signed a $40-million contract extension with the New England Patriots",
+      "gold_unsupported": false,
+      "codes": [
+       "anchor_too_far",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "4600",
+      "claim": "The Texas Rangers face their in-state rivals in the ALCS.",
+      "gold_unsupported": false,
+      "codes": [
+       "anchor_too_far",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "17622",
+      "claim": "Place the pork butt roast in a roasting pan.",
+      "gold_unsupported": false,
+      "codes": [
+       "anchor_too_far"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "anchor_not_found",
+    "refuses": 2,
+    "gold_unsupported": 0,
+    "precision": 0.0,
+    "precision_ci95": [
+     0.0,
+     0.0
+    ],
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0013,
+    "baseline_marginal_precision": 0.038,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "2999",
+      "claim": "Conor McDonnell has taken photos of Drake",
+      "gold_unsupported": false,
+      "codes": [
+       "anchor_not_found",
+       "evidence_off_topic",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "4714",
+      "claim": "Kelly Ripa and Mark Consuelos have an easygoing demeanor on the show",
+      "gold_unsupported": false,
+      "codes": [
+       "anchor_not_found",
+       "name_missing"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "pronoun backstop",
+    "refuses": 47,
+    "gold_unsupported": 0,
+    "precision": 0.0,
+    "precision_ci95": [
+     0.0,
+     0.0
+    ],
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0311,
+    "baseline_marginal_precision": 0.038,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "3097",
+      "claim": "The family is mourning the loss of their loved ones.",
+      "gold_unsupported": false,
+      "codes": [
+       "unresolved_reference"
+      ]
+     },
+     {
+      "record": "3066",
+      "claim": "The question about body cameras has spurred a nationwide debate over whether officers should wear cameras on their lapels.",
+      "gold_unsupported": false,
+      "codes": [
+       "unresolved_reference"
+      ]
+     },
+     {
+      "record": "1391",
+      "claim": "This bias can limit women's potential and prevent them from achieving their goals, including becoming president.",
+      "gold_unsupported": false,
+      "codes": [
+       "unresolved_reference"
+      ]
+     },
+     {
+      "record": "1391",
+      "claim": "There are many examples of male politicians who have engaged in inappropriate behavior due to their hormones.",
+      "gold_unsupported": false,
+      "codes": [
+       "unresolved_reference"
+      ]
+     },
+     {
+      "record": "13283",
+      "claim": "If using a laptop, select different options for when the computer is running off the battery and when it is plugged in",
+      "gold_unsupported": false,
+      "codes": [
+       "unresolved_reference"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "judge_missing_parts",
+    "refuses": 5,
+    "gold_unsupported": 0,
+    "precision": 0.0,
+    "precision_ci95": [
+     0.0,
+     0.0
+    ],
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0033,
+    "baseline_marginal_precision": 0.038,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "16678",
+      "claim": "Seek wisdom, guidance, and clarity from your Creator to navigate this challenging situation.",
+      "gold_unsupported": false,
+      "codes": [
+       "judge_missing_parts",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "772",
+      "claim": "TV5Monde regained control of one channel and social media accounts on Thursday",
+      "gold_unsupported": false,
+      "codes": [
+       "judge_missing_parts",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "15835",
+      "claim": "Add tea tree oil when washing the shower curtain liner if available.",
+      "gold_unsupported": false,
+      "codes": [
+       "judge_missing_parts"
+      ]
+     },
+     {
+      "record": "3786",
+      "claim": "Finn shares this secret with Hope Logan.",
+      "gold_unsupported": false,
+      "codes": [
+       "judge_missing_parts"
+      ]
+     },
+     {
+      "record": "16103",
+      "claim": "In severe cases, fluid in the knee can make the knee joint difficult to move.",
+      "gold_unsupported": false,
+      "codes": [
+       "judge_missing_parts"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "min-evidence: evidence_too_short",
+    "refuses": 0,
+    "gold_unsupported": 0,
+    "precision": null,
+    "precision_ci95": null,
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0,
+    "baseline_marginal_precision": 0.038,
+    "worth_it": false,
+    "examples": []
+   },
+   {
+    "rule": "min-evidence: evidence_off_topic",
+    "refuses": 67,
+    "gold_unsupported": 0,
+    "precision": 0.0,
+    "precision_ci95": [
+     0.0,
+     0.0
+    ],
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0443,
+    "baseline_marginal_precision": 0.038,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "2742",
+      "claim": "Djokovic has won Masters tournaments at Indian Wells.",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic"
+      ]
+     },
+     {
+      "record": "12964",
+      "claim": "Go to the Start menu and search for \"BitLocker\".",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "487",
+      "claim": "James Best has passed away.",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic"
+      ]
+     },
+     {
+      "record": "2631",
+      "claim": "Smugglers charge Syrians $1,000 to cross the Mediterranean",
+      "gold_unsupported": false,
+      "codes": [
+       "anchor_too_far",
+       "evidence_off_topic",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "1256",
+      "claim": "Ben Stiller stars in \"Zoolander 2\"",
+      "gold_unsupported": false,
+      "codes": [
+       "entity_missing",
+       "evidence_off_topic"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "worth_it_codes": [
+  "quote_not_found"
+ ],
+ "rules_on_top_of_quoting_baseline": {
+  "baseline_marginal": {
+   "at_false_alarm_rate": 0.122,
+   "step_t": 4,
+   "claims": 37,
+   "gold_unsupported": 8,
+   "precision": 0.216,
+   "precision_ci95": [
+    0.04,
+    0.392
+   ],
+   "all_steps": [
+    {
+     "t": 1,
+     "claims_refused_by_step": 20,
+     "gold_unsupported": 12,
+     "precision": 0.6,
+     "fa_before": 0.0,
+     "fa_after": 0.005
+    },
+    {
+     "t": 2,
+     "claims_refused_by_step": 104,
+     "gold_unsupported": 61,
+     "precision": 0.587,
+     "fa_before": 0.005,
+     "fa_after": 0.034
+    },
+    {
+     "t": 3,
+     "claims_refused_by_step": 137,
+     "gold_unsupported": 33,
+     "precision": 0.241,
+     "fa_before": 0.034,
+     "fa_after": 0.103
+    },
+    {
+     "t": 4,
+     "claims_refused_by_step": 37,
+     "gold_unsupported": 8,
+     "precision": 0.216,
+     "fa_before": 0.103,
+     "fa_after": 0.122
+    },
+    {
+     "t": 8,
+     "claims_refused_by_step": 58,
+     "gold_unsupported": 5,
+     "precision": 0.086,
+     "fa_before": 0.122,
+     "fa_after": 0.157
+    },
+    {
+     "t": 9,
+     "claims_refused_by_step": 321,
+     "gold_unsupported": 11,
+     "precision": 0.034,
+     "fa_before": 0.157,
+     "fa_after": 0.362
+    },
+    {
+     "t": 10,
+     "claims_refused_by_step": 975,
+     "gold_unsupported": 11,
+     "precision": 0.011,
+     "fa_before": 0.362,
+     "fa_after": 1.0
+    }
+   ]
+  },
+  "table": [
+   {
+    "rule": "quote_not_found",
+    "refuses": 16,
+    "gold_unsupported": 1,
+    "precision": 0.062,
+    "precision_ci95": [
+     0.0,
+     0.222
+    ],
+    "delta_false_supported_rate": -0.0071,
+    "delta_false_alarm_rate": 0.0099,
+    "baseline_marginal_precision": 0.216,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "4538",
+      "claim": "The Duke of Cambridge has kept his children away from the public eye.",
+      "gold_unsupported": false,
+      "codes": [
+       "quote_not_found"
+      ]
+     },
+     {
+      "record": "2095",
+      "claim": "Abe's speech is crucial in reframing the debate over the TPP",
+      "gold_unsupported": false,
+      "codes": [
+       "quote_not_found"
+      ]
+     },
+     {
+      "record": "1075",
+      "claim": "Robert Bates is a reserve sheriff's deputy in Tulsa County, Oklahoma.",
+      "gold_unsupported": false,
+      "codes": [
+       "quote_not_found"
+      ]
+     },
+     {
+      "record": "1305",
+      "claim": "The family of Mary Jane Veloso has expressed concerns about her innocence.",
+      "gold_unsupported": false,
+      "codes": [
+       "quote_not_found"
+      ]
+     },
+     {
+      "record": "12935",
+      "claim": "Boron is used as a neutron-capturing agent.",
+      "gold_unsupported": false,
+      "codes": [
+       "quote_not_found"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "quote_wrong_doc",
+    "refuses": 0,
+    "gold_unsupported": 0,
+    "precision": null,
+    "precision_ci95": null,
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0,
+    "baseline_marginal_precision": 0.216,
+    "worth_it": false,
+    "examples": []
+   },
+   {
+    "rule": "no_quotes / quote_too_short / unknown_doc",
+    "refuses": 3,
+    "gold_unsupported": 0,
+    "precision": 0.0,
+    "precision_ci95": [
+     0.0,
+     0.0
+    ],
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.002,
+    "baseline_marginal_precision": 0.216,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "15184",
+      "claim": "The passages do not provide information on other potential requirements for egg donation, such as family medical history or genetic testing.",
+      "gold_unsupported": false,
+      "codes": [
+       "no_quotes"
+      ]
+     },
+     {
+      "record": "14278",
+      "claim": "Passage 2 provides no specific cooking time for a 2-pound turkey breast.",
+      "gold_unsupported": false,
+      "codes": [
+       "no_quotes"
+      ]
+     },
+     {
+      "record": "16066",
+      "claim": "Passage 2 does not specify what has been done with the tax revenue so far",
+      "gold_unsupported": false,
+      "codes": [
+       "no_quotes"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "number/date/percent/currency mismatch",
+    "refuses": 54,
+    "gold_unsupported": 2,
+    "precision": 0.037,
+    "precision_ci95": [
+     0.0,
+     0.114
+    ],
+    "delta_false_supported_rate": -0.0142,
+    "delta_false_alarm_rate": 0.0344,
+    "baseline_marginal_precision": 0.216,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "12781",
+      "claim": "Passage 1 argues that girls and boys have the same muscle structure.",
+      "gold_unsupported": false,
+      "codes": [
+       "entity_missing"
+      ]
+     },
+     {
+      "record": "1305",
+      "claim": "The Indonesian Supreme Court has rejected reviews filed by two inmates.",
+      "gold_unsupported": false,
+      "codes": [
+       "entity_missing"
+      ]
+     },
+     {
+      "record": "17268",
+      "claim": "To show support for Donald Trump, you can get in touch with the campaign by filling out a form as indicated in passage 1.",
+      "gold_unsupported": false,
+      "codes": [
+       "entity_missing",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "5551",
+      "claim": "Law enforcement agents seized nearly $195,000 in cash from Arman Nikogosyan's residence",
+      "gold_unsupported": false,
+      "codes": [
+       "entity_missing"
+      ]
+     },
+     {
+      "record": "1256",
+      "claim": "\"Zoolander 2\" is set for a February 2016 release",
+      "gold_unsupported": false,
+      "codes": [
+       "entity_missing",
+       "name_missing"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "name_missing",
+    "refuses": 414,
+    "gold_unsupported": 8,
+    "precision": 0.019,
+    "precision_ci95": [
+     0.006,
+     0.035
+    ],
+    "delta_false_supported_rate": -0.0567,
+    "delta_false_alarm_rate": 0.2687,
+    "baseline_marginal_precision": 0.216,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "1256",
+      "claim": "Ben Stiller and Owen Wilson showed up at Paris Fashion Week",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "3066",
+      "claim": "Three months after Brown's death, President Barack Obama pledged $263 million to procure body cameras and training.",
+      "gold_unsupported": false,
+      "codes": [
+       "name_missing"
+      ]
+     },
+     {
+      "record": "4427",
+      "claim": "Nick worries about Victor's health",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "1075",
+      "claim": "There are allegations of forged training records in Robert Bates' case.",
+      "gold_unsupported": false,
+      "codes": [
+       "name_missing"
+      ]
+     },
+     {
+      "record": "17763",
+      "claim": "Heating oil systems have a longer lifespan than natural gas furnaces with proper maintenance",
+      "gold_unsupported": false,
+      "codes": [
+       "name_missing"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "anchor_too_far",
+    "refuses": 0,
+    "gold_unsupported": 0,
+    "precision": null,
+    "precision_ci95": null,
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0,
+    "baseline_marginal_precision": 0.216,
+    "worth_it": false,
+    "examples": []
+   },
+   {
+    "rule": "anchor_not_found",
+    "refuses": 0,
+    "gold_unsupported": 0,
+    "precision": null,
+    "precision_ci95": null,
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0,
+    "baseline_marginal_precision": 0.216,
+    "worth_it": false,
+    "examples": []
+   },
+   {
+    "rule": "pronoun backstop",
+    "refuses": 53,
+    "gold_unsupported": 0,
+    "precision": 0.0,
+    "precision_ci95": [
+     0.0,
+     0.0
+    ],
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0351,
+    "baseline_marginal_precision": 0.216,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "1391",
+      "claim": "This bias can limit women's potential and prevent them from achieving their goals, including becoming president.",
+      "gold_unsupported": false,
+      "codes": [
+       "unresolved_reference"
+      ]
+     },
+     {
+      "record": "1380",
+      "claim": "If a parent fails to show up to child support contempt proceedings, a warrant is issued to bring them to court.",
+      "gold_unsupported": false,
+      "codes": [
+       "unresolved_reference"
+      ]
+     },
+     {
+      "record": "17728",
+      "claim": "If your horse is known to kick, tie a red ribbon in its tail to warn other people.",
+      "gold_unsupported": false,
+      "codes": [
+       "unresolved_reference"
+      ]
+     },
+     {
+      "record": "3097",
+      "claim": "The family is mourning the loss of their loved ones.",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic",
+       "unresolved_reference"
+      ]
+     },
+     {
+      "record": "1391",
+      "claim": "Some people still argue that a woman's hormones are a legitimate concern when it comes to leadership.",
+      "gold_unsupported": false,
+      "codes": [
+       "unresolved_reference"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "judge_missing_parts",
+    "refuses": 0,
+    "gold_unsupported": 0,
+    "precision": null,
+    "precision_ci95": null,
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0,
+    "baseline_marginal_precision": 0.216,
+    "worth_it": false,
+    "examples": []
+   },
+   {
+    "rule": "min-evidence: evidence_too_short",
+    "refuses": 1,
+    "gold_unsupported": 0,
+    "precision": 0.0,
+    "precision_ci95": [
+     0.0,
+     0.0
+    ],
+    "delta_false_supported_rate": 0.0,
+    "delta_false_alarm_rate": 0.0007,
+    "baseline_marginal_precision": 0.216,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "487",
+      "claim": "James Best died at the age of 88.",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic",
+       "evidence_too_short",
+       "name_missing"
+      ]
+     }
+    ]
+   },
+   {
+    "rule": "min-evidence: evidence_off_topic",
+    "refuses": 76,
+    "gold_unsupported": 1,
+    "precision": 0.013,
+    "precision_ci95": [
+     0.0,
+     0.048
+    ],
+    "delta_false_supported_rate": -0.0071,
+    "delta_false_alarm_rate": 0.0496,
+    "baseline_marginal_precision": 0.216,
+    "worth_it": false,
+    "examples": [
+     {
+      "record": "851",
+      "claim": "Witnesses helped ensure the safety of those on board.",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "3471",
+      "claim": "Fatu Kekula faced challenges",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "389",
+      "claim": "Jason Warnock rushed to the scene.",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic"
+      ]
+     },
+     {
+      "record": "4600",
+      "claim": "Pitching has been the Texas Rangers' strength.",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic",
+       "name_missing"
+      ]
+     },
+     {
+      "record": "3471",
+      "claim": "Fatu Kekula is studying at Emory University's Nell Hodgson Woodruff School of Nursing",
+      "gold_unsupported": false,
+      "codes": [
+       "evidence_off_topic",
+       "name_missing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "integrity": {
+  "quoting_baseline_v3": {
+   "quotes": 2101,
+   "ok": {
+    "count": 2081,
+    "per_1000": 990.5,
+    "per_1000_ci95": [
+     986.0,
+     995.0
+    ]
+   },
+   "wrong_doc": {
+    "count": 0,
+    "per_1000": 0.0,
+    "per_1000_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "near_miss_numbers": {
+    "count": 1,
+    "per_1000": 0.5,
+    "per_1000_ci95": [
+     0.0,
+     2.0
+    ]
+   },
+   "near_miss_words": {
+    "count": 18,
+    "per_1000": 8.6,
+    "per_1000_ci95": [
+     4.0,
+     13.0
+    ]
+   },
+   "not_in_source": {
+    "count": 1,
+    "per_1000": 0.5,
+    "per_1000_ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "our_judge_v5_before_verification": {
+   "quotes": 1981,
+   "ok": {
+    "count": 1967,
+    "per_1000": 992.9,
+    "per_1000_ci95": [
+     989.0,
+     997.0
+    ]
+   },
+   "wrong_doc": {
+    "count": 0,
+    "per_1000": 0.0,
+    "per_1000_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "near_miss_numbers": {
+    "count": 0,
+    "per_1000": 0.0,
+    "per_1000_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "near_miss_words": {
+    "count": 14,
+    "per_1000": 7.1,
+    "per_1000_ci95": [
+     3.0,
+     11.0
+    ]
+   },
+   "not_in_source": {
+    "count": 0,
+    "per_1000": 0.0,
+    "per_1000_ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "near_miss_breakdown_by_reading": {
+   "baseline_v3": {
+    "punctuation only": 4,
+    "source word truncated at passage start": 7,
+    "numbers changed": 1,
+    "words changed": 7,
+    "not in source": 1
+   },
+   "ours_v5": {
+    "source word truncated at passage start": 8,
+    "words changed": 5,
+    "punctuation only": 1
+   },
+   "how": "near-misses split by token diff: identical tokens = punctuation only; only the first token differs and the source token is its suffix = the source passage starts mid-word and the judge repaired it; otherwise words (or numbers) changed"
+  }
+ },
+ "arms": {
+  "(a) baseline": {
+   "span": {
+    "precision": 0.286,
+    "recall": 0.74,
+    "f1": 0.413,
+    "pred_chars": 16714,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1652,
+    "gold_unsupported_claims": 141,
+    "gold_supported_claims": 1511,
+    "false_supported": 31,
+    "false_supported_rate": 0.22,
+    "false_alarms": 186,
+    "false_alarm_rate": 0.123,
+    "false_alarm_reasons": {
+     "judge: unsupported": 118,
+     "judge: contradicted": 68
+    }
+   },
+   "response": {
+    "policy": "strict",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 102,
+    "precision": 0.451,
+    "recall": 0.979,
+    "f1": 0.617,
+    "gold_unsupported_claims": 145,
+    "false_supported": 31,
+    "false_supported_rate": 0.214,
+    "gold_spans": 71,
+    "gold_spans_missed": 13,
+    "claims": 1753,
+    "checkable_claims": 1652,
+    "supported": 1356,
+    "unverified": 0,
+    "unverified_rate": 0.0
+   }
+  },
+  "(b) verifier off": {
+   "span": {
+    "precision": 0.248,
+    "recall": 0.811,
+    "f1": 0.38,
+    "pred_chars": 21092,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1652,
+    "gold_unsupported_claims": 141,
+    "gold_supported_claims": 1511,
+    "false_supported": 23,
+    "false_supported_rate": 0.163,
+    "false_alarms": 246,
+    "false_alarm_rate": 0.163,
+    "false_alarm_reasons": {
+     "judge: unsupported": 223,
+     "judge: contradicted": 23
+    }
+   },
+   "response": {
+    "policy": "strict",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 109,
+    "precision": 0.431,
+    "recall": 1.0,
+    "f1": 0.603,
+    "gold_unsupported_claims": 145,
+    "false_supported": 23,
+    "false_supported_rate": 0.159,
+    "gold_spans": 71,
+    "gold_spans_missed": 4,
+    "claims": 1753,
+    "checkable_claims": 1652,
+    "supported": 1288,
+    "unverified": 0,
+    "unverified_rate": 0.0
+   }
+  },
+  "(c) strict": {
+   "span": {
+    "precision": 0.117,
+    "recall": 0.834,
+    "f1": 0.204,
+    "pred_chars": 46223,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1652,
+    "gold_unsupported_claims": 141,
+    "gold_supported_claims": 1511,
+    "false_supported": 17,
+    "false_supported_rate": 0.121,
+    "false_alarms": 717,
+    "false_alarm_rate": 0.475,
+    "false_alarm_reasons": {
+     "verifier soft (unverified)": 343,
+     "judge: unsupported": 223,
+     "verifier hard: several": 44,
+     "verifier hard: evidence": 36,
+     "verifier hard: numbers/dates": 32,
+     "judge: contradicted": 23,
+     "verifier hard: quote": 13,
+     "verifier hard: missing parts": 3
+    }
+   },
+   "response": {
+    "policy": "strict",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 146,
+    "precision": 0.322,
+    "recall": 1.0,
+    "f1": 0.487,
+    "gold_unsupported_claims": 145,
+    "false_supported": 17,
+    "false_supported_rate": 0.117,
+    "gold_spans": 71,
+    "gold_spans_missed": 4,
+    "claims": 1753,
+    "checkable_claims": 1652,
+    "supported": 811,
+    "unverified": 348,
+    "unverified_rate": 0.211
+   }
+  },
+  "(c) lenient": {
+   "span": {
+    "precision": 0.194,
+    "recall": 0.822,
+    "f1": 0.314,
+    "pred_chars": 27370,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1652,
+    "gold_unsupported_claims": 141,
+    "gold_supported_claims": 1511,
+    "false_supported": 22,
+    "false_supported_rate": 0.156,
+    "false_alarms": 374,
+    "false_alarm_rate": 0.248,
+    "false_alarm_reasons": {
+     "judge: unsupported": 223,
+     "verifier hard: several": 44,
+     "verifier hard: evidence": 36,
+     "verifier hard: numbers/dates": 32,
+     "judge: contradicted": 23,
+     "verifier hard: quote": 13,
+     "verifier hard: missing parts": 3
+    }
+   },
+   "response": {
+    "policy": "lenient",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 128,
+    "precision": 0.367,
+    "recall": 1.0,
+    "f1": 0.537,
+    "gold_unsupported_claims": 145,
+    "false_supported": 22,
+    "false_supported_rate": 0.152,
+    "gold_spans": 71,
+    "gold_spans_missed": 4,
+    "claims": 1753,
+    "checkable_claims": 1652,
+    "supported": 811,
+    "unverified": 348,
+    "unverified_rate": 0.211
+   }
+  },
+  "(d0) quoting baseline, no rules": {
+   "span": {
+    "precision": 0.299,
+    "recall": 0.778,
+    "f1": 0.432,
+    "pred_chars": 16787,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1652,
+    "gold_unsupported_claims": 141,
+    "gold_supported_claims": 1511,
+    "false_supported": 27,
+    "false_supported_rate": 0.191,
+    "false_alarms": 184,
+    "false_alarm_rate": 0.122,
+    "false_alarm_reasons": {
+     "judge: unsupported": 122,
+     "judge: contradicted": 62
+    }
+   },
+   "response": {
+    "policy": "strict",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 99,
+    "precision": 0.465,
+    "recall": 0.979,
+    "f1": 0.63,
+    "gold_unsupported_claims": 145,
+    "false_supported": 27,
+    "false_supported_rate": 0.186,
+    "gold_spans": 71,
+    "gold_spans_missed": 9,
+    "claims": 1753,
+    "checkable_claims": 1652,
+    "supported": 1354,
+    "unverified": 0,
+    "unverified_rate": 0.0
+   }
+  },
+  "(d) quoting baseline + worth-it rules": {
+   "span": {
+    "precision": 0.289,
+    "recall": 0.789,
+    "f1": 0.423,
+    "pred_chars": 17619,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1652,
+    "gold_unsupported_claims": 141,
+    "gold_supported_claims": 1511,
+    "false_supported": 26,
+    "false_supported_rate": 0.184,
+    "false_alarms": 199,
+    "false_alarm_rate": 0.132,
+    "false_alarm_reasons": {
+     "judge: unsupported": 122,
+     "judge: contradicted": 62,
+     "verifier hard: quote": 15
+    }
+   },
+   "response": {
+    "policy": "strict",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 104,
+    "precision": 0.442,
+    "recall": 0.979,
+    "f1": 0.609,
+    "gold_unsupported_claims": 145,
+    "false_supported": 26,
+    "false_supported_rate": 0.179,
+    "gold_spans": 71,
+    "gold_spans_missed": 9,
+    "claims": 1753,
+    "checkable_claims": 1652,
+    "supported": 1338,
+    "unverified": 0,
+    "unverified_rate": 0.0
+   }
+  }
+ },
+ "operating_points": {
+  "(a) baseline": {
+   "false_alarm_rate": 0.123,
+   "false_supported_rate": 0.22
+  },
+  "(b) verifier off": {
+   "false_alarm_rate": 0.163,
+   "false_supported_rate": 0.163
+  },
+  "(c) strict": {
+   "false_alarm_rate": 0.475,
+   "false_supported_rate": 0.121
+  },
+  "(c) lenient": {
+   "false_alarm_rate": 0.248,
+   "false_supported_rate": 0.156
+  },
+  "(d0) quoting baseline, no rules": {
+   "false_alarm_rate": 0.122,
+   "false_supported_rate": 0.191
+  },
+  "(d) quoting baseline + worth-it rules": {
+   "false_alarm_rate": 0.132,
+   "false_supported_rate": 0.184
+  }
+ },
+ "matched": {
+  "(d) vs (a)": [
+   {
+    "false_alarm_rate": 0.123,
+    "fs_ours": 0.21,
+    "fs_baseline": 0.213,
+    "diff": -0.003,
+    "diff_ci95": [
+     -0.076,
+     0.072
+    ],
+    "resamples_out_of_range": 0
+   },
+   {
+    "false_alarm_rate": 0.128,
+    "fs_ours": 0.195,
+    "fs_baseline": 0.215,
+    "diff": -0.02,
+    "diff_ci95": [
+     -0.076,
+     0.059
+    ],
+    "resamples_out_of_range": 0
+   },
+   {
+    "false_alarm_rate": 0.132,
+    "fs_ours": 0.184,
+    "fs_baseline": 0.211,
+    "diff": -0.027,
+    "diff_ci95": [
+     -0.075,
+     0.046
+    ],
+    "resamples_out_of_range": 0
+   }
+  ],
+  "(d0) vs (a)": [
+   {
+    "false_alarm_rate": 0.122,
+    "fs_ours": 0.191,
+    "fs_baseline": 0.216,
+    "diff": -0.024,
+    "diff_ci95": [
+     -0.084,
+     0.031
+    ],
+    "resamples_out_of_range": 0
+   },
+   {
+    "false_alarm_rate": 0.123,
+    "fs_ours": 0.19,
+    "fs_baseline": 0.213,
+    "diff": -0.023,
+    "diff_ci95": [
+     -0.083,
+     0.03
+    ],
+    "resamples_out_of_range": 0
+   }
+  ]
+ },
+ "curves": {
+  "(a) baseline": [
+   {
+    "t": 1,
+    "false_alarm_rate": 0.0,
+    "false_supported_rate": 1.0
+   },
+   {
+    "t": 2,
+    "false_alarm_rate": 0.006,
+    "false_supported_rate": 0.9007
+   },
+   {
+    "t": 3,
+    "false_alarm_rate": 0.0417,
+    "false_supported_rate": 0.4894
+   },
+   {
+    "t": 4,
+    "false_alarm_rate": 0.1072,
+    "false_supported_rate": 0.2553
+   },
+   {
+    "t": 5,
+    "false_alarm_rate": 0.1205,
+    "false_supported_rate": 0.2199
+   },
+   {
+    "t": 6,
+    "false_alarm_rate": 0.1231,
+    "false_supported_rate": 0.2199
+   },
+   {
+    "t": 7,
+    "false_alarm_rate": 0.1231,
+    "false_supported_rate": 0.2199
+   },
+   {
+    "t": 8,
+    "false_alarm_rate": 0.1231,
+    "false_supported_rate": 0.2128
+   },
+   {
+    "t": 9,
+    "false_alarm_rate": 0.1595,
+    "false_supported_rate": 0.1844
+   },
+   {
+    "t": 10,
+    "false_alarm_rate": 0.4116,
+    "false_supported_rate": 0.078
+   },
+   {
+    "t": 11,
+    "false_alarm_rate": 1.0,
+    "false_supported_rate": 0.0
+   }
+  ],
+  "(b) verifier off": [
+   {
+    "t": 1,
+    "false_alarm_rate": 0.0,
+    "false_supported_rate": 1.0
+   },
+   {
+    "t": 2,
+    "false_alarm_rate": 0.0079,
+    "false_supported_rate": 0.8369
+   },
+   {
+    "t": 3,
+    "false_alarm_rate": 0.0754,
+    "false_supported_rate": 0.3191
+   },
+   {
+    "t": 4,
+    "false_alarm_rate": 0.1582,
+    "false_supported_rate": 0.1631
+   },
+   {
+    "t": 5,
+    "false_alarm_rate": 0.1628,
+    "false_supported_rate": 0.1631
+   },
+   {
+    "t": 6,
+    "false_alarm_rate": 0.1628,
+    "false_supported_rate": 0.1631
+   },
+   {
+    "t": 7,
+    "false_alarm_rate": 0.1628,
+    "false_supported_rate": 0.1631
+   },
+   {
+    "t": 8,
+    "false_alarm_rate": 0.1628,
+    "false_supported_rate": 0.1631
+   },
+   {
+    "t": 9,
+    "false_alarm_rate": 0.1853,
+    "false_supported_rate": 0.1348
+   },
+   {
+    "t": 10,
+    "false_alarm_rate": 0.37,
+    "false_supported_rate": 0.0638
+   },
+   {
+    "t": 11,
+    "false_alarm_rate": 1.0,
+    "false_supported_rate": 0.0
+   }
+  ],
+  "(c) strict": [
+   {
+    "t": 1,
+    "false_alarm_rate": 0.3117,
+    "false_supported_rate": 0.9574
+   },
+   {
+    "t": 2,
+    "false_alarm_rate": 0.3197,
+    "false_supported_rate": 0.7943
+   },
+   {
+    "t": 3,
+    "false_alarm_rate": 0.3872,
+    "false_supported_rate": 0.2766
+   },
+   {
+    "t": 4,
+    "false_alarm_rate": 0.4699,
+    "false_supported_rate": 0.1206
+   },
+   {
+    "t": 5,
+    "false_alarm_rate": 0.4745,
+    "false_supported_rate": 0.1206
+   },
+   {
+    "t": 6,
+    "false_alarm_rate": 0.4745,
+    "false_supported_rate": 0.1206
+   },
+   {
+    "t": 7,
+    "false_alarm_rate": 0.4745,
+    "false_supported_rate": 0.1206
+   },
+   {
+    "t": 8,
+    "false_alarm_rate": 0.4745,
+    "false_supported_rate": 0.1206
+   },
+   {
+    "t": 9,
+    "false_alarm_rate": 0.4858,
+    "false_supported_rate": 0.1135
+   },
+   {
+    "t": 10,
+    "false_alarm_rate": 0.5817,
+    "false_supported_rate": 0.0638
+   },
+   {
+    "t": 11,
+    "false_alarm_rate": 1.0,
+    "false_supported_rate": 0.0
+   }
+  ],
+  "(c) lenient": [
+   {
+    "t": 1,
+    "false_alarm_rate": 0.0847,
+    "false_supported_rate": 0.9929
+   },
+   {
+    "t": 2,
+    "false_alarm_rate": 0.0927,
+    "false_supported_rate": 0.8298
+   },
+   {
+    "t": 3,
+    "false_alarm_rate": 0.1602,
+    "false_supported_rate": 0.3121
+   },
+   {
+    "t": 4,
+    "false_alarm_rate": 0.2429,
+    "false_supported_rate": 0.156
+   },
+   {
+    "t": 5,
+    "false_alarm_rate": 0.2475,
+    "false_supported_rate": 0.156
+   },
+   {
+    "t": 6,
+    "false_alarm_rate": 0.2475,
+    "false_supported_rate": 0.156
+   },
+   {
+    "t": 7,
+    "false_alarm_rate": 0.2475,
+    "false_supported_rate": 0.156
+   },
+   {
+    "t": 8,
+    "false_alarm_rate": 0.2475,
+    "false_supported_rate": 0.156
+   },
+   {
+    "t": 9,
+    "false_alarm_rate": 0.2627,
+    "false_supported_rate": 0.1277
+   },
+   {
+    "t": 10,
+    "false_alarm_rate": 0.413,
+    "false_supported_rate": 0.0638
+   },
+   {
+    "t": 11,
+    "false_alarm_rate": 1.0,
+    "false_supported_rate": 0.0
+   }
+  ],
+  "(d0) quoting baseline, no rules": [
+   {
+    "t": 1,
+    "false_alarm_rate": 0.0,
+    "false_supported_rate": 1.0
+   },
+   {
+    "t": 2,
+    "false_alarm_rate": 0.0053,
+    "false_supported_rate": 0.9149
+   },
+   {
+    "t": 3,
+    "false_alarm_rate": 0.0338,
+    "false_supported_rate": 0.4823
+   },
+   {
+    "t": 4,
+    "false_alarm_rate": 0.1026,
+    "false_supported_rate": 0.2482
+   },
+   {
+    "t": 5,
+    "false_alarm_rate": 0.1218,
+    "false_supported_rate": 0.1915
+   },
+   {
+    "t": 6,
+    "false_alarm_rate": 0.1218,
+    "false_supported_rate": 0.1915
+   },
+   {
+    "t": 7,
+    "false_alarm_rate": 0.1218,
+    "false_supported_rate": 0.1915
+   },
+   {
+    "t": 8,
+    "false_alarm_rate": 0.1218,
+    "false_supported_rate": 0.1915
+   },
+   {
+    "t": 9,
+    "false_alarm_rate": 0.1568,
+    "false_supported_rate": 0.156
+   },
+   {
+    "t": 10,
+    "false_alarm_rate": 0.362,
+    "false_supported_rate": 0.078
+   },
+   {
+    "t": 11,
+    "false_alarm_rate": 1.0,
+    "false_supported_rate": 0.0
+   }
+  ],
+  "(d) quoting baseline + worth-it rules": [
+   {
+    "t": 1,
+    "false_alarm_rate": 0.0099,
+    "false_supported_rate": 0.9929
+   },
+   {
+    "t": 2,
+    "false_alarm_rate": 0.0152,
+    "false_supported_rate": 0.9078
+   },
+   {
+    "t": 3,
+    "false_alarm_rate": 0.0437,
+    "false_supported_rate": 0.4752
+   },
+   {
+    "t": 4,
+    "false_alarm_rate": 0.1125,
+    "false_supported_rate": 0.2411
+   },
+   {
+    "t": 5,
+    "false_alarm_rate": 0.1317,
+    "false_supported_rate": 0.1844
+   },
+   {
+    "t": 6,
+    "false_alarm_rate": 0.1317,
+    "false_supported_rate": 0.1844
+   },
+   {
+    "t": 7,
+    "false_alarm_rate": 0.1317,
+    "false_supported_rate": 0.1844
+   },
+   {
+    "t": 8,
+    "false_alarm_rate": 0.1317,
+    "false_supported_rate": 0.1844
+   },
+   {
+    "t": 9,
+    "false_alarm_rate": 0.1661,
+    "false_supported_rate": 0.1489
+   },
+   {
+    "t": 10,
+    "false_alarm_rate": 0.368,
+    "false_supported_rate": 0.078
+   },
+   {
+    "t": 11,
+    "false_alarm_rate": 1.0,
+    "false_supported_rate": 0.0
+   }
+  ]
+ },
+ "run_cost_usd": 0.33959,
+ "project_total_usd": 2.23112,
+ "wall_s": 335.4,
+ "cost_per_pass_uncached_usd": {
+  "split (split-v4 + re-splits + compound-v2)": 0.101,
+  "judge-v5 (ours)": 0.516,
+  "baseline-v3 (quoting full-source judge)": 0.34,
+  "claims": 1652
+ }
+}

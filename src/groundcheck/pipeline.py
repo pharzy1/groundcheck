@@ -51,6 +51,7 @@ class ClaimResult:
     compound_resplit: bool = False
     judge_confidence: int | None = None
     dangling_pronoun: bool = False
+    judge_quotes: list[dict] = field(default_factory=list)   # raw, before verification
 
 
 @dataclass
@@ -146,7 +147,7 @@ def check(answer: str, sources, *, config: Config = Config(), model: str = DEFAU
             checked_entities=v.checked_entities,
             passages=[{"doc_id": p.doc_id, "start": p.start, "end": p.end} for p in passages],
             added_names=c.added_names, forced_checkable=c.forced_checkable, resplit=c.resplit,
-            compound_resplit=c.compound_resplit, judge_confidence=j.get("confidence"),
+            compound_resplit=c.compound_resplit, judge_confidence=j.get("confidence"), judge_quotes=j["quotes"],
             dangling_pronoun=c.compound_resplit and split_mod.has_group_pronoun(c.text)))
 
     unchecked = [{"start": a, "end": b, "text": answer[a:b]} for a, b in regions]
