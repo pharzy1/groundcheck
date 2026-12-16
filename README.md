@@ -57,8 +57,8 @@ Cost per 1,000 checkable claims (Claude Haiku 5.5, both including $0.061 of spli
   on test.
 
 *Dev only, not the held-out test:* a second-pass check that asks whether a claim's verified quotes
-alone entail it rejected mostly correct claims and didn't lower false-supported at the matched
-false-alarm rate ([write-up](results/dev-second-pass.md)).
+alone entail it rejected mostly correct claims (163 of 175) and couldn't reach the shipped
+config's false-alarm rate ([write-up](results/dev-second-pass.md)).
 
 ## How verification works
 
