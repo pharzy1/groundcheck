@@ -99,7 +99,7 @@ def test_anchor_in_previous_sentence_supplies_the_name(ex):
     claim = "The pesticide restricted in the United States is not allowed to be used indoors."
     q = [Quote("article", "It's not allowed to be used indoors.")]
     r = verify(claim, "supported", q, src)
-    assert codes(r) == {"name_missing"} and r.verdict == "unverified"   # "United States" not in the quote
+    assert codes(r) == {"name_missing"} and r.verdict == "unsupported"   # "United States" not in the quote
     r = verify(claim, "supported", q, src, anchors=[Quote("article", "restricted in the United States")])
     assert r.verdict == "supported", r.failures
     assert r.anchors[0].text == "restricted in the United States"
@@ -155,7 +155,7 @@ def test_spelled_out_agency_matches_acronym_in_source(ex, claim):
     assert "name_missing" not in codes(r), r.failures
     assert {c["via"] for c in r.checked_entities if c["text"] in ("U.S", "Environmental", "Protection")} == {"equivalence"}
     r_off = verify(claim, "supported", [Quote("article", ex["epa_source"])], src, acronyms=False)
-    assert "name_missing" in codes(r_off) and r_off.verdict == "unverified"
+    assert "name_missing" in codes(r_off) and r_off.verdict == "unsupported"
 
 
 def test_demonym_table(ex):
@@ -164,13 +164,13 @@ def test_demonym_table(ex):
     q = [Quote("article", ex["jutting_source"])]
     assert verify("Rurik Jutting is a 29-year-old British banker charged with murder.", "supported", q, src).verdict == "supported"
     r = verify("Rurik Jutting is a 29-year-old French banker charged with murder.", "supported", q, src)  # mutation
-    assert r.verdict == "unverified" and codes(r) == {"name_missing"}
+    assert r.verdict == "unsupported" and codes(r) == {"name_missing"}
 
 
 def test_two_letter_initials_never_match_a_name(ex):
     src = S(d="Shares rose after GG reported results on Friday afternoon.")   # mutation
     r = verify("Gordon Getty reported results on Friday.", "supported", [Quote("d", src["d"].text)], src)
-    assert r.verdict == "unverified" and codes(r) == {"name_missing"}
+    assert r.verdict == "unsupported" and codes(r) == {"name_missing"}
 
 
 # 7. atomic claims: span shape ----------------------------------------------------------------------
@@ -218,7 +218,7 @@ def test_surname_rule_matches_ningsih(ex):
     src = S(article=_ningsih_doc(ex))
     claim = "Sumarti Ningsih had been visiting Hong Kong as a tourist."
     q = [Quote("article", ex["ningsih_tourist_source"])]
-    assert verify(claim, "supported", q, src).verdict == "unverified"          # rule off: soft failure
+    assert verify(claim, "supported", q, src).verdict == "unsupported"          # rule off: soft failure
     r = verify(claim, "supported", q, src, surname_rule=True)
     assert r.verdict == "supported", r.failures
     assert {c["via"] for c in r.checked_entities if c["text"] in ("Sumarti", "Ningsih")} <= {"surname", "evidence"}
@@ -228,7 +228,7 @@ def test_surname_rule_needs_the_full_name_earlier(ex):
     src = S(article=ex["ningsih_tourist_source"] + " " + ex["ningsih_from_source"])   # mutation: full name only after
     r = verify("Sumarti Ningsih had been visiting Hong Kong as a tourist.", "supported",
                [Quote("article", ex["ningsih_tourist_source"])], src, surname_rule=True)
-    assert r.verdict == "unverified"
+    assert r.verdict == "unsupported"
 
 
 def test_surname_rule_refuses_when_two_people_share_the_surname(ex):
@@ -258,7 +258,7 @@ def test_paragraph_window_stops_at_line_breaks(ex):
     doc = first + ".\n\n" + second
     r = verify("Jackson is the youngest Duggar son.", "supported", [Quote("d", "He is the youngest Duggar son")],
                S(d=doc), anchors=[Quote("d", "Seeing Jackson sitting on a chair")], anchor_window="paragraph")
-    assert "anchor_too_far" in codes(r) and r.verdict == "unverified"
+    assert "anchor_too_far" in codes(r) and r.verdict == "unsupported"
 
 
 # compound subjects (194-[1]) -------------------------------------------------------------------------
@@ -293,11 +293,9 @@ def test_compound_claim_is_replaced_only_by_two_or_more_claims():
 
 def test_exit_code_policy():
     from groundcheck.pipeline import exit_code, grounded_rate
-    rep = {"claims": [{"verdict": v} for v in ("supported", "supported", "unverified", "not_checkable")]}
+    rep = {"claims": [{"verdict": v} for v in ("supported", "supported", "unsupported", "not_checkable")]}
     assert grounded_rate(rep) == pytest.approx(2 / 3)
-    assert grounded_rate(rep, lenient_unverified=True) == 1.0
-    assert exit_code(rep, 0.9) == 1 and exit_code(rep, 0.9, lenient_unverified=True) == 0
-    assert exit_code(rep, None) == 0
+    assert exit_code(rep, 0.9) == 1 and exit_code(rep, 0.6) == 0 and exit_code(rep, None) == 0
 
 
 def test_langley_group_pronoun_is_detected():

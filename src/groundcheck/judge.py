@@ -18,6 +18,9 @@ Prompt versions (part of the LLM cache key):
             confidence 1-5 after the verdict. The verifier rules are unchanged, so code stays strict
             on quotes, numbers, dates and names. Sources are shown with character offsets; with
             the full-source path they are whole documents instead of BM25 passages.
+  judge-q1  FINAL (2026-12-16). Plain full-source judge that also quotes its evidence: verdict,
+            1-5 confidence, verbatim quotes. Same text as eval/baseline.py "baseline-v3", which was
+            measured on dev as arm (d0). No rules prompt, no anchors, no missing_parts.
 """
 from __future__ import annotations
 
@@ -85,7 +88,15 @@ Evidence:
 
 Fill the fields in order: quotes, anchors, missing_parts, reason, verdict, and last confidence."""
 
-PROMPTS = {"judge-v1": _V1, "judge-v2": _V2, "judge-v3": _V3, "judge-v4": _V4, "judge-v5": _V5}
+_Q1 = """You check one claim against source documents.
+- supported: the documents state everything the claim says.
+- contradicted: the documents state something that conflicts with the claim.
+- unsupported: the documents do not state it (or state only part of it).
+quotes: for supported or contradicted, copy the sentences from the documents that show it, exactly as written, character for character, each with the id of its document. For unsupported, quotes may be empty.
+Then give the verdict, then confidence.
+- """ + CONFIDENCE
+
+PROMPTS = {"judge-v1": _V1, "judge-v2": _V2, "judge-v3": _V3, "judge-v4": _V4, "judge-v5": _V5, "judge-q1": _Q1}
 
 _QUOTES = {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["doc_id", "text"],
                                       "properties": {"doc_id": {"type": "string"}, "text": {"type": "string"}}}}
@@ -96,6 +107,11 @@ _LIST = {"type": "array", "items": {"type": "string"}}
 
 
 def _schema(version: str) -> dict:
+    if version == "judge-q1":
+        return {"type": "object", "additionalProperties": False, "required": ["quotes", "verdict", "confidence"],
+                "properties": {"quotes": _QUOTES,
+                               "verdict": {"type": "string", "enum": ["supported", "contradicted", "unsupported"]},
+                               "confidence": {"type": "integer", "enum": [1, 2, 3, 4, 5]}}}
     if version in ("judge-v3", "judge-v4", "judge-v5"):
         props = {"quotes": _QUOTES, "anchors": _QUOTES, "missing_parts": _LIST, "reason": {"type": "string"},
                  "verdict": _VERDICT}
@@ -109,7 +125,11 @@ def _schema(version: str) -> dict:
     return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
 
 
-def render(claim: str, passages: list[Passage], version: str = "judge-v1") -> str:
+def render(claim: str, passages: list[Passage], version: str = "judge-v1", full: bool = False) -> str:
+    if version == "judge-q1":   # whole documents (or BM25 passages over 30K tokens), with offsets for passages
+        return "\n\n".join(f'<document id="{p.doc_id}">\n{p.text}\n</document>' if full else
+                             f'<document id="{p.doc_id}" chars="{p.start}-{p.end}">\n{p.text}\n</document>'
+                             for p in passages) + f"\n\n<claim>{claim}</claim>"
     if version in ("judge-v1", "judge-v2", "judge-v3", "judge-v4"):
         ps = "\n".join(f'<passage doc_id="{p.doc_id}">\n{p.text}\n</passage>' for p in passages)
     else:   # v5+: character offsets in the source document
@@ -117,9 +137,10 @@ def render(claim: str, passages: list[Passage], version: str = "judge-v1") -> st
     return f"{ps}\n\n<claim>{claim}</claim>"
 
 
-def judge(claim: str, passages: list[Passage], llm: LLM, version: str = "judge-v1") -> dict:
-    out = llm.json(purpose="judge", version=version, system=PROMPTS[version], user=render(claim, passages, version),
-                   schema=_schema(version), max_tokens=1500)["data"]
+def judge(claim: str, passages: list[Passage], llm: LLM, version: str = "judge-v1", full: bool = False) -> dict:
+    out = llm.json(purpose="judge", version=version, system=PROMPTS[version], user=render(claim, passages, version, full),
+                   schema=_schema(version), max_tokens=1200 if version == "judge-q1" else 1500)["data"]
+    out.setdefault("reason", "")
     out.setdefault("missing_parts", [])
     out.setdefault("anchors", [])
     out.setdefault("confidence", None)

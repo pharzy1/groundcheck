@@ -41,7 +41,10 @@ NOTE = ("Tuning set = all 150 dev responses (dev-tune 30 + dev-check 120, merged
         "dev-check had been scored once and read). These are tuning numbers, not held-out scores. "
         "Test (450) is untouched and is the only clean held-out score.")
 SEED = 20261217
-FINAL = Config()
+# The dev-tuning pipeline (judge-v5 + all rules). Since 2026-12-16 verify() has no "unverified"
+# verdict, so regenerating the lenient-policy numbers from this code gives the strict ones; the
+# committed results/dev/*.json files are the record of those runs.
+FINAL = Config(judge_prompt="judge-v5", verdict_rules=True)
 PRE_COMPOUND = replace(Config(), compound_resplit=False, anchor_window=2, surname_rule=False)   # scored on dev-check
 
 SOFT = {"name_missing": "names", "anchor_too_far": "anchors", "anchor_not_found": "anchors",

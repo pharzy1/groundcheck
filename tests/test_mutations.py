@@ -140,7 +140,7 @@ def test_every_entity_swap_is_refused():
         if e.kind != "proper":
             assert r.verdict == "unsupported", (claim, r.failures)   # number/date/amount swaps are hard
         else:
-            assert r.verdict in ("unsupported", "unverified")       # name swaps are soft at worst
+            assert r.verdict == "unsupported"                       # name swaps refused
     print(f"\nentity swaps refused: {refused}/{len(SWAPS)}; by kind (refused, total): {by_kind}")
     assert len(SWAPS) > 100
     assert refused == len(SWAPS)

@@ -37,11 +37,10 @@ The judge proposes a verdict plus quotes. Its verdict counts only if the quotes 
                     meta-statement); otherwise the claim is checkable and becomes unsupported
   unsupported    -> stays unsupported (no evidence needed)
 
-Hard and soft failures. A failed name match (name_missing), an anchor outside the window
-(anchor_too_far) and the pronoun backstop (unresolved_reference) are soft: if the judge proposed
-"supported" and only soft checks failed, the final verdict is "unverified" (never "supported").
-Every other failure is hard and makes the verdict "unsupported". Nothing becomes "supported"
-without passing every check. Reasons are always recorded.
+Library status (2026-12-16). groundcheck's own verdicts no longer use these rules: on RAGTruth dev
+they refused many correct claims and caught almost no hallucinations (results/dev/final-decision.json).
+They stay in the library (citecheck uses them). verify() applies all of them; any failure makes the
+verdict "unsupported". locate_quotes() is the only check groundcheck's verdicts use.
 
 Surname rule (surname_rule=True, soft-check relief): a multi-word name in the claim ("Sumarti
 Ningsih") counts as matched if the quotes contain its surname ("Ningsih"), the full name appears
@@ -58,7 +57,7 @@ import re
 from .entities import equivalent_names, extract, matches, name_runs, _key
 from .normalize import Normalized, normalize
 from .sentences import index_of, sentences
-from .types import SOFT_FAILURES, VERDICTS, Evidence, Failure, Quote, Source, VerifyResult
+from .types import VERDICTS, Evidence, Failure, Quote, Source, VerifyResult
 
 ANCHOR_WINDOW = 2              # default: anchor may sit in the evidence quote's sentence or this many before
                                # (anchor_window="paragraph": anywhere in the quote's paragraph, by line breaks)
@@ -312,6 +311,30 @@ def verify(claim: str, proposed_verdict: str, quotes: list[Quote], sources: dict
             res.failures.append(Failure(code, f"{ce['kind']} {ce['text']!r} from the claim is not in the quoted evidence"))
     if not res.failures:
         res.verdict = proposed_verdict
-    elif proposed_verdict == "supported" and all(f.code in SOFT_FAILURES for f in res.failures):
-        res.verdict = "unverified"
     return res
+
+
+def locate_quotes(quotes: list[Quote], sources: dict[str, Source],
+                  _normalized: dict[str, Normalized] | None = None) -> tuple[list[Evidence], list[dict]]:
+    """The one check in groundcheck's verdicts: each quote must be found verbatim (after
+    normalization) in the document it cites. Returns (verified evidence with offsets, dropped quotes
+    with a reason: unknown_doc | quote_wrong_doc | quote_not_found | empty_quote)."""
+    cache = _normalized or {}
+    ok, dropped = [], []
+    for q in quotes:
+        src = sources.get(q.doc_id)
+        if not q.text.strip():
+            dropped.append({"doc_id": q.doc_id, "text": q.text, "code": "empty_quote"})
+            continue
+        if src is None:
+            dropped.append({"doc_id": q.doc_id, "text": q.text, "code": "unknown_doc"})
+            continue
+        doc = cache.get(q.doc_id) or normalize(src.text)
+        ev = locate(q.text, doc)
+        if ev is None:
+            other = next((s.id for s in sources.values() if s.id != q.doc_id and locate(q.text, s)), None)
+            dropped.append({"doc_id": q.doc_id, "text": q.text,
+                            "code": "quote_wrong_doc" if other else "quote_not_found", **({"found_in": other} if other else {})})
+            continue
+        ok.append(Evidence(doc_id=src.id, start=ev.start, end=ev.end, text=src.text[ev.start:ev.end], occurrences=ev.occurrences))
+    return ok, dropped

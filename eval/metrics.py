@@ -136,12 +136,12 @@ def items_for(rows, arm, policy):
     return [(i, support_score(c, arm, policy), g) for i, c, g in checkable_claims(rows)]
 
 
-def paired_bootstrap(rows_ours, arm, policy, rows_base, fa_target, n=1000, seed=20261218):
+def paired_bootstrap(rows_ours, arm, policy, rows_base, fa_target, n=1000, seed=20261218, base_arm="a"):
     """FS(ours) - FS(baseline) at the same false-alarm rate, resampling responses (both arms share
     responses and claims). Returns point estimate and 95% CI, plus the share of resamples where the
     target was outside a curve."""
     ours = items_for(rows_ours, arm, policy)
-    base = items_for(rows_base, "a", "strict")
+    base = items_for(rows_base, base_arm, "strict")
     by_o, by_b = {}, {}
     for i, s, g in ours:
         by_o.setdefault(i, []).append((s, g))
@@ -159,7 +159,7 @@ def paired_bootstrap(rows_ours, arm, policy, rows_base, fa_target, n=1000, seed=
     rng = random.Random(seed)
     ds = [diff([rng.choice(idx) for _ in idx]) for _ in range(n)]
     ok = sorted(d[2] for d in ds if d is not None)
-    ci = [round(ok[int(0.025 * len(ok))], 3), round(ok[max(0, int(0.975 * len(ok)) - 1)], 3)] if ok else None
+    ci = [round(ok[int(0.025 * len(ok))], 3), round(ok[max(0, int(0.975 * len(ok)) - 1)], 3)] if ok and point else None
     return {"false_alarm_rate": round(fa_target, 3),
             "fs_ours": round(point[0], 3) if point else None, "fs_baseline": round(point[1], 3) if point else None,
             "diff": round(point[2], 3) if point else None, "diff_ci95": ci,
