@@ -9,6 +9,20 @@ tell which sentences to trust without re-reading the sources.
 file): a real Claude Haiku 5.5 answer checked against a National Park Service page. Download it
 and open it in a browser to click through the claims.*
 
+## What it gives you
+
+- **Every quote it shows is in the source, word for word.** On the held-out test, 0 of the 6,020
+  displayed quotes were missing from their cited document.
+- **It runs in CI and pytest** and fails the build when an answer's grounded rate drops below your
+  threshold (`--fail-under`, `assert_grounded(min_rate=…)`). Reruns on the same inputs cost $0
+  because calls are cached; this repo's own workflow checks the demo with no API key.
+- **On 450 held-out RAGTruth responses it matches a plain one-call LLM judge, and isn't more
+  accurate.** At matched false-alarm rates the false-supported difference is −1.3 to +1.8 points,
+  and every 95% interval includes zero. Every "supported" or "contradicted" verdict comes with at
+  least one verified quote you can check.
+
+Details and caveats: [What we found](#what-we-found).
+
 ## Results
 
 <!-- results:start (make readme) -->
