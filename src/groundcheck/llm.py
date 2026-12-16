@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(os.environ.get("GROUNDCHECK_HOME", Path.cwd()))
-CACHE_DIR = ROOT / ".cache/llm"
+CACHE_DIR = ROOT / ".cache/llm"       # default; LLM(cache_dir=...) or GROUNDCHECK_CACHE_DIR override it
 USAGE_LOG = ROOT / "usage/usage.jsonl"   # tokens and cost only, never prompt or response text
 PROJECT_CAP_USD = 15.00
 
@@ -41,6 +41,10 @@ CACHE_READ_X, CACHE_WRITE_X = 0.1, 1.25
 
 class CostLimitExceeded(RuntimeError):
     pass
+
+
+class CacheMiss(CostLimitExceeded):
+    """max_cost is 0 (cache-only, e.g. CI on committed results) and a call is not in the cache."""
 
 
 def price(model: str, input_tokens: int, output_tokens: int, cache_read: int = 0, cache_write: int = 0) -> float:
@@ -80,12 +84,25 @@ class Meter:
 
 
 class LLM:
-    def __init__(self, model: str = DEFAULT_MODEL, meter: Meter | None = None, client=None, cache: bool = True):
+    def __init__(self, model: str = DEFAULT_MODEL, meter: Meter | None = None, client=None, cache: bool = True,
+                 cache_dir: str | Path | None = None):
+        """cache_dir: where calls are cached (default GROUNDCHECK_CACHE_DIR, else ./.cache/llm). Entries
+        are plain JSON files keyed by a hash of the full request, so a committed cache directory replays
+        the same results at $0. With meter.max_cost == 0 the LLM is cache-only: a miss raises CacheMiss
+        before any API call (no key needed)."""
         self.model = model
         self.meter = meter or Meter()
         self._client = client
         self.cache = cache
+        self.cache_dir = Path(cache_dir or os.environ.get("GROUNDCHECK_CACHE_DIR") or CACHE_DIR)
+        self.used_cache_files: set[Path] = set()
         self._lock = threading.Lock()
+        self._inflight: dict[str, threading.Lock] = {}   # one lock per cache key: identical concurrent requests
+                                                          # make one API call and share its answer
+
+    def _cache_only_check(self, what: str):
+        if self.meter.max_cost <= 0:
+            raise CacheMiss(f"{what} is not in the cache at {self.cache_dir} and max cost is $0 (cache-only)")
 
     @property
     def client(self):
@@ -97,12 +114,15 @@ class LLM:
     def count_tokens(self, text: str) -> int:
         """Input tokens of `text` as one user message (free endpoint; cached on disk)."""
         key = hashlib.sha256(json.dumps({"count_tokens": self.model, "text": text}).encode()).hexdigest()
-        path = CACHE_DIR / "count" / f"{key}.json"
+        path = self.cache_dir / "count" / f"{key}.json"
         if self.cache and path.exists():
+            self.used_cache_files.add(path)
             return json.loads(path.read_text())["input_tokens"]
+        self._cache_only_check("a token count")
         n = self.client.messages.count_tokens(model=self.model, messages=[{"role": "user", "content": text}]).input_tokens
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"input_tokens": n}))
+        self.used_cache_files.add(path)
         return n
 
     def json(self, *, purpose: str, version: str, system: str, user: str, schema: dict, max_tokens: int,
@@ -116,8 +136,17 @@ class LLM:
             "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": schema}},
         }
         key = hashlib.sha256(json.dumps({"prompt_version": version, **params}, sort_keys=True).encode()).hexdigest()
-        path = CACHE_DIR / key[:2] / f"{key}.json"
+        path = self.cache_dir / key[:2] / f"{key}.json"
+        with self._lock:
+            key_lock = self._inflight.setdefault(key, threading.Lock())
+        with key_lock:   # before 2026-12-16 two threads could both miss, both call the API, and the cache kept
+                         # only the last answer (see TEST_PLAN.md post-run notes)
+            return self._json_locked(purpose, version, params, path, max_tokens)
+
+    def _json_locked(self, purpose, version, params, path, max_tokens):
+        system = params["system"]
         if self.cache and path.exists():
+            self.used_cache_files.add(path)
             rec = json.loads(path.read_text())
             with self._lock:
                 self.meter.cached_calls += 1
@@ -125,6 +154,7 @@ class LLM:
                 self._log(purpose, version, rec["usage"], cost=0.0, cached=True)
             return {"data": rec["data"], "usage": rec["usage"], "cached": True, "latency_s": rec["latency_s"]}
 
+        self._cache_only_check(f"a {purpose} call")
         n_in = self.client.messages.count_tokens(
             model=self.model, system=system, messages=params["messages"],
             thinking=params["thinking"], output_config=params["output_config"]).input_tokens
@@ -165,6 +195,7 @@ class LLM:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"data": data, "usage": usage, "latency_s": latency, "model": self.model,
                                     "prompt_version": version}))
+        self.used_cache_files.add(path)
         return {"data": data, "usage": usage, "cached": False, "latency_s": latency}
 
     def _log(self, purpose, version, usage, cost, cached, latency=None):

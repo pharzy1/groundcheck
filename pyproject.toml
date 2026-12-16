@@ -14,6 +14,9 @@ dependencies = []
 [project.scripts]
 groundcheck = "groundcheck.cli:main"
 
+[project.entry-points.pytest11]
+groundcheck = "groundcheck.pytest_plugin"
+
 [project.optional-dependencies]
 llm = ["anthropic>=2.21", "rank_bm25>=0.2.2", "pypdf>=5"]
 dev = ["pytest>=8", "matplotlib>=3.8"]

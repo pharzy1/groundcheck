@@ -1,0 +1,1 @@
+{"data": {"quotes": [{"doc_id": "nps-old-faithful.txt", "text": "At the vent, water is 203\u00baF (95.6\u00baC)."}], "verdict": "supported", "confidence": 5}, "usage": {"input_tokens": 5261, "output_tokens": 69, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0}, "latency_s": 0.9875702089921106, "model": "claude-haiku-5-5", "prompt_version": "judge-q1"}

@@ -1,0 +1,46 @@
+{
+ "label": "post-run note: arm (a) outputs the test run used but the cache no longer holds",
+ "why": "Identical claims in one response were judged concurrently; both threads missed the cache, both called the API, the run used each answer, and the cache kept only the last write. Fixed 2026-12-16 (one in-flight lock per cache key). eval/reproduce.py applies these values when replaying arm (a) from the cache; with them every committed number reproduces exactly.",
+ "claims": [
+  {
+   "record": "3887",
+   "claim_index": 23,
+   "claim": "Hannah Rose addressed backlash she received online",
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "confidence": 4
+  },
+  {
+   "record": "3887",
+   "claim_index": 24,
+   "claim": "Hannah Rose addressed backlash she received online",
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "confidence": 5
+  },
+  {
+   "record": "16849",
+   "claim_index": 7,
+   "claim": "White blood cells are part of the circulatory system",
+   "verdict": "unsupported",
+   "judge_verdict": "unsupported",
+   "confidence": 3
+  },
+  {
+   "record": "16849",
+   "claim_index": 9,
+   "claim": "White blood cells are part of the circulatory system",
+   "verdict": "unsupported",
+   "judge_verdict": "unsupported",
+   "confidence": 3
+  },
+  {
+   "record": "16849",
+   "claim_index": 11,
+   "claim": "White blood cells are part of the circulatory system",
+   "verdict": "contradicted",
+   "judge_verdict": "contradicted",
+   "confidence": 4
+  }
+ ]
+}

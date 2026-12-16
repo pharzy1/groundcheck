@@ -101,3 +101,22 @@ baseline-v2 $0.244, quoting judge $0.340), scaled by test/dev source characters 
 **$3.51 estimated, $5.27 with a 50% margin.** Project spent before the run: $2.24. After the
 margin: $7.50, under the $15 cap. The run's own limit is set to $8.00 (`--max-cost`); the $15
 project cap is enforced on every call.
+
+## Post-run notes (added after the test run; nothing above was changed)
+
+- The test run used commit `1812b8c` (hashes above matched at run time; results commit `117cae6`).
+- `eval/dev.py` changed afterwards (commit `1198e3b`) for the plot fix only: the arm colour table
+  that crashed the optional curve plot. No scoring code changed. Because the code hash covers that
+  file, `eval/test_run.py --hashes` no longer matches the table above.
+- Analyses made after the run are labelled as such (`results/test/posthoc-altered-quotes.json`).
+- Cache race found when replaying the run from the cache (`make eval`): in arm (a), identical claims
+  inside one response (records 3887 and 16849) were judged by parallel threads that both missed the
+  cache and both called the API; the run used each answer, the cache kept the last. So in those two
+  responses identical claims got different outputs (confidence 4 vs 5; unsupported vs contradicted).
+  Arms (c) and (final) had no such case. The committed results stand as produced; the run's outputs
+  for those 5 claim slots are in `results/test/cache-race-overrides.json` (verdict and confidence
+  only), and with them the cache replay reproduces every committed number exactly. Fixed in
+  `groundcheck.llm` on 2026-12-16 (one in-flight lock per cache key); not a scoring change.
+- Later library changes (Milestones 3 and 5: CLI, HTML report, configurable cache, cache-only mode,
+  the race fix, pytest plugin) also change the code hash; none touches prompts, verdict rules or
+  scoring.

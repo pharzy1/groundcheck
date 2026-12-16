@@ -1,0 +1,35 @@
+# Runs the test suite and groundcheck on the committed demo, replayed from the committed cache:
+# no API key, $0 (--max-cost 0 makes any cache miss fail instead of calling the API).
+name: groundcheck demo (committed cache, $0)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e '.[llm,dev]'
+      - run: pytest -q
+      - name: groundcheck on the demo (cache only)
+        run: >
+          groundcheck check
+          --answer demo/old-faithful/answer.txt --sources demo/old-faithful/source
+          --cache-dir demo/old-faithful/cache --max-cost 0 --fail-under 0.7
+          --html report.html --json report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: groundcheck-demo-report
+          path: |
+            report.html
+            report.json

@@ -155,6 +155,7 @@ ol.claims { list-style: none; padding: 0; margin: 16px 0 0; }
 mark { background: var(--ev-bg); outline: 1px solid #b59a00; color: inherit; }
 mark.current { background: var(--ev-cur); outline: 2px solid var(--ink); }
 .empty { color: var(--muted); font-style: italic; }
+#detail .by-design { color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 10px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) {
   main { grid-template-columns: 1fr; }
@@ -196,6 +197,7 @@ mark.current { background: var(--ev-cur); outline: 2px solid var(--ink); }
   var D = JSON.parse(document.getElementById("data").textContent);
   var LABEL = {supported: "Supported", unsupported: "Unsupported", contradicted: "Contradicted", not_checkable: "Not checkable"};
   var SYMBOL = {supported: "✓", unsupported: "?", contradicted: "✗", not_checkable: "–"};
+  var EXPLAIN = "No model explanation is shown by design; verdicts rest on the verified quotes above.";
   var SEV = {contradicted: 3, unsupported: 2, supported: 1, not_checkable: 0};
 
   function el(tag, attrs, text) {
@@ -371,6 +373,7 @@ mark.current { background: var(--ev-cur); outline: 2px solid var(--ink); }
     } else if (c.verdict !== "not_checkable") {
       d.appendChild(el("p", {"class": "empty"}, "No verified quote."));
     }
+    if (c.verdict !== "not_checkable") d.appendChild(el("p", {"class": "by-design"}, EXPLAIN));
     var others = (segsByClaim[n] || []).map(function (s) { return s.dataset.claims.split(",").map(Number); })
       .reduce(function (a, b) { return a.concat(b); }, []).filter(function (m, i, arr) { return m !== n && arr.indexOf(m) === i; });
     if (others.length) {
