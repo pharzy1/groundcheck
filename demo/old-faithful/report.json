@@ -1,0 +1,797 @@
+{
+ "answer": "The page doesn't say how Old Faithful got its name. It only notes that the geyser \"has lived up to its name\" by being one of the more predictable geysers since its formal discovery in 1870.\n\nThe water at the vent reaches **203°F (95.6°C)**.\n\nThe page doesn't compare Old Faithful's temperature to other geysers. It does compare eruption patterns:\n\n- **Old Faithful:** Erupts about every 102 minutes (± 10 minutes), reaching 106 to more than 180 feet, averaging 130 feet. Eruptions usually last 1½ to 5 minutes.\n- **Lone Star Geyser:** Erupts about every three hours, reaching 30 to 45 feet.\n\nThe page also names Castle, Grand, Daisy, and Riverside as major geysers that park rangers predict regularly, but it gives no details about them.",
+ "sources": [
+  {
+   "id": "nps-old-faithful.txt",
+   "chars": 12752
+  }
+ ],
+ "claims": [
+  {
+   "claim": "The page doesn't say how Old Faithful got its name.",
+   "spans": [
+    [
+     0,
+     51
+    ]
+   ],
+   "checkable": true,
+   "verdict": "unsupported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [],
+   "anchors": [],
+   "failures": [
+    {
+     "code": "no_verified_quote",
+     "message": "judge said supported, but none of its quotes was found verbatim in the cited document"
+    }
+   ],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 4,
+   "dangling_pronoun": false,
+   "judge_quotes": [],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "The page says the geyser has lived up to its name by being one of the more predictable geysers since its formal discovery in 1870.",
+   "spans": [
+    [
+     52,
+     189
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 585,
+     "end": 709,
+     "text": "Old Faithful has lived up to its name, only lengthening the time between eruptions by about 30 minutes in the last 30 years.",
+     "occurrences": 1
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 9376,
+     "end": 9470,
+     "text": "Since its formal discovery in 1870, Old Faithful has been one of the more predictable geysers.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Old Faithful has lived up to its name, only lengthening the time between eruptions by about 30 minutes in the last 30 years."
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Since its formal discovery in 1870, Old Faithful has been one of the more predictable geysers."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "The water at the vent reaches 203°F (95.6°C).",
+   "spans": [
+    [
+     191,
+     240
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 9276,
+     "end": 9313,
+     "text": "At the vent, water is 203ºF (95.6ºC).",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "At the vent, water is 203ºF (95.6ºC)."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "The page doesn't compare Old Faithful's temperature to other geysers.",
+   "spans": [
+    [
+     242,
+     311
+    ]
+   ],
+   "checkable": true,
+   "verdict": "unsupported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [],
+   "anchors": [],
+   "failures": [
+    {
+     "code": "no_verified_quote",
+     "message": "judge said supported, but none of its quotes was found verbatim in the cited document"
+    }
+   ],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 4,
+   "dangling_pronoun": false,
+   "judge_quotes": [],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "The page compares eruption patterns of Old Faithful and other geysers.",
+   "spans": [
+    [
+     312,
+     346
+    ]
+   ],
+   "checkable": true,
+   "verdict": "unsupported",
+   "judge_verdict": "unsupported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 3,
+   "dangling_pronoun": false,
+   "judge_quotes": [],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful erupts about every 102 minutes (± 10 minutes).",
+   "spans": [
+    [
+     368,
+     413
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 8888,
+     "end": 9056,
+     "text": "The median interval between eruptions of Old Faithful Geyser changes; as of January 2025, it is 102 minutes ± 10 minutes, with intervals ranging from 54 to 118 minutes.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "The median interval between eruptions of Old Faithful Geyser changes; as of January 2025, it is 102 minutes ± 10 minutes, with intervals ranging from 54 to 118 minutes."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful eruptions reach 106 to more than 180 feet.",
+   "spans": [
+    [
+     415,
+     449
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 9057,
+     "end": 9161,
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m).",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m)."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful reaches 106 to more than 180 feet in height.",
+   "spans": [
+    [
+     415,
+     449
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 9057,
+     "end": 9161,
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m).",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m)."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful eruptions average 130 feet.",
+   "spans": [
+    [
+     451,
+     469
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 9057,
+     "end": 9161,
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m).",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m)."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful averages 130 feet in height.",
+   "spans": [
+    [
+     451,
+     469
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 9057,
+     "end": 9161,
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m).",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m)."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful eruptions usually last 1½ to 5 minutes.",
+   "spans": [
+    [
+     471,
+     510
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 9162,
+     "end": 9275,
+     "text": "Eruptions normally last between 1½ to 5 minutes and expel from 3,700 to 8,400 gallons (14,000–31,800 l) of water.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Eruptions normally last between 1½ to 5 minutes and expel from 3,700 to 8,400 gallons (14,000–31,800 l) of water."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Lone Star Geyser erupts about every three hours.",
+   "spans": [
+    [
+     535,
+     565
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 6072,
+     "end": 6120,
+     "text": "Lone Star Geyser erupts about every three hours.",
+     "occurrences": 1
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 6472,
+     "end": 6533,
+     "text": "Lone Star erupts 30–45 feet (9–14 m) about every three hours.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Lone Star Geyser erupts about every three hours."
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Lone Star erupts 30–45 feet (9–14 m) about every three hours."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Lone Star Geyser reaches 30 to 45 feet.",
+   "spans": [
+    [
+     567,
+     589
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 6472,
+     "end": 6533,
+     "text": "Lone Star erupts 30–45 feet (9–14 m) about every three hours.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Lone Star erupts 30–45 feet (9–14 m) about every three hours."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Lone Star Geyser reaches 30 to 45 feet in height.",
+   "spans": [
+    [
+     567,
+     589
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 6472,
+     "end": 6533,
+     "text": "Lone Star erupts 30–45 feet (9–14 m) about every three hours.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Lone Star erupts 30–45 feet (9–14 m) about every three hours."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "The page names Castle, Grand, Daisy, and Riverside as major geysers that park rangers predict regularly.",
+   "spans": [
+    [
+     592,
+     700
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 4659,
+     "end": 4818,
+     "text": "Of this remarkable number, only five major geysers are predicted regularly by the naturalist staff. They are Castle, Grand, Daisy, Riverside, and Old Faithful.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Of this remarkable number, only five major geysers are predicted regularly by the naturalist staff. They are Castle, Grand, Daisy, Riverside, and Old Faithful."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "The page gives no details about Castle, Grand, Daisy, and Riverside geysers.",
+   "spans": [
+    [
+     702,
+     737
+    ]
+   ],
+   "checkable": true,
+   "verdict": "contradicted",
+   "judge_verdict": "contradicted",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 4659,
+     "end": 4818,
+     "text": "Of this remarkable number, only five major geysers are predicted regularly by the naturalist staff. They are Castle, Grand, Daisy, Riverside, and Old Faithful.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 3,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Of this remarkable number, only five major geysers are predicted regularly by the naturalist staff. They are Castle, Grand, Daisy, Riverside, and Old Faithful."
+    }
+   ],
+   "dropped_quotes": []
+  }
+ ],
+ "unchecked": [
+  {
+   "start": 352,
+   "end": 364,
+   "text": "Old Faithful"
+  },
+  {
+   "start": 515,
+   "end": 531,
+   "text": "Lone Star Geyser"
+  }
+ ],
+ "dropped_claims": [],
+ "usage": {
+  "calls": 18,
+  "cached_calls": 0,
+  "input_tokens": 87061,
+  "output_tokens": 2628,
+  "cost_usd": 0.01002,
+  "cost_if_uncached_usd": 0.01002,
+  "project_total_usd": 5.684062,
+  "project_cap_usd": 15.0
+ },
+ "config": {
+  "model": "claude-haiku-5-5",
+  "split_prompt": "split-v4",
+  "judge_prompt": "judge-q1",
+  "coverage": true,
+  "verdict_rules": false,
+  "min_confidence": 1,
+  "acronyms": true,
+  "verifier": true,
+  "top_k": 4,
+  "anchor_window": 4,
+  "surname_rule": true,
+  "compound_resplit": true,
+  "full_source_tokens": 30000
+ },
+ "counts": {
+  "supported": 12,
+  "contradicted": 1,
+  "unsupported": 3,
+  "not_checkable": 0,
+  "claims": 16,
+  "dropped": 0,
+  "unchecked_regions": 2,
+  "uncovered_before_resplit": 2,
+  "compound_claims_resplit": 0,
+  "judge_input": "full_source",
+  "dangling_pronoun": 0,
+  "dropped_quotes": 0,
+  "demoted_by_verifier": 2,
+  "claims_with_pronoun": 2,
+  "unresolved_reference": 0,
+  "claims_with_added_names": 0,
+  "forced_checkable": 0
+ }
+}

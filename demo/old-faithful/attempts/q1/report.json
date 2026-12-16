@@ -1,0 +1,2009 @@
+{
+ "answer": "**Eruptions:** Old Faithful usually erupts about every 102 minutes (give or take 10 minutes), though the gap has ranged from 54 to 118 minutes. Each eruption typically lasts 1½ to 5 minutes. Check the predicted next eruption at the Visitor Education Center, at the lodges, or in the NPS App.\n\n**Height:** It usually reaches about 130 feet (40 m), and can range from 106 to more than 180 feet (32–55 m).\n\n**Where to stay:** There are no campgrounds nearby, but three lodges are within walking distance of the geyser:\n- **Old Faithful Inn:** The oldest and most historic, with a massive lobby and log staircase.\n- **Old Faithful Snow Lodge:** The newest, with modern hotel rooms and cabins.\n- **Old Faithful Lodge:** Small cabin-style rooms.\n\nThe page recommends booking early.\n\n**Things to see with kids:**\n- **Junior Ranger and Young Scientist booklets:** Available from rangers at the Old Faithful Visitor Center.\n- **Upper Geyser Basin boardwalks:** Hundreds of hot springs and geysers, including Castle, Grand, Daisy, and Riverside.\n- **Black Sand Basin and Biscuit Basin:** Both are short walks or drives away. Biscuit Basin leads to **Mystic Falls**, an easy there-and-back hike to a waterfall.\n- **Kepler Cascades:** An easy waterfall viewed from a platform along Grand Loop Road.\n- **Lone Star Geyser:** An easy 4.8-mile (7.7 km) round-trip hike along the Firehole River. It erupts about every three hours.\n- **Midway Geyser Basin:** Home to Grand Prismatic Spring, Yellowstone's largest hot spring.\n- **Fountain Paint Pot and Firehole Lake Drive:** Features all four thermal types (geysers, hot springs, fumaroles, mudpots), plus hot springs and geysers you can see along the drive.\n- **Wildlife:** Bison and coyotes are common. Yellow-bellied marmots are often seen in summer near Grand and Riverside Geysers. Black and grizzly bears also live in the area, so stay alert and keep a safe distance from wildlife.",
+ "sources": [
+  {
+   "id": "nps-old-faithful.txt",
+   "chars": 12752
+  }
+ ],
+ "claims": [
+  {
+   "claim": "Old Faithful usually erupts about every 102 minutes (give or take 10 minutes)",
+   "spans": [
+    [
+     15,
+     92
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 8888,
+     "end": 9056,
+     "text": "The median interval between eruptions of Old Faithful Geyser changes; as of January 2025, it is 102 minutes ± 10 minutes, with intervals ranging from 54 to 118 minutes.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "The median interval between eruptions of Old Faithful Geyser changes; as of January 2025, it is 102 minutes ± 10 minutes, with intervals ranging from 54 to 118 minutes."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "The gap between Old Faithful eruptions has ranged from 54 to 118 minutes",
+   "spans": [
+    [
+     101,
+     142
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 8958,
+     "end": 9056,
+     "text": "as of January 2025, it is 102 minutes ± 10 minutes, with intervals ranging from 54 to 118 minutes.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "as of January 2025, it is 102 minutes ± 10 minutes, with intervals ranging from 54 to 118 minutes."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Each Old Faithful eruption typically lasts 1½ to 5 minutes",
+   "spans": [
+    [
+     144,
+     189
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 9162,
+     "end": 9275,
+     "text": "Eruptions normally last between 1½ to 5 minutes and expel from 3,700 to 8,400 gallons (14,000–31,800 l) of water.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Eruptions normally last between 1½ to 5 minutes and expel from 3,700 to 8,400 gallons (14,000–31,800 l) of water."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "The predicted next eruption can be checked at the Visitor Education Center, at the lodges, or in the NPS App",
+   "spans": [
+    [
+     191,
+     290
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 1200,
+     "end": 1353,
+     "text": "When visiting Old Faithful, you can find when next eruption is predicted at the Old Faithful Visitor Education Center, at the lodges, and in the NPS App.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "When visiting Old Faithful, you can find when next eruption is predicted at the Old Faithful Visitor Education Center, at the lodges, and in the NPS App."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful usually reaches about 130 feet (40 m)",
+   "spans": [
+    [
+     305,
+     345
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 9057,
+     "end": 9161,
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m).",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m)."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful's height can range from 106 to more than 180 feet (32–55 m)",
+   "spans": [
+    [
+     351,
+     401
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 9057,
+     "end": 9161,
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m).",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m)."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "There are no campgrounds near Old Faithful",
+   "spans": [
+    [
+     423,
+     454
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 8278,
+     "end": 8328,
+     "text": "There are no campgrounds in the Old Faithful area.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "There are no campgrounds in the Old Faithful area."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Three lodges are within walking distance of the geyser",
+   "spans": [
+    [
+     460,
+     514
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 8329,
+     "end": 8426,
+     "text": "However, there are three lodging facilities found within walking distance of Old Faithful Geyser.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "However, there are three lodging facilities found within walking distance of Old Faithful Geyser."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful Inn is the oldest and most historic of the lodges",
+   "spans": [
+    [
+     540,
+     609
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 8428,
+     "end": 8500,
+     "text": "Old Faithful Inn is the oldest of the three, with a truly historic feel.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Old Faithful Inn is the oldest of the three, with a truly historic feel."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful Inn has a massive lobby and log staircase",
+   "spans": [
+    [
+     570,
+     608
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 2428,
+     "end": 2562,
+     "text": "The lobby of the hotel features a 65-foot (20-m) ceiling, a massive rhyolite fireplace, and railings made of contorted lodgepole pine.",
+     "occurrences": 1
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 2563,
+     "end": 2679,
+     "text": "Stand in the lobby and look up at the exposed structure, or walk up a gnarled log staircase to one of the balconies.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "The lobby of the hotel features a 65-foot (20-m) ceiling, a massive rhyolite fireplace, and railings made of contorted lodgepole pine."
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Stand in the lobby and look up at the exposed structure, or walk up a gnarled log staircase to one of the balconies."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful Snow Lodge is the newest of the lodges",
+   "spans": [
+    [
+     641,
+     687
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 8501,
+     "end": 8601,
+     "text": "Old Faithful Snow Lodge is the newest lodge in the area, and has both modern hotel rooms and cabins.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Old Faithful Snow Lodge is the newest lodge in the area, and has both modern hotel rooms and cabins."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful Snow Lodge is the newest lodge and has modern hotel rooms and cabins",
+   "spans": [
+    [
+     641,
+     688
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 8501,
+     "end": 8601,
+     "text": "Old Faithful Snow Lodge is the newest lodge in the area, and has both modern hotel rooms and cabins.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Old Faithful Snow Lodge is the newest lodge in the area, and has both modern hotel rooms and cabins."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful Snow Lodge has modern hotel rooms and cabins",
+   "spans": [
+    [
+     653,
+     687
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 8501,
+     "end": 8601,
+     "text": "Old Faithful Snow Lodge is the newest lodge in the area, and has both modern hotel rooms and cabins.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Old Faithful Snow Lodge is the newest lodge in the area, and has both modern hotel rooms and cabins."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Old Faithful Lodge has small cabin-style rooms",
+   "spans": [
+    [
+     715,
+     739
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 8602,
+     "end": 8676,
+     "text": "The third lodge, Old Faithful Lodge, has small cabin-style accommodations.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "The third lodge, Old Faithful Lodge, has small cabin-style accommodations."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "The page recommends booking lodging early",
+   "spans": [
+    [
+     741,
+     775
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 8695,
+     "end": 8758,
+     "text": "Pick a lodge that's right for you and make a reservation early!",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Pick a lodge that's right for you and make a reservation early!"
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Junior Ranger booklets are available from rangers at the Old Faithful Visitor Center",
+   "spans": [
+    [
+     856,
+     913
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 2940,
+     "end": 3133,
+     "text": "Tour exhibits about the geologic forces behind Old Faithful and Yellowstone at the Old Faithful Visitor Center. Kids of all ages can get Junior Ranger and Young Scientist booklets from rangers.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": true,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Tour exhibits about the geologic forces behind Old Faithful and Yellowstone at the Old Faithful Visitor Center. Kids of all ages can get Junior Ranger and Young Scientist booklets from rangers."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Young Scientist booklets are available from rangers at the Old Faithful Visitor Center",
+   "spans": [
+    [
+     856,
+     913
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 2940,
+     "end": 3133,
+     "text": "Tour exhibits about the geologic forces behind Old Faithful and Yellowstone at the Old Faithful Visitor Center. Kids of all ages can get Junior Ranger and Young Scientist booklets from rangers.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": true,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Tour exhibits about the geologic forces behind Old Faithful and Yellowstone at the Old Faithful Visitor Center. Kids of all ages can get Junior Ranger and Young Scientist booklets from rangers."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "The Upper Geyser Basin boardwalks have hundreds of hot springs and geysers",
+   "spans": [
+    [
+     952,
+     987
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 4286,
+     "end": 4361,
+     "text": "The Upper Geyser Basin has hundreds of hydrothermal features to experience.",
+     "occurrences": 1
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 4819,
+     "end": 4981,
+     "text": "There are many frequent, smaller geysers to be seen and marveled at in this basin as well as numerous hot springs and one recently developed mudpot (if it lasts).",
+     "occurrences": 1
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 11007,
+     "end": 11089,
+     "text": "You can reach these and other features on boardwalks that loop through this basin.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 4,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "The Upper Geyser Basin has hundreds of hydrothermal features to experience."
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "There are many frequent, smaller geysers to be seen and marveled at in this basin as well as numerous hot springs and one recently developed mudpot (if it lasts)."
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "You can reach these and other features on boardwalks that loop through this basin."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Upper Geyser Basin boardwalks have hundreds of hot springs and geysers, including Castle, Grand, Daisy, and Riverside",
+   "spans": [
+    [
+     952,
+     1035
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 10844,
+     "end": 11089,
+     "text": "The Upper Geyser Basin has 150 geysers in one square mile, plus hundreds of hot springs. Five large geysers are predicted regularly by the education ranger staff. You can reach these and other features on boardwalks that loop through this basin.",
+     "occurrences": 1
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 4659,
+     "end": 4818,
+     "text": "Of this remarkable number, only five major geysers are predicted regularly by the naturalist staff. They are Castle, Grand, Daisy, Riverside, and Old Faithful.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 4,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "The Upper Geyser Basin has 150 geysers in one square mile, plus hundreds of hot springs. Five large geysers are predicted regularly by the education ranger staff. You can reach these and other features on boardwalks that loop through this basin."
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Of this remarkable number, only five major geysers are predicted regularly by the naturalist staff. They are Castle, Grand, Daisy, Riverside, and Old Faithful."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "The Upper Geyser Basin boardwalks include Castle, Grand, Daisy, and Riverside geysers",
+   "spans": [
+    [
+     989,
+     1034
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 4659,
+     "end": 4818,
+     "text": "Of this remarkable number, only five major geysers are predicted regularly by the naturalist staff. They are Castle, Grand, Daisy, Riverside, and Old Faithful.",
+     "occurrences": 1
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 11007,
+     "end": 11089,
+     "text": "You can reach these and other features on boardwalks that loop through this basin.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 3,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Of this remarkable number, only five major geysers are predicted regularly by the naturalist staff. They are Castle, Grand, Daisy, Riverside, and Old Faithful."
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "You can reach these and other features on boardwalks that loop through this basin."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Black Sand Basin is a short walk or drive away",
+   "spans": [
+    [
+     1078,
+     1114
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 5008,
+     "end": 5288,
+     "text": "Black Sand Basin is northwest of Old Faithful and has several enjoyable hydrothermal features, from the rather active Cliff Geyser to the chromatic Rainbow Pool and Sunset Lake. It has a parking lot, or can be accessed by foot via the trail network through the Upper Geyser Basin.",
+     "occurrences": 1
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 11090,
+     "end": 11172,
+     "text": "Walk or drive to nearby Black Sand Basin and Biscuit Basin to view their features.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": true,
+   "judge_confidence": 4,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Black Sand Basin is northwest of Old Faithful and has several enjoyable hydrothermal features, from the rather active Cliff Geyser to the chromatic Rainbow Pool and Sunset Lake. It has a parking lot, or can be accessed by foot via the trail network through the Upper Geyser Basin."
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Walk or drive to nearby Black Sand Basin and Biscuit Basin to view their features."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Biscuit Basin is a short walk or drive away",
+   "spans": [
+    [
+     1078,
+     1114
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 11090,
+     "end": 11172,
+     "text": "Walk or drive to nearby Black Sand Basin and Biscuit Basin to view their features.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": true,
+   "judge_confidence": 3,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Walk or drive to nearby Black Sand Basin and Biscuit Basin to view their features."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Biscuit Basin leads to Mystic Falls, an easy there-and-back hike to a waterfall",
+   "spans": [
+    [
+     1115,
+     1199
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 7960,
+     "end": 8265,
+     "text": "Mystic Falls is reached via a delightful day hike that starts at the far end of the Biscuit Basin boardwalk loop. It is either an easy there-and-back hike to the base of the waterfall, or you can make a loop of the hike, ascending the nearby hillside for sweeping views back across the Upper Geyser Basin.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Mystic Falls is reached via a delightful day hike that starts at the far end of the Biscuit Basin boardwalk loop. It is either an easy there-and-back hike to the base of the waterfall, or you can make a loop of the hike, ascending the nearby hillside for sweeping views back across the Upper Geyser Basin."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Kepler Cascades is an easy waterfall viewed from a platform along Grand Loop Road",
+   "spans": [
+    [
+     1223,
+     1286
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 7846,
+     "end": 7958,
+     "text": "Kepler Cascades is visible from a viewing platform at a pullout south of Old Faithful along the Grand Loop Road.",
+     "occurrences": 1
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 7770,
+     "end": 7845,
+     "text": "There are two waterfalls that are relatively easy to get to in this region.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Kepler Cascades is visible from a viewing platform at a pullout south of Old Faithful along the Grand Loop Road."
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "There are two waterfalls that are relatively easy to get to in this region."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Lone Star Geyser hike is an easy 4.8-mile (7.7 km) round trip along the Firehole River",
+   "spans": [
+    [
+     1311,
+     1377
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 6234,
+     "end": 6342,
+     "text": "This is a 4.8 mile (7.7 km), easy there-and-back hike or bike that follows the Firehole River to the geyser.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "This is a 4.8 mile (7.7 km), easy there-and-back hike or bike that follows the Firehole River to the geyser."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Lone Star Geyser is reached by an easy 4.8-mile (7.7 km) round-trip hike along the Firehole River",
+   "spans": [
+    [
+     1311,
+     1378
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 6234,
+     "end": 6342,
+     "text": "This is a 4.8 mile (7.7 km), easy there-and-back hike or bike that follows the Firehole River to the geyser.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "This is a 4.8 mile (7.7 km), easy there-and-back hike or bike that follows the Firehole River to the geyser."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Lone Star Geyser erupts about every three hours",
+   "spans": [
+    [
+     1379,
+     1413
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 6072,
+     "end": 6120,
+     "text": "Lone Star Geyser erupts about every three hours.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Lone Star Geyser erupts about every three hours."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Midway Geyser Basin is home to Grand Prismatic Spring",
+   "spans": [
+    [
+     1441,
+     1471
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 5722,
+     "end": 5812,
+     "text": "Next is the chromatic wonder of Grand Prismatic Spring, Yellowstone's largest hot springs.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Next is the chromatic wonder of Grand Prismatic Spring, Yellowstone's largest hot springs."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Midway Geyser Basin is home to Grand Prismatic Spring, Yellowstone's largest hot spring",
+   "spans": [
+    [
+     1441,
+     1506
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 5722,
+     "end": 5812,
+     "text": "Next is the chromatic wonder of Grand Prismatic Spring, Yellowstone's largest hot springs.",
+     "occurrences": 1
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 11215,
+     "end": 11597,
+     "text": "This geyser basin, six miles north of the Old Faithful area, is small but spectacular. Excelsior Geyser is a 200 x 300-foot (61 x 91-m) crater that constantly discharges more than 4,000 gallons (15,142 l) of water per minute into the Firehole River. Grand Prismatic Spring, Yellowstone’s largest hot spring, is 200–330 feet (61–101 m) in diameter and more than 121 feet (37 m) deep.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Next is the chromatic wonder of Grand Prismatic Spring, Yellowstone's largest hot springs."
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "This geyser basin, six miles north of the Old Faithful area, is small but spectacular. Excelsior Geyser is a 200 x 300-foot (61 x 91-m) crater that constantly discharges more than 4,000 gallons (15,142 l) of water per minute into the Firehole River. Grand Prismatic Spring, Yellowstone's largest hot spring, is 200–330 feet (61–101 m) in diameter and more than 121 feet (37 m) deep."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Grand Prismatic Spring is Yellowstone's largest hot spring",
+   "spans": [
+    [
+     1473,
+     1505
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 5722,
+     "end": 5812,
+     "text": "Next is the chromatic wonder of Grand Prismatic Spring, Yellowstone's largest hot springs.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Next is the chromatic wonder of Grand Prismatic Spring, Yellowstone's largest hot springs."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Fountain Paint Pot and Firehole Lake Drive features all four thermal types (geysers, hot springs, fumaroles, mudpots)",
+   "spans": [
+    [
+     1557,
+     1631
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 11632,
+     "end": 11825,
+     "text": "You’ll see all four types of thermal features (geysers, hot springs, fumaroles, and mudpots) at Fountain Paint Pot, eight miles north of Old Faithful and two miles north of Midway Geyser Basin.",
+     "occurrences": 1
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 11826,
+     "end": 11990,
+     "text": "Be sure to drive the Firehole Lake Drive, where you can walk past hot cascades, hot springs large and small, and view geysers such as White Dome and Great Fountain.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 4,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "You’ll see all four types of thermal features (geysers, hot springs, fumaroles, and mudpots) at Fountain Paint Pot, eight miles north of Old Faithful and two miles north of Midway Geyser Basin."
+    },
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Be sure to drive the Firehole Lake Drive, where you can walk past hot cascades, hot springs large and small, and view geysers such as White Dome and Great Fountain."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Hot springs and geysers can be seen along Firehole Lake Drive",
+   "spans": [
+    [
+     1633,
+     1689
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 11826,
+     "end": 11990,
+     "text": "Be sure to drive the Firehole Lake Drive, where you can walk past hot cascades, hot springs large and small, and view geysers such as White Dome and Great Fountain.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Be sure to drive the Firehole Lake Drive, where you can walk past hot cascades, hot springs large and small, and view geysers such as White Dome and Great Fountain."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Bison are common near Old Faithful",
+   "spans": [
+    [
+     1707,
+     1735
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 12115,
+     "end": 12163,
+     "text": "Bison, coyotes, and ravens live here year-round.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 4,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Bison, coyotes, and ravens live here year-round."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Coyotes are common near Old Faithful",
+   "spans": [
+    [
+     1707,
+     1735
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 12115,
+     "end": 12163,
+     "text": "Bison, coyotes, and ravens live here year-round.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": false,
+   "judge_confidence": 3,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Bison, coyotes, and ravens live here year-round."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Bison are common around Old Faithful",
+   "spans": [
+    [
+     1707,
+     1736
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 12115,
+     "end": 12163,
+     "text": "Bison, coyotes, and ravens live here year-round.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": true,
+   "judge_confidence": 3,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Bison, coyotes, and ravens live here year-round."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Coyotes are common around Old Faithful",
+   "spans": [
+    [
+     1707,
+     1736
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 12115,
+     "end": 12163,
+     "text": "Bison, coyotes, and ravens live here year-round.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": true,
+   "compound_resplit": true,
+   "judge_confidence": 3,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Bison, coyotes, and ravens live here year-round."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Yellow-bellied marmots are often seen in summer near Grand and Riverside Geysers",
+   "spans": [
+    [
+     1737,
+     1818
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 12350,
+     "end": 12463,
+     "text": "In summer, yellow-bellied marmots are frequently seen in the rocks behind Grand Geyser and near Riverside Geyser.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 5,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "In summer, yellow-bellied marmots are frequently seen in the rocks behind Grand Geyser and near Riverside Geyser."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Black and grizzly bears live in the area",
+   "spans": [
+    [
+     1819,
+     1864
+    ]
+   ],
+   "checkable": true,
+   "verdict": "supported",
+   "judge_verdict": "supported",
+   "reason": "",
+   "missing_parts": [],
+   "evidence": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 12240,
+     "end": 12349,
+     "text": "Both black and grizzly bears are seen, especially during the spring when winter-killed animals are available.",
+     "occurrences": 1
+    }
+   ],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "start": 0,
+     "end": 12752
+    }
+   ],
+   "added_names": [],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": 4,
+   "dangling_pronoun": false,
+   "judge_quotes": [
+    {
+     "doc_id": "nps-old-faithful.txt",
+     "text": "Both black and grizzly bears are seen, especially during the spring when winter-killed animals are available."
+    }
+   ],
+   "dropped_quotes": []
+  },
+  {
+   "claim": "Visitors should stay alert and keep a safe distance from wildlife",
+   "spans": [
+    [
+     1866,
+     1919
+    ]
+   ],
+   "checkable": false,
+   "verdict": "not_checkable",
+   "judge_verdict": "not_checkable",
+   "reason": "marked not checkable by the splitter",
+   "missing_parts": [],
+   "evidence": [],
+   "anchors": [],
+   "failures": [],
+   "checked_entities": [],
+   "passages": [],
+   "added_names": [
+    "Visitors"
+   ],
+   "forced_checkable": false,
+   "resplit": false,
+   "compound_resplit": false,
+   "judge_confidence": null,
+   "dangling_pronoun": false,
+   "judge_quotes": [],
+   "dropped_quotes": []
+  }
+ ],
+ "unchecked": [
+  {
+   "start": 2,
+   "end": 11,
+   "text": "Eruptions"
+  },
+  {
+   "start": 295,
+   "end": 301,
+   "text": "Height"
+  },
+  {
+   "start": 406,
+   "end": 419,
+   "text": "Where to stay"
+  },
+  {
+   "start": 520,
+   "end": 536,
+   "text": "Old Faithful Inn"
+  },
+  {
+   "start": 614,
+   "end": 637,
+   "text": "Old Faithful Snow Lodge"
+  },
+  {
+   "start": 693,
+   "end": 711,
+   "text": "Old Faithful Lodge"
+  },
+  {
+   "start": 779,
+   "end": 802,
+   "text": "Things to see with kids"
+  },
+  {
+   "start": 810,
+   "end": 852,
+   "text": "Junior Ranger and Young Scientist booklets"
+  },
+  {
+   "start": 919,
+   "end": 948,
+   "text": "Upper Geyser Basin boardwalks"
+  },
+  {
+   "start": 1040,
+   "end": 1074,
+   "text": "Black Sand Basin and Biscuit Basin"
+  },
+  {
+   "start": 1204,
+   "end": 1219,
+   "text": "Kepler Cascades"
+  },
+  {
+   "start": 1291,
+   "end": 1307,
+   "text": "Lone Star Geyser"
+  },
+  {
+   "start": 1418,
+   "end": 1437,
+   "text": "Midway Geyser Basin"
+  },
+  {
+   "start": 1511,
+   "end": 1553,
+   "text": "Fountain Paint Pot and Firehole Lake Drive"
+  },
+  {
+   "start": 1695,
+   "end": 1703,
+   "text": "Wildlife"
+  }
+ ],
+ "dropped_claims": [],
+ "usage": {
+  "calls": 43,
+  "cached_calls": 0,
+  "input_tokens": 211037,
+  "output_tokens": 7963,
+  "cost_usd": 0.025085,
+  "cost_if_uncached_usd": 0.025085,
+  "project_total_usd": 5.673326,
+  "project_cap_usd": 15.0
+ },
+ "config": {
+  "model": "claude-haiku-5-5",
+  "split_prompt": "split-v4",
+  "judge_prompt": "judge-q1",
+  "coverage": true,
+  "verdict_rules": false,
+  "min_confidence": 1,
+  "acronyms": true,
+  "verifier": true,
+  "top_k": 4,
+  "anchor_window": 4,
+  "surname_rule": true,
+  "compound_resplit": true,
+  "full_source_tokens": 30000
+ },
+ "counts": {
+  "supported": 38,
+  "contradicted": 0,
+  "unsupported": 0,
+  "not_checkable": 1,
+  "claims": 39,
+  "dropped": 0,
+  "unchecked_regions": 15,
+  "uncovered_before_resplit": 16,
+  "compound_claims_resplit": 3,
+  "judge_input": "full_source",
+  "dangling_pronoun": 0,
+  "dropped_quotes": 0,
+  "demoted_by_verifier": 0,
+  "claims_with_pronoun": 0,
+  "unresolved_reference": 0,
+  "claims_with_added_names": 1,
+  "forced_checkable": 0
+ }
+}

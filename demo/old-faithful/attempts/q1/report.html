@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>groundcheck: answer.txt</title>
+<style>
+:root {
+  --ink: #1b1b1b; --muted: #5c5c5c; --line: #d4d4d4; --paper: #ffffff; --panel: #f6f6f4;
+  --sup-bg: #dcebf7; --sup-line: #0060a0;      /* Okabe-Ito blue, darkened for contrast */
+  --uns-bg: #fde4cc; --uns-line: #b34700;      /* Okabe-Ito vermillion, darkened */
+  --con-bg: #f6d5e7; --con-line: #8e2a63;      /* Okabe-Ito reddish purple, darkened */
+  --nc-line: #6f6f6f; --focus: #000000;
+  --ev-bg: #fff1a8; --ev-cur: #ffd84d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
+header { padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 1.25rem; margin: 0 0 6px; }
+h2 { font-size: 1rem; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.meta { color: var(--muted); font-size: .875rem; margin: 0; }
+.note { margin: 10px 0 0; padding: 8px 12px; border-left: 4px solid var(--ink); background: var(--panel); font-size: .9375rem; }
+.summary { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+section { padding: 16px 20px; min-width: 0; }
+#left { border-right: 1px solid var(--line); }
+.answer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.0625rem; line-height: 1.8; }
+.seg { cursor: pointer; border-radius: 2px; padding: 1px 0; }
+.seg:focus-visible, .claim:focus-visible, .ev-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.v-supported { background: var(--sup-bg); border-bottom: 2px solid var(--sup-line); }
+.v-unsupported { background: var(--uns-bg); border-bottom: 3px dashed var(--uns-line); }
+.v-contradicted { background: var(--con-bg); border-bottom: 4px double var(--con-line); }
+.v-not_checkable { border-bottom: 2px dotted var(--nc-line); }
+.seg.active { outline: 2px solid var(--ink); }
+.unchecked { color: var(--muted); background: repeating-linear-gradient(135deg, #eeeeee 0 6px, #f8f8f8 6px 12px); }
+.tag { display: inline-block; font-size: .6875rem; line-height: 1; padding: 3px 5px; margin: 0 2px; border-radius: 3px;
+       border: 1px solid currentColor; vertical-align: 2px; font-weight: 600; white-space: nowrap; }
+.unchecked-tag { color: var(--muted); }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: .8125rem; font-weight: 600; padding: 2px 7px;
+         border-radius: 3px; white-space: nowrap; }
+.badge.v-supported, .badge.v-unsupported, .badge.v-contradicted { border-bottom-width: 3px; }
+.badge.v-not_checkable { background: #ededed; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; font-size: .8125rem; }
+ol.claims { list-style: none; padding: 0; margin: 16px 0 0; }
+.claim { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; width: 100%; text-align: left;
+         background: none; border: 0; border-top: 1px solid var(--line); padding: 8px 4px; font: inherit; color: inherit; cursor: pointer; }
+.claim[aria-pressed="true"] { background: var(--panel); }
+.claim .num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.claim .badge { grid-column: 2; justify-self: start; }
+#detail { background: var(--panel); border: 1px solid var(--line); padding: 12px 14px; border-radius: 4px; }
+#detail p { margin: 6px 0; }
+#detail .claim-text { font-weight: 600; }
+.ev-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.ev-btn { font: inherit; font-size: .875rem; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; margin: 3px 4px 0 0; cursor: pointer; }
+.closest { font-weight: 700; color: var(--uns-line); }
+.sources { margin-top: 16px; }
+.src { border: 1px solid var(--line); border-radius: 4px; margin: 0 0 14px; }
+.src h3 { font-size: .875rem; margin: 0; padding: 6px 10px; background: var(--panel); border-bottom: 1px solid var(--line); font-family: ui-monospace, Menlo, monospace; }
+.src-text { white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px; max-height: 60vh; overflow: auto; font-size: .9375rem; }
+mark { background: var(--ev-bg); outline: 1px solid #b59a00; color: inherit; }
+mark.current { background: var(--ev-cur); outline: 2px solid var(--ink); }
+.empty { color: var(--muted); font-style: italic; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; }
+  #left { border-right: 0; border-bottom: 1px solid var(--line); }
+  header, section { padding-left: 14px; padding-right: 14px; }
+  .src-text { max-height: 50vh; }
+}
+@media print { .src-text { max-height: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>groundcheck: answer.txt</h1>
+  <p class="meta" id="meta"></p>
+  <ul class="summary" id="summary" aria-label="Verdict counts"></ul>
+  <p class="note" role="note">Every quote shown exists word for word in the source. A quote existing doesn&#x27;t prove it supports the claim; read it.</p>
+</header>
+<main>
+  <section id="left" aria-labelledby="h-answer">
+    <h2 id="h-answer">Answer</h2>
+    <div class="answer" id="answer"></div>
+    <div class="legend" id="legend" aria-label="Legend"></div>
+    <h2 style="margin-top:20px">Claims</h2>
+    <ol class="claims" id="claims"></ol>
+  </section>
+  <section id="right" aria-labelledby="h-detail">
+    <h2 id="h-detail">Selected claim</h2>
+    <div id="detail" aria-live="polite"><p class="empty">Select a claim in the answer or the list.</p></div>
+    <div class="sources">
+      <h2>Sources</h2>
+      <div id="sources"></div>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="data">{"answer": "**Eruptions:** Old Faithful usually erupts about every 102 minutes (give or take 10 minutes), though the gap has ranged from 54 to 118 minutes. Each eruption typically lasts 1½ to 5 minutes. Check the predicted next eruption at the Visitor Education Center, at the lodges, or in the NPS App.\n\n**Height:** It usually reaches about 130 feet (40 m), and can range from 106 to more than 180 feet (32–55 m).\n\n**Where to stay:** There are no campgrounds nearby, but three lodges are within walking distance of the geyser:\n- **Old Faithful Inn:** The oldest and most historic, with a massive lobby and log staircase.\n- **Old Faithful Snow Lodge:** The newest, with modern hotel rooms and cabins.\n- **Old Faithful Lodge:** Small cabin-style rooms.\n\nThe page recommends booking early.\n\n**Things to see with kids:**\n- **Junior Ranger and Young Scientist booklets:** Available from rangers at the Old Faithful Visitor Center.\n- **Upper Geyser Basin boardwalks:** Hundreds of hot springs and geysers, including Castle, Grand, Daisy, and Riverside.\n- **Black Sand Basin and Biscuit Basin:** Both are short walks or drives away. Biscuit Basin leads to **Mystic Falls**, an easy there-and-back hike to a waterfall.\n- **Kepler Cascades:** An easy waterfall viewed from a platform along Grand Loop Road.\n- **Lone Star Geyser:** An easy 4.8-mile (7.7 km) round-trip hike along the Firehole River. It erupts about every three hours.\n- **Midway Geyser Basin:** Home to Grand Prismatic Spring, Yellowstone's largest hot spring.\n- **Fountain Paint Pot and Firehole Lake Drive:** Features all four thermal types (geysers, hot springs, fumaroles, mudpots), plus hot springs and geysers you can see along the drive.\n- **Wildlife:** Bison and coyotes are common. Yellow-bellied marmots are often seen in summer near Grand and Riverside Geysers. Black and grizzly bears also live in the area, so stay alert and keep a safe distance from wildlife.", "claims": [{"text": "Old Faithful usually erupts about every 102 minutes (give or take 10 minutes)", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 8888, "end": 9056}], "spans": [[15, 92]], "count": 1, "dropped": {}, "n": 1}, {"text": "The gap between Old Faithful eruptions has ranged from 54 to 118 minutes", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 8958, "end": 9056}], "spans": [[101, 142]], "count": 1, "dropped": {}, "n": 2}, {"text": "Each Old Faithful eruption typically lasts 1½ to 5 minutes", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 9162, "end": 9275}], "spans": [[144, 189]], "count": 1, "dropped": {}, "n": 3}, {"text": "The predicted next eruption can be checked at the Visitor Education Center, at the lodges, or in the NPS App", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 1200, "end": 1353}], "spans": [[191, 290]], "count": 1, "dropped": {}, "n": 4}, {"text": "Old Faithful usually reaches about 130 feet (40 m)", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 9057, "end": 9161}], "spans": [[305, 345]], "count": 1, "dropped": {}, "n": 5}, {"text": "Old Faithful's height can range from 106 to more than 180 feet (32–55 m)", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 9057, "end": 9161}], "spans": [[351, 401]], "count": 1, "dropped": {}, "n": 6}, {"text": "There are no campgrounds near Old Faithful", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 8278, "end": 8328}], "spans": [[423, 454]], "count": 1, "dropped": {}, "n": 7}, {"text": "Three lodges are within walking distance of the geyser", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 8329, "end": 8426}], "spans": [[460, 514]], "count": 1, "dropped": {}, "n": 8}, {"text": "Old Faithful Inn is the oldest and most historic of the lodges", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 8428, "end": 8500}], "spans": [[540, 609]], "count": 1, "dropped": {}, "n": 9}, {"text": "Old Faithful Inn has a massive lobby and log staircase", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 2428, "end": 2562}, {"doc_id": "nps-old-faithful.txt", "start": 2563, "end": 2679}], "spans": [[570, 608]], "count": 1, "dropped": {}, "n": 10}, {"text": "Old Faithful Snow Lodge is the newest of the lodges", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 8501, "end": 8601}], "spans": [[641, 687]], "count": 1, "dropped": {}, "n": 11}, {"text": "Old Faithful Snow Lodge is the newest lodge and has modern hotel rooms and cabins", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 8501, "end": 8601}], "spans": [[641, 688]], "count": 1, "dropped": {}, "n": 12}, {"text": "Old Faithful Snow Lodge has modern hotel rooms and cabins", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 8501, "end": 8601}], "spans": [[653, 687]], "count": 1, "dropped": {}, "n": 13}, {"text": "Old Faithful Lodge has small cabin-style rooms", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 8602, "end": 8676}], "spans": [[715, 739]], "count": 1, "dropped": {}, "n": 14}, {"text": "The page recommends booking lodging early", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 8695, "end": 8758}], "spans": [[741, 775]], "count": 1, "dropped": {}, "n": 15}, {"text": "Junior Ranger booklets are available from rangers at the Old Faithful Visitor Center", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 2940, "end": 3133}], "spans": [[856, 913]], "count": 1, "dropped": {}, "n": 16}, {"text": "Young Scientist booklets are available from rangers at the Old Faithful Visitor Center", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 2940, "end": 3133}], "spans": [[856, 913]], "count": 1, "dropped": {}, "n": 17}, {"text": "The Upper Geyser Basin boardwalks have hundreds of hot springs and geysers", "verdict": "supported", "confidence": 4, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 4286, "end": 4361}, {"doc_id": "nps-old-faithful.txt", "start": 4819, "end": 4981}, {"doc_id": "nps-old-faithful.txt", "start": 11007, "end": 11089}], "spans": [[952, 987]], "count": 1, "dropped": {}, "n": 18}, {"text": "Upper Geyser Basin boardwalks have hundreds of hot springs and geysers, including Castle, Grand, Daisy, and Riverside", "verdict": "supported", "confidence": 4, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 10844, "end": 11089}, {"doc_id": "nps-old-faithful.txt", "start": 4659, "end": 4818}], "spans": [[952, 1035]], "count": 1, "dropped": {}, "n": 19}, {"text": "The Upper Geyser Basin boardwalks include Castle, Grand, Daisy, and Riverside geysers", "verdict": "supported", "confidence": 3, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 4659, "end": 4818}, {"doc_id": "nps-old-faithful.txt", "start": 11007, "end": 11089}], "spans": [[989, 1034]], "count": 1, "dropped": {}, "n": 20}, {"text": "Black Sand Basin is a short walk or drive away", "verdict": "supported", "confidence": 4, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 5008, "end": 5288}, {"doc_id": "nps-old-faithful.txt", "start": 11090, "end": 11172}], "spans": [[1078, 1114]], "count": 1, "dropped": {}, "n": 21}, {"text": "Biscuit Basin is a short walk or drive away", "verdict": "supported", "confidence": 3, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 11090, "end": 11172}], "spans": [[1078, 1114]], "count": 1, "dropped": {}, "n": 22}, {"text": "Biscuit Basin leads to Mystic Falls, an easy there-and-back hike to a waterfall", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 7960, "end": 8265}], "spans": [[1115, 1199]], "count": 1, "dropped": {}, "n": 23}, {"text": "Kepler Cascades is an easy waterfall viewed from a platform along Grand Loop Road", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 7846, "end": 7958}, {"doc_id": "nps-old-faithful.txt", "start": 7770, "end": 7845}], "spans": [[1223, 1286]], "count": 1, "dropped": {}, "n": 24}, {"text": "Lone Star Geyser hike is an easy 4.8-mile (7.7 km) round trip along the Firehole River", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 6234, "end": 6342}], "spans": [[1311, 1377]], "count": 1, "dropped": {}, "n": 25}, {"text": "Lone Star Geyser is reached by an easy 4.8-mile (7.7 km) round-trip hike along the Firehole River", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 6234, "end": 6342}], "spans": [[1311, 1378]], "count": 1, "dropped": {}, "n": 26}, {"text": "Lone Star Geyser erupts about every three hours", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 6072, "end": 6120}], "spans": [[1379, 1413]], "count": 1, "dropped": {}, "n": 27}, {"text": "Midway Geyser Basin is home to Grand Prismatic Spring", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 5722, "end": 5812}], "spans": [[1441, 1471]], "count": 1, "dropped": {}, "n": 28}, {"text": "Midway Geyser Basin is home to Grand Prismatic Spring, Yellowstone's largest hot spring", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 5722, "end": 5812}, {"doc_id": "nps-old-faithful.txt", "start": 11215, "end": 11597}], "spans": [[1441, 1506]], "count": 1, "dropped": {}, "n": 29}, {"text": "Grand Prismatic Spring is Yellowstone's largest hot spring", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 5722, "end": 5812}], "spans": [[1473, 1505]], "count": 1, "dropped": {}, "n": 30}, {"text": "Fountain Paint Pot and Firehole Lake Drive features all four thermal types (geysers, hot springs, fumaroles, mudpots)", "verdict": "supported", "confidence": 4, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 11632, "end": 11825}, {"doc_id": "nps-old-faithful.txt", "start": 11826, "end": 11990}], "spans": [[1557, 1631]], "count": 1, "dropped": {}, "n": 31}, {"text": "Hot springs and geysers can be seen along Firehole Lake Drive", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 11826, "end": 11990}], "spans": [[1633, 1689]], "count": 1, "dropped": {}, "n": 32}, {"text": "Bison are common near Old Faithful", "verdict": "supported", "confidence": 4, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 12115, "end": 12163}], "spans": [[1707, 1735]], "count": 1, "dropped": {}, "n": 33}, {"text": "Coyotes are common near Old Faithful", "verdict": "supported", "confidence": 3, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 12115, "end": 12163}], "spans": [[1707, 1735]], "count": 1, "dropped": {}, "n": 34}, {"text": "Bison are common around Old Faithful", "verdict": "supported", "confidence": 3, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 12115, "end": 12163}], "spans": [[1707, 1736]], "count": 1, "dropped": {}, "n": 35}, {"text": "Coyotes are common around Old Faithful", "verdict": "supported", "confidence": 3, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 12115, "end": 12163}], "spans": [[1707, 1736]], "count": 1, "dropped": {}, "n": 36}, {"text": "Yellow-bellied marmots are often seen in summer near Grand and Riverside Geysers", "verdict": "supported", "confidence": 5, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 12350, "end": 12463}], "spans": [[1737, 1818]], "count": 1, "dropped": {}, "n": 37}, {"text": "Black and grizzly bears live in the area", "verdict": "supported", "confidence": 4, "judge_verdict": "supported", "reason": "", "overrides": [], "evidence": [{"doc_id": "nps-old-faithful.txt", "start": 12240, "end": 12349}], "spans": [[1819, 1864]], "count": 1, "dropped": {}, "n": 38}, {"text": "Visitors should stay alert and keep a safe distance from wildlife", "verdict": "not_checkable", "confidence": null, "judge_verdict": "not_checkable", "reason": "marked not checkable by the splitter", "overrides": [], "evidence": [], "spans": [[1866, 1919]], "count": 1, "dropped": {}, "n": 39}], "unchecked": [[2, 11], [295, 301], [406, 419], [520, 536], [614, 637], [693, 711], [779, 802], [810, 852], [919, 948], [1040, 1074], [1204, 1219], [1291, 1307], [1418, 1437], [1511, 1553], [1695, 1703]], "sources": [{"id": "nps-old-faithful.txt", "text": "Watch Old Faithful Geyser\n\nWatching Old Faithful Geyser erupt is a Yellowstone National Park tradition. People from all over the world have journeyed here to watch this famous geyser. The park’s wildlife and scenery might be as well-known today, but it was the unique thermal features like Old Faithful Geyser that inspired the establishment of Yellowstone as the world’s first national park in 1872.\n\nOld Faithful is one of nearly 500 geysers in Yellowstone and one of six that park rangers currently predict. It is uncommon to be able to predict geyser eruptions with regularity and Old Faithful has lived up to its name, only lengthening the time between eruptions by about 30 minutes in the last 30 years.\n\nThermal features change constantly and it is possible Old Faithful may stop erupting someday. Geysers and other thermal features are evidence of ongoing volcanic activity beneath the surface and change is part of this natural system. Yellowstone preserves the natural geologic processes so that visitors may continue to enjoy this natural system.\n\nWatch eruptions from the Old Faithful viewing area or along the boardwalks that weave around the geyser and through the Upper Geyser Basin.\n\nWhen visiting Old Faithful, you can find when next eruption is predicted at the Old Faithful Visitor Education Center, at the lodges, and in the NPS App.\n\nOld Faithful Live-stream Webcam\n\nWatch live views\n\nLatest Geyser Eruption Predictions\n\nNotes on Predictions:\n\n- Predictions are not available when the Old Faithful Visitor Education Center is closed, typically early November through mid-December and mid-March through mid-April.\n\n- The last prediction made will remain up until a new prediction is available.\n\nA crowd on the porch of the Old Faithful Inn watches Old Faithful Geyser erupt.\nNPS/Jim Peaco\n\nStep Back in Time at the Old Faithful Inn\n\nThe Old Faithful Inn was designed by Robert C. Reamer, who wanted the asymmetry of the building to reflect the chaos of nature. It was built during the winter of 1903–1904. The Old Faithful Inn is one of the few remaining log hotels in the United States. It is a masterpiece of rustic architecture in its stylized design and fine craftsmanship. Its influence on American architecture, particularly park architecture, was immeasurable.\n\nThe building is a rustic log and wood-frame structure with gigantic proportions: nearly 700 feet (213 m) in length and seven stories high. The lobby of the hotel features a 65-foot (20-m) ceiling, a massive rhyolite fireplace, and railings made of contorted lodgepole pine. Stand in the lobby and look up at the exposed structure, or walk up a gnarled log staircase to one of the balconies. Wings were added to the hotel in 1915 and 1927, and today there are 327 rooms available to guests in this National Historic Landmark.\n\nLearn all about the geologic history of the Upper Geyser Basin.\nNPS/Neal Herbert\n\nInvestigate Old Faithful's Geologic Story\n\nTour exhibits about the geologic forces behind Old Faithful and Yellowstone at the Old Faithful Visitor Center. Kids of all ages can get Junior Ranger and Young Scientist booklets from rangers.\n\nEvidence of the geological forces that have shaped Yellowstone are found in abundance in this district. The hills surrounding Old Faithful and the Upper Geyser Basin are reminders of Quaternary rhyolitic lava flows. These flows, occurring long after the catastrophic eruption of 600,000 years ago, flowed across the landscape like stiff mounds of bread dough due to their high silica content.\n\nEvidence of glacial activity is common, and it is one of the keys that allows geysers to exist. Glacier till deposits underlie the geyser basins providing storage areas for the water used in eruptions. Many landforms, such as Porcupine Hills north of Fountain Flats, are comprised of glacial gravel and are reminders that as recently as 13,000 years ago, this area was buried under ice.\n\nSigns of the forces of erosion can be seen everywhere, from runoff channels carved across the sinter in the geyser basins to the drainage created by the Firehole River. Mountain building is evident as you drive south of Old Faithful, toward Craig Pass. Here the Rocky Mountains reach a height of 8,262 feet (2518 m), dividing the country into two distinct watersheds.\n\nThe Upper Geyser Basin has hundreds of hydrothermal features to experience.\nNPS/Jim Peaco\n\nTour the Upper Geyser Basin\n\nYellowstone, as a whole, possesses close to 60 percent of the world's geysers. The Upper Geyser Basin is home to the largest numbers of this fragile feature found in the park. Within one square mile there are at least 150 of these hydrothermal wonders. Of this remarkable number, only five major geysers are predicted regularly by the naturalist staff. They are Castle, Grand, Daisy, Riverside, and Old Faithful. There are many frequent, smaller geysers to be seen and marveled at in this basin as well as numerous hot springs and one recently developed mudpot (if it lasts).\n\nWander Black Sand Basin\n\nBlack Sand Basin is northwest of Old Faithful and has several enjoyable hydrothermal features, from the rather active Cliff Geyser to the chromatic Rainbow Pool and Sunset Lake. It has a parking lot, or can be accessed by foot via the trail network through the Upper Geyser Basin.\n\nVisitors on a boardwalk at Grand Prismatic Spring.\nNPS/Jim Peaco\n\nDiscover Midway Geyser Basin\n\nThis geyser basin, though small in size compared to its companions along the Firehole River, holds large hydrothermal wonders.\n\nFirst is Excelsior Geyser Crater, where a 200 feet x 300 feet (61 m x 91 m) hot spring steams within and constantly discharges more than 4,000 gallons (15,142 l) of water per minute into the Firehole River.\n\nNext is the chromatic wonder of Grand Prismatic Spring, Yellowstone's largest hot springs. This feature is 370 feet (113 m) in diameter and more than 121 feet (37 m) in depth.\n\nIf you witness an eruption of Lone Star Geyser, please note the time and report it at the Old Faithful Visitor Education Center.\nNPS/Neal Herbert\n\nHike to Lone Star Geyser\n\nLone Star Geyser erupts about every three hours. There is a logbook, located in a cache near the geyser, for observations of geyser times and types of eruptions. This is a 4.8 mile (7.7 km), easy there-and-back hike or bike that follows the Firehole River to the geyser. The trailhead is east of Kepler Cascades pullout, 3.5 miles (5.6 km) southeast of the Old Faithful overpass on Grand Loop Road.\n\nLone Star erupts 30–45 feet (9–14 m) about every three hours. If you witness an eruption, please note the time and report it at the Old Faithful Visitor Education Center. Biking is not permitted beyond a barrier near the geyser.\n\nGo For a Hike (or a Ski)\n\nThe Old Faithful area has many trails that are wonderful to explore, no matter the time of year you find yourself in at Old Faithful.\n\nOld Faithful Hikes\n\nHydrothermal features abound in the Upper Geyser Basin, and many trails in the area lead to some quieter views.\n\nOld Faithful Skiing & Snowshoeing\n\nDiscover skiing and snowshoeing opportunities around the Old Faithful area.\n\nPlan a Backcountry Trip\n\nThere are a lot of backcountry campsites in this region. A popular backcountry destination is Shoshone Geyser Basin. It is a 17-mile roundtrip hike that crosses the Continental Divide at Grant's Pass. This basin has no boardwalks, and extreme caution should be exercised when traveling through it. Trails in the basin must be used. Remote thermal areas, such as this, should be approached with respect, knowledge, and care. Be sure to emphasize personal safety and resource protection when entering a backcountry basin.\n\nKepler Cascades is an easy and beautiful waterfall to experience.\nNPS/Dave Krueger\n\nCheck Out a Waterfall (or Two)\n\nThere are two waterfalls that are relatively easy to get to in this region. Kepler Cascades is visible from a viewing platform at a pullout south of Old Faithful along the Grand Loop Road.\n\nMystic Falls is reached via a delightful day hike that starts at the far end of the Biscuit Basin boardwalk loop. It is either an easy there-and-back hike to the base of the waterfall, or you can make a loop of the hike, ascending the nearby hillside for sweeping views back across the Upper Geyser Basin.\n\nStay Here\n\nThere are no campgrounds in the Old Faithful area. However, there are three lodging facilities found within walking distance of Old Faithful Geyser.\n\nOld Faithful Inn is the oldest of the three, with a truly historic feel. Old Faithful Snow Lodge is the newest lodge in the area, and has both modern hotel rooms and cabins. The third lodge, Old Faithful Lodge, has small cabin-style accommodations.\n\nStay in a Lodge\n\nPick a lodge that's right for you and make a reservation early!\n\nOld Faithful Area Frequently Asked Questions\n\nHow often does Old Faithful Geyser erupt? How tall is it? How long does it last?\n\nThe median interval between eruptions of Old Faithful Geyser changes; as of January 2025, it is 102 minutes ± 10 minutes, with intervals ranging from 54 to 118 minutes. Old Faithful can vary in height from 106 to more than 180 feet (32.3–54.8 m), averaging 130 feet (40 m). Eruptions normally last between 1½ to 5 minutes and expel from 3,700 to 8,400 gallons (14,000–31,800 l) of water. At the vent, water is 203ºF (95.6ºC).\n\nIs Old Faithful Geyser as “faithful” as it has always been?\n\nSince its formal discovery in 1870, Old Faithful has been one of the more predictable geysers. Over time, the average interval between eruptions has increased, in part due to ongoing processes within its plumbing. Changes also result from earthquakes. Prior to the Hebgen Lake Earthquake (1959), the interval between Old Faithful’s eruptions averaged more than one hour. After the earthquake, it started erupting with two distinct intervals—a short and a long one. Its average interval increased. After the 1983 Borah Peak Earthquake, centered in Idaho, it increased again. In 1998, an earthquake near Old Faithful lengthened the interval again; subsequent earthquake swarms further increased intervals. Sometimes the average interval decreases.\n\nHow can you predict it, if it changes so much?\n\nOld Faithful Geyser has been analyzed for years by mathematicians, statisticians, and dedicated observers. They have shown that a relationship exists between the duration of Old Faithful’s eruption and the length of the following interval. During a short eruption, less water and heat are discharged; thus, they recharge in a short time. Longer eruptions mean more water and heat are discharged and they require more time to recharge. In early morning, staff use information posted online by geyser enthusiasts who are in the basin or watching Old Faithful on the webcam outside regular visitor education center operating hours.\n\nWhat else can I see at this geyser basin?\n\nThe Upper Geyser Basin has 150 geysers in one square mile, plus hundreds of hot springs. Five large geysers are predicted regularly by the education ranger staff. You can reach these and other features on boardwalks that loop through this basin. Walk or drive to nearby Black Sand Basin and Biscuit Basin to view their features.\n\nWhat will I see at Midway Geyser Basin?\n\nThis geyser basin, six miles north of the Old Faithful area, is small but spectacular. Excelsior Geyser is a 200 x 300-foot (61 x 91-m) crater that constantly discharges more than 4,000 gallons (15,142 l) of water per minute into the Firehole River. Grand Prismatic Spring, Yellowstone’s largest hot spring, is 200–330 feet (61–101 m) in diameter and more than 121 feet (37 m) deep.\n\nCan I see mudpots in this area?\n\nYou’ll see all four types of thermal features (geysers, hot springs, fumaroles, and mudpots) at Fountain Paint Pot, eight miles north of Old Faithful and two miles north of Midway Geyser Basin. Be sure to drive the Firehole Lake Drive, where you can walk past hot cascades, hot springs large and small, and view geysers such as White Dome and Great Fountain.\n\nWhat animals can I see in this area?\n\nHydrothermal basins provide important habitat for wildlife in the Old Faithful area. Bison, coyotes, and ravens live here year-round. In the winter, bison take advantage of the warm ground and thin snow cover. Both black and grizzly bears are seen, especially during the spring when winter-killed animals are available. In summer, yellow-bellied marmots are frequently seen in the rocks behind Grand Geyser and near Riverside Geyser. Thermophiles live in the runoff channels of hot springs and geysers, providing food for tiny black ephydrid flies. The flies, in turn, lay their eggs in salmon-colored clumps just above the water surface where they are then preyed upon by spiders. Killdeer also feast on the adult flies.\n"}], "counts": {"contradicted": 0, "unsupported": 0, "supported": 38, "not_checkable": 1}, "claims_total": 39, "shown": 39, "grounded_rate": 1.0, "model": "claude-haiku-5-5", "min_confidence": 1, "cost_usd": 0.025085, "dropped_quotes": 0, "judge_input": "full_source", "note": "Every quote shown exists word for word in the source. A quote existing doesn't prove it supports the claim; read it."}</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("data").textContent);
+  var LABEL = {supported: "Supported", unsupported: "Unsupported", contradicted: "Contradicted", not_checkable: "Not checkable"};
+  var SYMBOL = {supported: "✓", unsupported: "?", contradicted: "✗", not_checkable: "–"};
+  var SEV = {contradicted: 3, unsupported: 2, supported: 1, not_checkable: 0};
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function badge(v, extra) {
+    var b = el("span", {"class": "badge v-" + v});
+    b.textContent = SYMBOL[v] + " " + LABEL[v] + (extra || "");
+    return b;
+  }
+
+  // header
+  var meta = [];
+  if (D.model) meta.push("Model: " + D.model);
+  meta.push("Minimum confidence for supported: " + (D.min_confidence > 1 ? D.min_confidence : "any"));
+  if (D.judge_input) meta.push("Judge input: " + (D.judge_input === "full_source" ? "full source text" : "BM25 passages"));
+  if (D.cost_usd !== null && D.cost_usd !== undefined) meta.push("API cost: $" + Number(D.cost_usd).toFixed(4));
+  document.getElementById("meta").textContent = meta.join(" · ");
+  var sum = document.getElementById("summary");
+  ["supported", "unsupported", "contradicted", "not_checkable"].forEach(function (v) {
+    var li = el("li"); li.appendChild(badge(v, ": " + D.counts[v])); sum.appendChild(li);
+  });
+  var rate = el("li", {"class": "badge"},
+    "Grounded: " + (D.grounded_rate === null ? "n/a" : Math.round(100 * D.grounded_rate) + "% of checkable claims"));
+  sum.appendChild(rate);
+  if (D.shown < D.claims_total) sum.appendChild(el("li", {"class": "badge"}, D.claims_total + " claims, " + D.shown + " shown (identical claims merged)"));
+  if (D.dropped_quotes) sum.appendChild(el("li", {"class": "badge"}, D.dropped_quotes + " quote(s) dropped: not found word for word"));
+
+  var legend = document.getElementById("legend");
+  ["supported", "unsupported", "contradicted", "not_checkable"].forEach(function (v) { legend.appendChild(badge(v)); });
+  var ul = el("span", {"class": "badge unchecked"}, "Not checked (no claim covers it)"); legend.appendChild(ul);
+
+  // answer segments: cut at every claim span and unchecked-region boundary
+  var A = D.answer, cuts = {0: 1};
+  cuts[A.length] = 1;
+  D.claims.forEach(function (c) { c.spans.forEach(function (s) { cuts[s[0]] = 1; cuts[s[1]] = 1; }); });
+  D.unchecked.forEach(function (s) { cuts[s[0]] = 1; cuts[s[1]] = 1; });
+  var pts = Object.keys(cuts).map(Number).sort(function (a, b) { return a - b; });
+  var ans = document.getElementById("answer"), segsByClaim = {};
+  var lastSegOf = {};
+  for (var i = 0; i + 1 < pts.length; i++) {
+    var a = pts[i], b = pts[i + 1], piece = A.slice(a, b);
+    var covering = D.claims.filter(function (c) { return c.spans.some(function (s) { return s[0] <= a && b <= s[1]; }); });
+    var unchecked = D.unchecked.some(function (s) { return s[0] <= a && b <= s[1]; });
+    if (covering.length) {
+      covering.sort(function (x, y) { return SEV[y.verdict] - SEV[x.verdict] || x.n - y.n; });
+      var top = covering[0];
+      var s = el("span", {"class": "seg v-" + top.verdict, tabindex: "0", role: "button",
+                          "aria-label": "Claim " + top.n + ", " + LABEL[top.verdict] + ": " + piece.trim()}, piece);
+      s.dataset.claims = covering.map(function (c) { return c.n; }).join(",");
+      s.addEventListener("click", function (ev) { select(Number(ev.currentTarget.dataset.claims.split(",")[0])); });
+      s.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(Number(ev.currentTarget.dataset.claims.split(",")[0])); } });
+      ans.appendChild(s);
+      covering.forEach(function (c) { (segsByClaim[c.n] = segsByClaim[c.n] || []).push(s); lastSegOf[c.n] = s; });
+    } else if (unchecked && piece.trim()) {
+      var u = el("span", {"class": "unchecked"}, piece);
+      ans.appendChild(u);
+      ans.appendChild(el("span", {"class": "tag unchecked-tag"}, "not checked"));
+    } else {
+      ans.appendChild(document.createTextNode(piece));
+    }
+  }
+  // verdict symbol + claim number after each claim's last segment (text, not colour alone)
+  D.claims.forEach(function (c) {
+    var s = lastSegOf[c.n];
+    if (!s) return;
+    var t = el("span", {"class": "tag", "aria-hidden": "true"}, SYMBOL[c.verdict] + c.n);
+    s.parentNode.insertBefore(t, s.nextSibling);
+  });
+
+  // claim list
+  var list = document.getElementById("claims"), buttons = {};
+  D.claims.forEach(function (c) {
+    var li = el("li");
+    var b = el("button", {"class": "claim", type: "button", "aria-pressed": "false"});
+    b.appendChild(el("span", {"class": "num"}, c.n + "."));
+    b.appendChild(el("span", null, c.text + (c.count > 1 ? "  (×" + c.count + ", identical)" : "")));
+    b.appendChild(badge(c.verdict, c.confidence ? " · confidence " + c.confidence + "/5" : ""));
+    b.addEventListener("click", function () { select(c.n); });
+    li.appendChild(b); list.appendChild(li); buttons[c.n] = b;
+  });
+
+  // sources with every verified quote marked; marks indexed by claim
+  var srcBox = document.getElementById("sources"), marks = {};
+  var evByDoc = {};
+  D.claims.forEach(function (c) { c.evidence.forEach(function (e, k) { (evByDoc[e.doc_id] = evByDoc[e.doc_id] || []).push({c: c.n, k: k, s: e.start, e: e.end}); }); });
+  D.sources.forEach(function (src) {
+    var box = el("div", {"class": "src"});
+    box.appendChild(el("h3", null, src.id));
+    var body = el("div", {"class": "src-text", tabindex: "0", "aria-label": "Source " + src.id});
+    var evs = evByDoc[src.id] || [], cut = {0: 1};
+    cut[src.text.length] = 1;
+    evs.forEach(function (e) { cut[e.s] = 1; cut[e.e] = 1; });
+    var p = Object.keys(cut).map(Number).sort(function (a, b) { return a - b; });
+    for (var j = 0; j + 1 < p.length; j++) {
+      var x = p[j], y = p[j + 1], txt = src.text.slice(x, y);
+      var on = evs.filter(function (e) { return e.s <= x && y <= e.e; });
+      if (!on.length) { body.appendChild(document.createTextNode(txt)); continue; }
+      var m = el("mark", null, txt);
+      m.dataset.claims = on.map(function (e) { return e.c; }).join(",");
+      body.appendChild(m);
+      on.forEach(function (e) { var key = e.c + ":" + e.k; (marks[key] = marks[key] || []).push(m); });
+    }
+    box.appendChild(body); srcBox.appendChild(box);
+  });
+  // only the selected claim's quotes are highlighted
+  function showMarksFor(n) {
+    var all = srcBox.querySelectorAll("mark");
+    for (var i = 0; i < all.length; i++) {
+      var mine = all[i].dataset.claims.split(",").indexOf(String(n)) >= 0;
+      all[i].className = mine ? "" : "off";
+      all[i].style.background = mine ? "" : "transparent";
+      all[i].style.outline = mine ? "" : "none";
+    }
+  }
+  showMarksFor(-1);
+
+  function goto(n, k, quiet) {
+    var ms = marks[n + ":" + k] || [];
+    var cur = srcBox.querySelectorAll("mark.current");
+    for (var i = 0; i < cur.length; i++) cur[i].classList.remove("current");
+    ms.forEach(function (m) { m.classList.add("current"); });
+    if (!ms[0]) return;
+    if (quiet) {   // on page load: scroll only inside the source box, not the page
+      var box = ms[0].closest(".src-text");
+      box.scrollTop = ms[0].offsetTop - box.offsetTop - box.clientHeight / 3;
+    } else {
+      ms[0].scrollIntoView({block: "center", behavior: "smooth"});
+    }
+  }
+
+  function select(n, quiet) {
+    var c = D.claims[n - 1];
+    Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute("aria-pressed", String(Number(k) === n)); });
+    var act = ans.querySelectorAll(".seg.active");
+    for (var i = 0; i < act.length; i++) act[i].classList.remove("active");
+    (segsByClaim[n] || []).forEach(function (s) { s.classList.add("active"); });
+    showMarksFor(n);
+    var d = document.getElementById("detail");
+    d.textContent = "";
+    d.appendChild(el("p", {"class": "claim-text"}, n + ". " + c.text));
+    var line = el("p"); line.appendChild(badge(c.verdict));
+    if (c.confidence) line.appendChild(document.createTextNode("  Judge confidence: " + c.confidence + "/5"));
+    if (c.count > 1) line.appendChild(document.createTextNode("  · appears " + c.count + " times (identical claims merged for display)"));
+    d.appendChild(line);
+    if (c.judge_verdict && c.judge_verdict !== c.verdict) d.appendChild(el("p", null, "The judge said " + LABEL[c.judge_verdict] + "; the verdict was changed by a rule below."));
+    if (c.reason) d.appendChild(el("p", null, "Judge's reason: " + c.reason));
+    c.overrides.forEach(function (o) { d.appendChild(el("p", null, "Rule: " + o)); });
+    var dropped = Object.keys(c.dropped);
+    if (dropped.length) d.appendChild(el("p", null, "Quotes dropped (not shown): " + dropped.map(function (k) { return c.dropped[k] + " × " + k.replace(/_/g, " "); }).join(", ")));
+    if (c.verdict === "not_checkable") d.appendChild(el("p", null, "The splitter marked this as not a factual claim about the sources, so it was not checked."));
+    if (c.evidence.length) {
+      var label;
+      if (c.verdict === "unsupported") { label = el("p", {"class": "closest"}, "Closest evidence, not proof:"); }
+      else if (c.verdict === "contradicted") { label = el("p", null, "Quotes the judge says conflict with the claim:"); }
+      else { label = el("p", null, "Quotes the judge gave as evidence:"); }
+      d.appendChild(label);
+      var ulq = el("ul", {"class": "ev-list"});
+      c.evidence.forEach(function (e, k) {
+        var li = el("li");
+        var srcText = D.sources.filter(function (s) { return s.id === e.doc_id; })[0].text;
+        var q = srcText.slice(e.start, e.end);
+        var btn = el("button", {"class": "ev-btn", type: "button"},
+          "Show in " + e.doc_id + ": “" + (q.length > 90 ? q.slice(0, 87) + "…" : q) + "”" + (c.verdict === "unsupported" ? " (closest evidence, not proof)" : ""));
+        btn.addEventListener("click", function () { goto(n, k); });
+        li.appendChild(btn); ulq.appendChild(li);
+      });
+      d.appendChild(ulq);
+      goto(n, 0, quiet);
+    } else if (c.verdict !== "not_checkable") {
+      d.appendChild(el("p", {"class": "empty"}, "No verified quote."));
+    }
+    var others = (segsByClaim[n] || []).map(function (s) { return s.dataset.claims.split(",").map(Number); })
+      .reduce(function (a, b) { return a.concat(b); }, []).filter(function (m, i, arr) { return m !== n && arr.indexOf(m) === i; });
+    if (others.length) {
+      var p2 = el("p", null, "This text is also part of claim" + (others.length > 1 ? "s " : " "));
+      others.forEach(function (m) {
+        var ob = el("button", {"class": "ev-btn", type: "button"}, "#" + m + " (" + LABEL[D.claims[m - 1].verdict] + ")");
+        ob.addEventListener("click", function () { select(m); });
+        p2.appendChild(ob);
+      });
+      d.appendChild(p2);
+    }
+  }
+  if (D.claims.length) {
+    var first = D.claims.filter(function (c) { return c.verdict === "contradicted" || c.verdict === "unsupported"; })[0] || D.claims[0];
+    select(first.n, true);
+  }
+})();
+</script>
+</body>
+</html>

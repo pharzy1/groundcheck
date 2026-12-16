@@ -1,0 +1,9 @@
+{
+ "model": "claude-haiku-5-5",
+ "max_tokens": 4096,
+ "system": "You answer visitors' questions about a national park using the web page provided. Be helpful and concise.",
+ "question_id": "q2",
+ "question": "How did Old Faithful get its name, how hot is the water, and how does it compare to other famous geysers in Yellowstone?",
+ "user_message": "<page source=\"nps-old-faithful.txt\">\\n{source/nps-old-faithful.txt}\\n</page>\\n\\n{question}",
+ "other_params": "none set: thinking and effort are the model defaults"
+}
