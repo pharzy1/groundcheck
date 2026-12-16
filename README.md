@@ -56,6 +56,10 @@ Cost per 1,000 checkable claims (Claude Haiku 5.5, both including $0.061 of spli
   of correct claims and didn't beat a confidence threshold.** This was tested on dev and confirmed
   on test.
 
+*Dev only, not the held-out test:* a second-pass check that asks whether a claim's verified quotes
+alone entail it rejected mostly correct claims and didn't lower false-supported at the matched
+false-alarm rate ([write-up](results/dev-second-pass.md)).
+
 ## How verification works
 
 1. A model splits the answer into claims; each claim is tied to the exact span of the answer it
