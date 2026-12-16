@@ -1,0 +1,688 @@
+{
+ "note": "Tuning set = all 150 dev responses (dev-tune 30 + dev-check 120, merged 2026-12-15 after dev-check had been scored once and read). These are tuning numbers, not held-out scores. Test (450) is untouched and is the only clean held-out score.",
+ "date": "2026-12-15",
+ "config": {
+  "split_prompt": "split-v4",
+  "judge_prompt": "judge-v5",
+  "coverage": true,
+  "acronyms": true,
+  "verifier": true,
+  "top_k": 4,
+  "anchor_window": 4,
+  "surname_rule": true,
+  "compound_resplit": true,
+  "full_source_tokens": 30000
+ },
+ "arms": [
+  {
+   "arm": "(a) baseline: full source, no quotes, no verifier",
+   "policy": "strict",
+   "span": {
+    "precision": 0.286,
+    "recall": 0.74,
+    "f1": 0.413,
+    "pred_chars": 16714,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1652,
+    "gold_unsupported_claims": 141,
+    "gold_supported_claims": 1511,
+    "false_supported": 31,
+    "false_supported_rate": 0.22,
+    "false_alarms": 186,
+    "false_alarm_rate": 0.123,
+    "false_alarm_reasons": {
+     "judge: unsupported": 118,
+     "judge: contradicted": 68
+    }
+   },
+   "response": {
+    "policy": "strict",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 102,
+    "precision": 0.451,
+    "recall": 0.979,
+    "f1": 0.617,
+    "gold_unsupported_claims": 145,
+    "false_supported": 31,
+    "false_supported_rate": 0.214,
+    "gold_spans": 71,
+    "gold_spans_missed": 13,
+    "claims": 1753,
+    "checkable_claims": 1652,
+    "supported": 1356,
+    "unverified": 0,
+    "unverified_rate": 0.0,
+    "ci95": {
+     "precision": [
+      0.351,
+      0.556
+     ],
+     "recall": [
+      0.93,
+      1.0
+     ],
+     "f1": [
+      0.515,
+      0.708
+     ]
+    }
+   },
+   "cost_if_uncached_usd": 0.24399
+  },
+  {
+   "arm": "(b) ours, verifier off",
+   "policy": "strict",
+   "span": {
+    "precision": 0.248,
+    "recall": 0.811,
+    "f1": 0.38,
+    "pred_chars": 21092,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1652,
+    "gold_unsupported_claims": 141,
+    "gold_supported_claims": 1511,
+    "false_supported": 23,
+    "false_supported_rate": 0.163,
+    "false_alarms": 246,
+    "false_alarm_rate": 0.163,
+    "false_alarm_reasons": {
+     "judge: unsupported": 223,
+     "judge: contradicted": 23
+    }
+   },
+   "response": {
+    "policy": "strict",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 109,
+    "precision": 0.431,
+    "recall": 1.0,
+    "f1": 0.603,
+    "gold_unsupported_claims": 145,
+    "false_supported": 23,
+    "false_supported_rate": 0.159,
+    "gold_spans": 71,
+    "gold_spans_missed": 4,
+    "claims": 1753,
+    "checkable_claims": 1652,
+    "supported": 1288,
+    "unverified": 0,
+    "unverified_rate": 0.0,
+    "ci95": {
+     "precision": [
+      0.337,
+      0.523
+     ],
+     "recall": [
+      1.0,
+      1.0
+     ],
+     "f1": [
+      0.504,
+      0.687
+     ]
+    }
+   },
+   "cost_if_uncached_usd": 0.61694
+  },
+  {
+   "arm": "(c) ours, full, strict",
+   "policy": "strict",
+   "span": {
+    "precision": 0.117,
+    "recall": 0.834,
+    "f1": 0.204,
+    "pred_chars": 46223,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1652,
+    "gold_unsupported_claims": 141,
+    "gold_supported_claims": 1511,
+    "false_supported": 17,
+    "false_supported_rate": 0.121,
+    "false_alarms": 717,
+    "false_alarm_rate": 0.475,
+    "false_alarm_reasons": {
+     "verifier soft (unverified)": 343,
+     "judge: unsupported": 223,
+     "verifier hard: several": 44,
+     "verifier hard: evidence": 36,
+     "verifier hard: numbers/dates": 32,
+     "judge: contradicted": 23,
+     "verifier hard: quote": 13,
+     "verifier hard: missing parts": 3
+    }
+   },
+   "response": {
+    "policy": "strict",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 146,
+    "precision": 0.322,
+    "recall": 1.0,
+    "f1": 0.487,
+    "gold_unsupported_claims": 145,
+    "false_supported": 17,
+    "false_supported_rate": 0.117,
+    "gold_spans": 71,
+    "gold_spans_missed": 4,
+    "claims": 1753,
+    "checkable_claims": 1652,
+    "supported": 811,
+    "unverified": 348,
+    "unverified_rate": 0.211,
+    "ci95": {
+     "precision": [
+      0.243,
+      0.399
+     ],
+     "recall": [
+      1.0,
+      1.0
+     ],
+     "f1": [
+      0.391,
+      0.57
+     ]
+    }
+   },
+   "cost_if_uncached_usd": 0.61694
+  },
+  {
+   "arm": "(c) ours, full, lenient",
+   "policy": "lenient",
+   "span": {
+    "precision": 0.194,
+    "recall": 0.822,
+    "f1": 0.314,
+    "pred_chars": 27370,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1652,
+    "gold_unsupported_claims": 141,
+    "gold_supported_claims": 1511,
+    "false_supported": 22,
+    "false_supported_rate": 0.156,
+    "false_alarms": 374,
+    "false_alarm_rate": 0.248,
+    "false_alarm_reasons": {
+     "judge: unsupported": 223,
+     "verifier hard: several": 44,
+     "verifier hard: evidence": 36,
+     "verifier hard: numbers/dates": 32,
+     "judge: contradicted": 23,
+     "verifier hard: quote": 13,
+     "verifier hard: missing parts": 3
+    }
+   },
+   "response": {
+    "policy": "lenient",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 128,
+    "precision": 0.367,
+    "recall": 1.0,
+    "f1": 0.537,
+    "gold_unsupported_claims": 145,
+    "false_supported": 22,
+    "false_supported_rate": 0.152,
+    "gold_spans": 71,
+    "gold_spans_missed": 4,
+    "claims": 1753,
+    "checkable_claims": 1652,
+    "supported": 811,
+    "unverified": 348,
+    "unverified_rate": 0.211,
+    "ci95": {
+     "precision": [
+      0.28,
+      0.451
+     ],
+     "recall": [
+      1.0,
+      1.0
+     ],
+     "f1": [
+      0.437,
+      0.621
+     ]
+    }
+   },
+   "cost_if_uncached_usd": 0.61694
+  }
+ ],
+ "operating_points": {
+  "(a) baseline": {
+   "false_alarm_rate": 0.123,
+   "false_supported_rate": 0.22
+  },
+  "(b) verifier off": {
+   "false_alarm_rate": 0.163,
+   "false_supported_rate": 0.163
+  },
+  "(c) strict": {
+   "false_alarm_rate": 0.475,
+   "false_supported_rate": 0.121
+  },
+  "(c) lenient": {
+   "false_alarm_rate": 0.248,
+   "false_supported_rate": 0.156
+  }
+ },
+ "matched": {
+  "(b) verifier off": [
+   {
+    "false_alarm_rate": 0.123,
+    "fs_ours": 0.229,
+    "fs_baseline": 0.213,
+    "diff": 0.016,
+    "diff_ci95": [
+     -0.068,
+     0.093
+    ],
+    "resamples_out_of_range": 0
+   },
+   {
+    "false_alarm_rate": 0.143,
+    "fs_ours": 0.192,
+    "fs_baseline": 0.2,
+    "diff": -0.009,
+    "diff_ci95": [
+     -0.079,
+     0.074
+    ],
+    "resamples_out_of_range": 0
+   },
+   {
+    "false_alarm_rate": 0.163,
+    "fs_ours": 0.163,
+    "fs_baseline": 0.183,
+    "diff": -0.02,
+    "diff_ci95": [
+     -0.087,
+     0.052
+    ],
+    "resamples_out_of_range": 0
+   }
+  ],
+  "(c) strict": [
+   {
+    "false_alarm_rate": 0.123,
+    "fs_ours": null,
+    "fs_baseline": null,
+    "diff": null,
+    "diff_ci95": null,
+    "resamples_out_of_range": 1000
+   },
+   {
+    "false_alarm_rate": 0.299,
+    "fs_ours": null,
+    "fs_baseline": null,
+    "diff": null,
+    "diff_ci95": [
+     0.445,
+     0.842
+    ],
+    "resamples_out_of_range": 719
+   },
+   {
+    "false_alarm_rate": 0.475,
+    "fs_ours": 0.12,
+    "fs_baseline": 0.07,
+    "diff": 0.051,
+    "diff_ci95": [
+     0.01,
+     0.122
+    ],
+    "resamples_out_of_range": 0
+   }
+  ],
+  "(c) lenient": [
+   {
+    "false_alarm_rate": 0.123,
+    "fs_ours": 0.597,
+    "fs_baseline": 0.213,
+    "diff": 0.384,
+    "diff_ci95": [
+     0.185,
+     0.56
+    ],
+    "resamples_out_of_range": 2
+   },
+   {
+    "false_alarm_rate": 0.185,
+    "fs_ours": 0.265,
+    "fs_baseline": 0.174,
+    "diff": 0.092,
+    "diff_ci95": [
+     0.009,
+     0.195
+    ],
+    "resamples_out_of_range": 0
+   },
+   {
+    "false_alarm_rate": 0.248,
+    "fs_ours": 0.155,
+    "fs_baseline": 0.147,
+    "diff": 0.008,
+    "diff_ci95": [
+     -0.047,
+     0.08
+    ],
+    "resamples_out_of_range": 0
+   }
+  ]
+ },
+ "curves": {
+  "(a) baseline": [
+   {
+    "t": 1,
+    "false_alarm_rate": 0.0,
+    "false_supported_rate": 1.0
+   },
+   {
+    "t": 2,
+    "false_alarm_rate": 0.006,
+    "false_supported_rate": 0.9007
+   },
+   {
+    "t": 3,
+    "false_alarm_rate": 0.0417,
+    "false_supported_rate": 0.4894
+   },
+   {
+    "t": 4,
+    "false_alarm_rate": 0.1072,
+    "false_supported_rate": 0.2553
+   },
+   {
+    "t": 5,
+    "false_alarm_rate": 0.1205,
+    "false_supported_rate": 0.2199
+   },
+   {
+    "t": 6,
+    "false_alarm_rate": 0.1231,
+    "false_supported_rate": 0.2199
+   },
+   {
+    "t": 7,
+    "false_alarm_rate": 0.1231,
+    "false_supported_rate": 0.2199
+   },
+   {
+    "t": 8,
+    "false_alarm_rate": 0.1231,
+    "false_supported_rate": 0.2128
+   },
+   {
+    "t": 9,
+    "false_alarm_rate": 0.1595,
+    "false_supported_rate": 0.1844
+   },
+   {
+    "t": 10,
+    "false_alarm_rate": 0.4116,
+    "false_supported_rate": 0.078
+   },
+   {
+    "t": 11,
+    "false_alarm_rate": 1.0,
+    "false_supported_rate": 0.0
+   }
+  ],
+  "(b) verifier off": [
+   {
+    "t": 1,
+    "false_alarm_rate": 0.0,
+    "false_supported_rate": 1.0
+   },
+   {
+    "t": 2,
+    "false_alarm_rate": 0.0079,
+    "false_supported_rate": 0.8369
+   },
+   {
+    "t": 3,
+    "false_alarm_rate": 0.0754,
+    "false_supported_rate": 0.3191
+   },
+   {
+    "t": 4,
+    "false_alarm_rate": 0.1582,
+    "false_supported_rate": 0.1631
+   },
+   {
+    "t": 5,
+    "false_alarm_rate": 0.1628,
+    "false_supported_rate": 0.1631
+   },
+   {
+    "t": 6,
+    "false_alarm_rate": 0.1628,
+    "false_supported_rate": 0.1631
+   },
+   {
+    "t": 7,
+    "false_alarm_rate": 0.1628,
+    "false_supported_rate": 0.1631
+   },
+   {
+    "t": 8,
+    "false_alarm_rate": 0.1628,
+    "false_supported_rate": 0.1631
+   },
+   {
+    "t": 9,
+    "false_alarm_rate": 0.1853,
+    "false_supported_rate": 0.1348
+   },
+   {
+    "t": 10,
+    "false_alarm_rate": 0.37,
+    "false_supported_rate": 0.0638
+   },
+   {
+    "t": 11,
+    "false_alarm_rate": 1.0,
+    "false_supported_rate": 0.0
+   }
+  ],
+  "(c) strict": [
+   {
+    "t": 1,
+    "false_alarm_rate": 0.3117,
+    "false_supported_rate": 0.9574
+   },
+   {
+    "t": 2,
+    "false_alarm_rate": 0.3197,
+    "false_supported_rate": 0.7943
+   },
+   {
+    "t": 3,
+    "false_alarm_rate": 0.3872,
+    "false_supported_rate": 0.2766
+   },
+   {
+    "t": 4,
+    "false_alarm_rate": 0.4699,
+    "false_supported_rate": 0.1206
+   },
+   {
+    "t": 5,
+    "false_alarm_rate": 0.4745,
+    "false_supported_rate": 0.1206
+   },
+   {
+    "t": 6,
+    "false_alarm_rate": 0.4745,
+    "false_supported_rate": 0.1206
+   },
+   {
+    "t": 7,
+    "false_alarm_rate": 0.4745,
+    "false_supported_rate": 0.1206
+   },
+   {
+    "t": 8,
+    "false_alarm_rate": 0.4745,
+    "false_supported_rate": 0.1206
+   },
+   {
+    "t": 9,
+    "false_alarm_rate": 0.4858,
+    "false_supported_rate": 0.1135
+   },
+   {
+    "t": 10,
+    "false_alarm_rate": 0.5817,
+    "false_supported_rate": 0.0638
+   },
+   {
+    "t": 11,
+    "false_alarm_rate": 1.0,
+    "false_supported_rate": 0.0
+   }
+  ],
+  "(c) lenient": [
+   {
+    "t": 1,
+    "false_alarm_rate": 0.0847,
+    "false_supported_rate": 0.9929
+   },
+   {
+    "t": 2,
+    "false_alarm_rate": 0.0927,
+    "false_supported_rate": 0.8298
+   },
+   {
+    "t": 3,
+    "false_alarm_rate": 0.1602,
+    "false_supported_rate": 0.3121
+   },
+   {
+    "t": 4,
+    "false_alarm_rate": 0.2429,
+    "false_supported_rate": 0.156
+   },
+   {
+    "t": 5,
+    "false_alarm_rate": 0.2475,
+    "false_supported_rate": 0.156
+   },
+   {
+    "t": 6,
+    "false_alarm_rate": 0.2475,
+    "false_supported_rate": 0.156
+   },
+   {
+    "t": 7,
+    "false_alarm_rate": 0.2475,
+    "false_supported_rate": 0.156
+   },
+   {
+    "t": 8,
+    "false_alarm_rate": 0.2475,
+    "false_supported_rate": 0.156
+   },
+   {
+    "t": 9,
+    "false_alarm_rate": 0.2627,
+    "false_supported_rate": 0.1277
+   },
+   {
+    "t": 10,
+    "false_alarm_rate": 0.413,
+    "false_supported_rate": 0.0638
+   },
+   {
+    "t": 11,
+    "false_alarm_rate": 1.0,
+    "false_supported_rate": 0.0
+   }
+  ]
+ },
+ "judge_input_paths": {
+  "full_source": 150
+ },
+ "compound_claims_resplit": 20,
+ "dangling_pronoun_claims": 2,
+ "compound_examples": [
+  "A Delaware father is recovering from a critical illness possibly caused by pesticide exposure during a vacation in the U.S. Virgin Islands.",
+  "A Delaware father's two sons are recovering from critical illnesses possibly caused by pesticide exposure during a vacation in the U.S. Virgin Islands.",
+  "Joe Langley was reunited with the couple's ring in Noosa, Australia.",
+  "Jenny Langley was reunited with the couple's ring in Noosa, Australia.",
+  "Friends of Aaron Hernandez were shocked by his involvement in the murder case",
+  "Fans of Aaron Hernandez were shocked by his involvement in the murder case",
+  "The Duke of Cambridge has kept his children away from the public eye.",
+  "The Duchess of Cambridge has kept her children away from the public eye.",
+  "The Duke of Cambridge is reportedly concerned that his children will become too exposed to the spotlight.",
+  "The Duchess of Cambridge is reportedly concerned that the children will become too exposed to the spotlight.",
+  "The Duke of Cambridge has sent his children to school together.",
+  "The Duchess of Cambridge has sent her children to school together.",
+  "Prince Charles has made it clear that he wants to focus on raising his family first.",
+  "Camilla has made it clear that she wants to focus on raising her family first.",
+  "Lauren Spierer has gone missing from New Jersey.",
+  "Dulce Alavez has gone missing from Indiana.",
+  "Trent Steele is co-founder of the Anti-Predator Project.",
+  "Trent Steele has compared the cases of Lauren Spierer and Dulce Alavez.",
+  "Trent Steele has revealed the lack of any trace or technology involved in the disappearances of Lauren Spierer and Dulce Alavez.",
+  "Trent Steele is bringing fresh perspectives and technologies to investigate the cases.",
+  "The families of the missing individuals continue to hope for their safe return.",
+  "Bill Richard is the parent of 8-year-old Martin Richard.",
+  "Denise Richard is the parent of 8-year-old Martin Richard.",
+  "The pranksters are safe for now.",
+  "The pranksters' families are safe for now.",
+  "The Indian Air Force is working together with the Nepalese army to provide aid to the affected areas.",
+  "The Nepalese army is working together with the Indian Air Force to provide aid to the affected areas.",
+  "Choudhury's wife has reportedly distanced herself from him due to the allegations.",
+  "Choudhury's children have reportedly distanced themselves from him due to the allegations.",
+  "The Scott family was demanding accountability from law enforcement.",
+  "The supporters of the Scott family were demanding accountability from law enforcement.",
+  "Civil rights leaders are calling for reform.",
+  "Legal experts are calling for reform.",
+  "Kelly Ripa and Mark Consuelos have been married since 1996",
+  "Kelly Ripa has been married since 1996",
+  "Mark Consuelos has been married since 1996",
+  "Kelly Ripa and Mark Consuelos have three children together.",
+  "Kelly Ripa has three children together.",
+  "Mark Consuelos has three children together.",
+  "Kelly Ripa and Mark Consuelos have an easygoing demeanor on the show"
+ ],
+ "overturns": {
+  "overturned_claims": 502,
+  "single_class": {
+   "names only": 252,
+   "pronouns only": 44,
+   "evidence only": 39,
+   "numbers/dates only": 32,
+   "quote only": 16,
+   "anchors only": 15,
+   "missing parts only": 3
+  },
+  "several_total": 101,
+  "several": {
+   "several: anchors + names": 55,
+   "several: evidence + names": 23,
+   "several: names + numbers/dates": 6,
+   "several: anchors + evidence + names": 5,
+   "several: evidence + numbers/dates": 3,
+   "several: numbers/dates + pronouns": 3,
+   "several: anchors + evidence": 2,
+   "several: missing parts + names": 2,
+   "several: anchors + names + numbers/dates": 1,
+   "several: evidence + names + numbers/dates": 1
+  }
+ },
+ "run_cost_usd": 0.70758,
+ "project_total_usd": 1.89152,
+ "wall_s": 610.5
+}

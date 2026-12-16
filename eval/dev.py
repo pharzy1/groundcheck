@@ -29,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline  # noqa: E402
+import metrics as M  # noqa: E402
 from ragtruth import record  # noqa: E402
 
 from groundcheck.llm import LLM, Meter, project_spent  # noqa: E402
@@ -117,7 +118,9 @@ def score(rows, policy, ci=False):
          "unverified_rate": round(sum(c["verdict"] == "unverified" for c in checkable) / len(checkable), 3) if checkable else None}
     if ci:
         m["ci95"] = bootstrap(rows, policy)
-    return m
+    # primary metrics (eval/metrics.py); response-level above is secondary
+    return {"policy": policy, "span": M.span_prf(rows, policy), "claim": M.claim_metrics(rows, policy),
+            "response": m}
 
 
 def overturn_classes(rows):
@@ -138,7 +141,8 @@ def overturn_classes(rows):
 
 
 def baseline_rows(rows, llm, workers=6):
-    """Arm (a): replace each checkable claim's verdict with the plain full-source judge's verdict."""
+    """Arm (a): replace each checkable claim's verdict with the plain full-source judge's verdict
+    (and confidence). Same claims as arm (c)."""
     out = json.loads(json.dumps(rows))
     jobs = [(i, j, c["claim"]) for i, r in enumerate(out) for j, c in enumerate(r["report"]["claims"])
             if c["checkable"]]
@@ -149,8 +153,32 @@ def baseline_rows(rows, llm, workers=6):
         return i, j, baseline.judge(claim, srcs[out[i]["id"]], llm)
     with ThreadPoolExecutor(workers) as ex:
         for i, j, v in ex.map(one, jobs):
-            out[i]["report"]["claims"][j]["verdict"] = v
+            c = out[i]["report"]["claims"][j]
+            c["verdict"] = c["judge_verdict"] = v["verdict"]
+            c["judge_confidence"] = v["confidence"]
+            c["failures"] = []
     return out
+
+
+def curves_and_matches(rows_a, rows_b, rows_c):
+    arms = {"(a) baseline": (rows_a, "a", "strict"), "(b) verifier off": (rows_b, "b", "strict"),
+            "(c) strict": (rows_c, "c", "strict"), "(c) lenient": (rows_c, "c", "lenient")}
+    curves, ops = {}, {}
+    for name, (rows, arm, pol) in arms.items():
+        items = [(s, g) for _, s, g in M.items_for(rows, arm, pol)]
+        curves[name] = [{"t": t, "false_alarm_rate": round(fa, 4), "false_supported_rate": round(fs, 4)}
+                        for t, fa, fs in M.curve_points(items)]
+        op = M.claim_metrics(rows, pol)
+        ops[name] = {"false_alarm_rate": op["false_alarm_rate"], "false_supported_rate": op["false_supported_rate"]}
+    # matched points: each of our arms' own operating false-alarm rate, plus the baseline's
+    matches = {}
+    for name, (rows, arm, pol) in arms.items():
+        if arm == "a":
+            continue
+        targets = sorted({ops[name]["false_alarm_rate"], ops["(a) baseline"]["false_alarm_rate"],
+                          round((ops[name]["false_alarm_rate"] + ops["(a) baseline"]["false_alarm_rate"]) / 2, 3)})
+        matches[name] = [M.paired_bootstrap(rows, arm, pol, rows_a, fa) for fa in targets]
+    return curves, ops, matches
 
 
 def write(name, payload):
@@ -161,13 +189,23 @@ def write(name, payload):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["diagnose", "grid", "arms", "plot"])
+    ap.add_argument("cmd", choices=["diagnose", "grid", "arms", "plot", "rescore-v4"])
     ap.add_argument("--max-cost", type=float, default=1.00)
     ap.add_argument("--anchor-window", default=None, help="for arms: 2, 4 or paragraph (default: Config())")
     ap.add_argument("--surname", choices=["on", "off"], default=None)
     a = ap.parse_args()
     if a.cmd == "plot":
         return _plot(json.loads((OUT / "grid.json").read_text())["grid"])
+    if a.cmd == "rescore-v4":   # new metrics on the committed judge-v4 arms (no API calls)
+        d = json.loads((ROOT / "results/full/dev-arms.json").read_text())
+        for r in d["a"]:
+            for c in r["report"]["claims"]:
+                if c["checkable"]:
+                    c["judge_verdict"], c["failures"] = c["verdict"], []
+        arms = [{"arm": "(a) baseline-v1", **score(d["a"], "strict")}, {"arm": "(b) judge-v4, verifier off", **score(d["b"], "strict")},
+                {"arm": "(c) judge-v4, strict", **score(d["c"], "strict")}, {"arm": "(c) judge-v4, lenient", **score(d["c"], "lenient")}]
+        write("arms-v4-new-metrics", {"source": "results/full/dev-arms.json (judge-v4 run of results/dev/arms.json)", "arms": arms})
+        return print(json.dumps(arms, indent=1)[:5000])
     meter = Meter(max_cost=a.max_cost, run_label=f"dev:{a.cmd}")
     llm = LLM(meter=meter)
     t0 = time.time()
@@ -206,20 +244,27 @@ def main():
         rows_a = baseline_rows(rows_c, llm)
         cost_a = round(meter.cost_if_uncached_usd - before, 5)
         compound = sum(r["report"]["counts"]["compound_claims_resplit"] for r in rows_c)
+        curves, ops, matches = curves_and_matches(rows_a, rows_b, rows_c)
         arms = [{"arm": "(a) baseline: full source, no quotes, no verifier", **score(rows_a, "strict", ci=True),
                  "cost_if_uncached_usd": cost_a},
                 {"arm": "(b) ours, verifier off", **score(rows_b, "strict", ci=True), "cost_if_uncached_usd": cost_c},
                 {"arm": "(c) ours, full, strict", **score(rows_c, "strict", ci=True), "cost_if_uncached_usd": cost_c},
                 {"arm": "(c) ours, full, lenient", **score(rows_c, "lenient", ci=True), "cost_if_uncached_usd": cost_c}]
-        payload = {"config": asdict(cfg), "arms": arms, "compound_claims_resplit": compound,
+        paths = {}
+        for r in rows_c:
+            paths[r["report"]["counts"]["judge_input"]] = paths.get(r["report"]["counts"]["judge_input"], 0) + 1
+        payload = {"config": asdict(cfg), "arms": arms, "operating_points": ops, "matched": matches, "curves": curves,
+                   "judge_input_paths": paths, "compound_claims_resplit": compound,
+                   "dangling_pronoun_claims": sum(r["report"]["counts"]["dangling_pronoun"] for r in rows_c),
                    "compound_examples": [c["claim"] for r in rows_c for c in r["report"]["claims"] if c["compound_resplit"]][:40],
                    "overturns": overturn_classes(rows_c)}
         full = ROOT / "results/full"; full.mkdir(parents=True, exist_ok=True)   # quotes source text: kept local
-        (full / "dev-arms.json").write_text(json.dumps({"a": rows_a, "b": rows_b, "c": rows_c}, ensure_ascii=False))
+        (full / "dev-arms-v5.json").write_text(json.dumps({"a": rows_a, "b": rows_b, "c": rows_c}, ensure_ascii=False))
+        _plot_curve(curves, ops)
     payload["run_cost_usd"] = round(meter.cost_usd, 5)
     payload["project_total_usd"] = round(project_spent(), 5)
     payload["wall_s"] = round(time.time() - t0, 1)
-    write(a.cmd, payload)
+    write("arms-v5" if a.cmd == "arms" else a.cmd, payload)
     print(json.dumps(payload, indent=1)[:6000])
 
 
@@ -260,6 +305,26 @@ def _plot(res):
     ax2.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(ROOT / "results/dev-grid.png")
+
+
+def _plot_curve(curves, ops):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(6.6, 4.8), dpi=150)
+    colors = {"(a) baseline": "#555555", "(b) verifier off": "#e09f3e", "(c) strict": "#2a6f97", "(c) lenient": "#c1121f"}
+    for name, pts in curves.items():
+        xs = [p["false_alarm_rate"] for p in pts]; ys = [p["false_supported_rate"] for p in pts]
+        ax.plot(xs, ys, "-o", ms=3, lw=1.2, color=colors[name], label=name)
+        op = ops[name]
+        ax.scatter([op["false_alarm_rate"]], [op["false_supported_rate"]], s=90, facecolors="none",
+                   edgecolors=colors[name], linewidths=1.6)
+    ax.set_xlabel("claim-level false-alarm rate (gold-supported claims not called supported)")
+    ax.set_ylabel("false-supported rate (gold-unsupported claims called supported)")
+    ax.set_title("Confidence sweep, merged dev (150); circles = current operating points", fontsize=9)
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.grid(alpha=0.3); ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(ROOT / "results/dev-curve.png")
 
 
 if __name__ == "__main__":

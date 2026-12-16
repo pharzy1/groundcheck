@@ -1,0 +1,192 @@
+{
+ "note": "Tuning set = all 150 dev responses (dev-tune 30 + dev-check 120, merged 2026-12-15 after dev-check had been scored once and read). These are tuning numbers, not held-out scores. Test (450) is untouched and is the only clean held-out score.",
+ "date": "2026-12-15",
+ "source": "results/full/dev-arms.json (judge-v4 run of results/dev/arms.json)",
+ "arms": [
+  {
+   "arm": "(a) baseline-v1",
+   "policy": "strict",
+   "span": {
+    "precision": 0.285,
+    "recall": 0.763,
+    "f1": 0.415,
+    "pred_chars": 17311,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1645,
+    "gold_unsupported_claims": 140,
+    "gold_supported_claims": 1505,
+    "false_supported": 30,
+    "false_supported_rate": 0.214,
+    "false_alarms": 192,
+    "false_alarm_rate": 0.128,
+    "false_alarm_reasons": {
+     "judge: unsupported": 140,
+     "judge: contradicted": 52
+    }
+   },
+   "response": {
+    "policy": "strict",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 99,
+    "precision": 0.475,
+    "recall": 1.0,
+    "f1": 0.644,
+    "gold_unsupported_claims": 144,
+    "false_supported": 30,
+    "false_supported_rate": 0.208,
+    "gold_spans": 71,
+    "gold_spans_missed": 12,
+    "claims": 1746,
+    "checkable_claims": 1645,
+    "supported": 1343,
+    "unverified": 0,
+    "unverified_rate": 0.0
+   }
+  },
+  {
+   "arm": "(b) judge-v4, verifier off",
+   "policy": "strict",
+   "span": {
+    "precision": 0.149,
+    "recall": 0.853,
+    "f1": 0.253,
+    "pred_chars": 37010,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1644,
+    "gold_unsupported_claims": 140,
+    "gold_supported_claims": 1504,
+    "false_supported": 11,
+    "false_supported_rate": 0.079,
+    "false_alarms": 530,
+    "false_alarm_rate": 0.352,
+    "false_alarm_reasons": {
+     "judge: unsupported": 507,
+     "judge: contradicted": 23
+    }
+   },
+   "response": {
+    "policy": "strict",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 137,
+    "precision": 0.343,
+    "recall": 1.0,
+    "f1": 0.511,
+    "gold_unsupported_claims": 144,
+    "false_supported": 11,
+    "false_supported_rate": 0.076,
+    "gold_spans": 71,
+    "gold_spans_missed": 2,
+    "claims": 1746,
+    "checkable_claims": 1644,
+    "supported": 985,
+    "unverified": 0,
+    "unverified_rate": 0.0
+   }
+  },
+  {
+   "arm": "(c) judge-v4, strict",
+   "policy": "strict",
+   "span": {
+    "precision": 0.101,
+    "recall": 0.871,
+    "f1": 0.181,
+    "pred_chars": 55803,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1645,
+    "gold_unsupported_claims": 140,
+    "gold_supported_claims": 1505,
+    "false_supported": 7,
+    "false_supported_rate": 0.05,
+    "false_alarms": 875,
+    "false_alarm_rate": 0.581,
+    "false_alarm_reasons": {
+     "judge: unsupported": 507,
+     "verifier soft (unverified)": 216,
+     "verifier hard: several": 42,
+     "verifier hard: missing parts": 34,
+     "verifier hard: evidence": 23,
+     "verifier hard: numbers/dates": 23,
+     "judge: contradicted": 23,
+     "verifier hard: quote": 6,
+     "verifier hard: other": 1
+    }
+   },
+   "response": {
+    "policy": "strict",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 148,
+    "precision": 0.318,
+    "recall": 1.0,
+    "f1": 0.482,
+    "gold_unsupported_claims": 144,
+    "false_supported": 7,
+    "false_supported_rate": 0.049,
+    "gold_spans": 71,
+    "gold_spans_missed": 1,
+    "claims": 1746,
+    "checkable_claims": 1645,
+    "supported": 637,
+    "unverified": 218,
+    "unverified_rate": 0.133
+   }
+  },
+  {
+   "arm": "(c) judge-v4, lenient",
+   "policy": "lenient",
+   "span": {
+    "precision": 0.128,
+    "recall": 0.867,
+    "f1": 0.222,
+    "pred_chars": 43887,
+    "gold_chars": 6458
+   },
+   "claim": {
+    "checkable_claims": 1645,
+    "gold_unsupported_claims": 140,
+    "gold_supported_claims": 1505,
+    "false_supported": 9,
+    "false_supported_rate": 0.064,
+    "false_alarms": 659,
+    "false_alarm_rate": 0.438,
+    "false_alarm_reasons": {
+     "judge: unsupported": 507,
+     "verifier hard: several": 42,
+     "verifier hard: missing parts": 34,
+     "verifier hard: evidence": 23,
+     "verifier hard: numbers/dates": 23,
+     "judge: contradicted": 23,
+     "verifier hard: quote": 6,
+     "verifier hard: other": 1
+    }
+   },
+   "response": {
+    "policy": "lenient",
+    "responses": 150,
+    "gold_positive": 47,
+    "flagged_responses": 143,
+    "precision": 0.329,
+    "recall": 1.0,
+    "f1": 0.495,
+    "gold_unsupported_claims": 144,
+    "false_supported": 9,
+    "false_supported_rate": 0.062,
+    "gold_spans": 71,
+    "gold_spans_missed": 1,
+    "claims": 1746,
+    "checkable_claims": 1645,
+    "supported": 637,
+    "unverified": 218,
+    "unverified_rate": 0.133
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "record": "1635",
+ "source": "RAGTruth train (our dev set); recorded splitter output, split-v4+compound-v2, Claude Haiku 5.5, 2026-12-16",
+ "answer_excerpt": "the couple, Joe and Jenny Langley, who were reunited with their ring in Noosa, Australia.",
+ "claims": [
+  {
+   "claim": "Joe Langley was reunited with the couple's ring in Noosa, Australia.",
+   "checkable": true,
+   "answer_spans": [
+    "Joe and Jenny Langley, who were reunited with their ring in Noosa, Australia"
+   ]
+  },
+  {
+   "claim": "Jenny Langley was reunited with the couple's ring in Noosa, Australia.",
+   "checkable": true,
+   "answer_spans": [
+    "Joe and Jenny Langley, who were reunited with their ring in Noosa, Australia"
+   ]
+  }
+ ]
+}

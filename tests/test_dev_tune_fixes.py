@@ -298,3 +298,26 @@ def test_exit_code_policy():
     assert grounded_rate(rep, lenient_unverified=True) == 1.0
     assert exit_code(rep, 0.9) == 1 and exit_code(rep, 0.9, lenient_unverified=True) == 0
     assert exit_code(rep, None) == 0
+
+
+def test_langley_group_pronoun_is_detected():
+    # 1635: compound-v1 output kept the group's "their" in a one-subject claim
+    from groundcheck.split import COMPOUND_INSTRUCTION, has_group_pronoun
+    assert has_group_pronoun("Joe Langley was reunited with their ring in Noosa, Australia.")
+    assert not has_group_pronoun("Joe Langley was reunited with the couple's ring in Noosa, Australia.")
+    assert "the couple's ring" in COMPOUND_INSTRUCTION
+
+
+def test_langley_recorded_compound_v2_output_has_no_group_pronoun():
+    # recorded real splitter output for 1635 with compound-v2 (fixture), replayed through split_compounds
+    import json
+    from pathlib import Path
+    from groundcheck.split import has_group_pronoun
+    fx = json.loads((Path(__file__).parent / "fixtures/langley_compound_v2.json").read_text())
+    a = fx["answer_excerpt"]
+    old = Claim("Joe and Jenny Langley were reunited with their ring in Noosa, Australia.",
+                [(a.index("Joe and Jenny"), len(a) - 1)], True)
+    out, changed, _ = split_compounds(a, [old], _Recorded(fx["claims"]), "split-v4")
+    assert changed == 1 and len(out) == 2
+    assert not any(has_group_pronoun(c.text) for c in out)
+    assert {c.text.split(" was ")[0] for c in out} == {"Joe Langley", "Jenny Langley"}

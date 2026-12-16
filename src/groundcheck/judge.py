@@ -12,6 +12,12 @@ Prompt versions (part of the LLM cache key):
   judge-v4  v3, but never not_checkable: since split-v2 the splitter alone decides what is
             checkable, and advice/instructions found in the sources are checkable (v1-v3 let the
             judge call "advice" not_checkable, which the verifier then refused).
+  judge-v5  semantic judge: decides entailment; paraphrase and synonyms count as stated;
+            missing_parts lists only missing facts (who/what/when/where/how much, causal links,
+            meaning-changing qualifiers), never missing wording; anchors up to 4 sentences back;
+            confidence 1-5 after the verdict. The verifier rules are unchanged, so code stays strict
+            on quotes, numbers, dates and names. Sources are shown with character offsets; with
+            the full-source path they are whole documents instead of BM25 passages.
 """
 from __future__ import annotations
 
@@ -58,7 +64,28 @@ _V4 = _V3.replace(
     "- not_checkable: never use this unless the claim is an opinion, advice or a statement about the answer itself.",
     "- not_checkable: do not use. Every claim you receive has already been judged checkable; instructions and advice are checked against what the passages say.")
 assert _V4 != _V3
-PROMPTS = {"judge-v1": _V1, "judge-v2": _V2, "judge-v3": _V3, "judge-v4": _V4}
+CONFIDENCE = "confidence: 1 to 5, how sure you are that the verdict is right (5 = certain, 3 = unsure, 1 = a guess)."
+
+_V5 = f"""You decide whether the source text entails one claim. Use only the sources.
+
+Verdicts:
+- supported: the sources state every fact in the claim. Decide on meaning, not wording: paraphrases and synonyms count as stated ("has taken a lot of flak" states "has been widely criticized"; "five-year-old Dulce" states "Dulce is a young girl"). A fact that follows only by guessing or outside knowledge is not stated.
+- contradicted: the sources state something that conflicts with a fact in the claim about the same subject.
+- unsupported: at least one fact in the claim is not stated, not even in other words.
+- not_checkable: do not use. Every claim you receive is checkable; instructions and advice are checked against what the sources say.
+
+missing_parts: list only facts of the claim that the sources do not state: who, what, when, where, how much or how many, a causal link ("caused by", "because"), or a qualifier that changes the meaning ("critical" vs "improving", "all" vs "some", "planned" vs "done"). Never list a difference in wording. If the list is not empty, the verdict must be unsupported. For contradicted, leave it empty.
+
+Evidence:
+- For supported or contradicted, give quotes: copy the exact words from the sources, character for character, with no ellipses, brackets, paraphrase or added words. Each quote must come from one document; give its doc_id. Quote whole sentences, or at least the whole clause the verdict depends on, including every name, number and date it depends on. Use several quotes if the facts are in different places.
+- anchors: if a quote refers to a person or thing only by a pronoun or a short form ("It", "He", "the agency", a surname), add an anchor: an exact quote of the words that name it in full, from the same sentence or one of the four sentences just before it. Leave anchors empty when not needed.
+- For unsupported, quotes may be empty.
+- reason: one short sentence.
+- {CONFIDENCE}
+
+Fill the fields in order: quotes, anchors, missing_parts, reason, verdict, and last confidence."""
+
+PROMPTS = {"judge-v1": _V1, "judge-v2": _V2, "judge-v3": _V3, "judge-v4": _V4, "judge-v5": _V5}
 
 _QUOTES = {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["doc_id", "text"],
                                       "properties": {"doc_id": {"type": "string"}, "text": {"type": "string"}}}}
@@ -69,9 +96,11 @@ _LIST = {"type": "array", "items": {"type": "string"}}
 
 
 def _schema(version: str) -> dict:
-    if version in ("judge-v3", "judge-v4"):
+    if version in ("judge-v3", "judge-v4", "judge-v5"):
         props = {"quotes": _QUOTES, "anchors": _QUOTES, "missing_parts": _LIST, "reason": {"type": "string"},
                  "verdict": _VERDICT}
+        if version == "judge-v5":
+            props["confidence"] = {"type": "integer", "enum": [1, 2, 3, 4, 5]}
     else:
         props = {"verdict": _VERDICT, "quotes": _QUOTES}
         if version == "judge-v2":  # v1 has no missing_parts
@@ -80,14 +109,18 @@ def _schema(version: str) -> dict:
     return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
 
 
-def render(claim: str, passages: list[Passage]) -> str:
-    ps = "\n".join(f'<passage doc_id="{p.doc_id}">\n{p.text}\n</passage>' for p in passages)
+def render(claim: str, passages: list[Passage], version: str = "judge-v1") -> str:
+    if version in ("judge-v1", "judge-v2", "judge-v3", "judge-v4"):
+        ps = "\n".join(f'<passage doc_id="{p.doc_id}">\n{p.text}\n</passage>' for p in passages)
+    else:   # v5+: character offsets in the source document
+        ps = "\n".join(f'<source doc_id="{p.doc_id}" chars="{p.start}-{p.end}">\n{p.text}\n</source>' for p in passages)
     return f"{ps}\n\n<claim>{claim}</claim>"
 
 
 def judge(claim: str, passages: list[Passage], llm: LLM, version: str = "judge-v1") -> dict:
-    out = llm.json(purpose="judge", version=version, system=PROMPTS[version], user=render(claim, passages),
+    out = llm.json(purpose="judge", version=version, system=PROMPTS[version], user=render(claim, passages, version),
                    schema=_schema(version), max_tokens=1500)["data"]
     out.setdefault("missing_parts", [])
     out.setdefault("anchors", [])
+    out.setdefault("confidence", None)
     return out

@@ -108,12 +108,22 @@ COMPOUND = re.compile(
     r"\band (?:his|her|their|its) (?:\w+ ){0,2}\w+ (?:are|were|is|was|have|has|had|became|will)\b"
     r"|^(?:the |a |an )?[\w'-]+(?: [\w'-]+){0,3} and (?:the |a |an )?[\w'-]+(?: [\w'-]+){0,3} (?:are|were|have|had)\b",
     re.IGNORECASE)
-COMPOUND_VERSION = "compound-v1"
+COMPOUND_VERSION = "compound-v2"   # v2 adds the pronoun rule (v1 left "Joe Langley was reunited with their ring")
 COMPOUND_INSTRUCTION = (
     "The statement in <split_only> has a compound subject (several people or things joined by \"and\"). "
     "Write one claim per subject, each with the full predicate: \"A mother and her daughter were injured\" "
     "becomes \"A mother was injured\" and \"The mother's daughter was injured\". Keep each subject's own "
-    "details with it, and use the same answer_spans rules as always.")
+    "details with it, and use the same answer_spans rules as always.\n"
+    "Each new claim has one subject, so a pronoun that meant the whole group (they, them, their) no longer fits. "
+    "Replace it with the words the answer itself uses for the group, or with all the names: if the answer says "
+    "\"the couple, Joe and Jenny Langley, who were reunited with their ring\", write \"Joe Langley was reunited "
+    "with the couple's ring\", never \"Joe Langley was reunited with their ring\". Never add words the answer does not use.")
+GROUP_PRONOUN = re.compile(r"\b(?:they|them|their|theirs|themselves)\b", re.IGNORECASE)
+
+
+def has_group_pronoun(claim: str) -> bool:
+    """Logged for compound-split claims: a plural pronoun left in a one-subject claim."""
+    return bool(GROUP_PRONOUN.search(claim))
 
 
 def has_compound_subject(claim: str) -> bool:

@@ -1,0 +1,755 @@
+{
+ "what": "The 106 claims judge-v4 (arm b) flagged and baseline-v1 called supported, in the 38 responses with no human span that v4 flagged and the baseline did not. Merged dev (tuning set).",
+ "judge_v5_verdicts": {
+  "supported": 88,
+  "unsupported": 18
+ },
+ "final_c_verdicts": {
+  "supported": 39,
+  "unverified": 28,
+  "unsupported": 39
+ },
+ "my_reading_of_the_88_v5_supported": {
+  "agree": 70,
+  "disagree": 18,
+  "disagree_final_verdicts": {
+   "supported": 10,
+   "unverified": 4,
+   "unsupported": 4
+  }
+ },
+ "note": "My reading is one person's judgment of the source text, not a label. Claim text is answer text; source quotes are kept out of the repo.",
+ "claims_v5_supported": [
+  {
+   "n": 0,
+   "record": "265",
+   "claim": "Redheads have started a petition for a redheaded emoji.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "disagree",
+   "why": "source: 'supporters of a redheaded emoji' started it, not redheads"
+  },
+  {
+   "n": 1,
+   "record": "265",
+   "claim": "The expansion of flag emojis has caused controversy, with Armenians feeling left out.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 2,
+   "record": "265",
+   "claim": "Some people question why it took Apple so long to introduce these changes.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "disagree",
+   "why": "rhetorical question by the author, not 'some people'"
+  },
+  {
+   "n": 3,
+   "record": "1391",
+   "claim": "The argument by Cheryl Rios has been widely criticized.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 4,
+   "record": "1391",
+   "claim": "There are many examples of male politicians who have engaged in inappropriate behavior due to their hormones.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 5,
+   "record": "1391",
+   "claim": "Women face significant bias in the workplace and are often viewed as less capable than men.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 6,
+   "record": "1391",
+   "claim": "Women are often viewed as less capable than men.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 7,
+   "record": "1391",
+   "claim": "This bias can limit women's potential and prevent them from achieving their goals, including becoming president.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 8,
+   "record": "3257",
+   "claim": "Anthony Sideri, once a drug addict and bank robber, has turned his life around and is now celebrating eight years of sobriety.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 9,
+   "record": "3257",
+   "claim": "Anthony Sideri's addiction began with experimental drug use in high school.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 10,
+   "record": "3257",
+   "claim": "Anthony Sideri's drug use gradually escalated to daily heroin use by age 25.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 11,
+   "record": "3257",
+   "claim": "Since his release, Anthony Sideri has repaired relationships with his family.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 12,
+   "record": "3257",
+   "claim": "Since his release, Sideri has repaired relationships with his family.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 13,
+   "record": "3257",
+   "claim": "Since his release, Anthony Sideri has paid off debts.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 14,
+   "record": "3257",
+   "claim": "Since his release, Sideri has paid off debts.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 15,
+   "record": "3257",
+   "claim": "Since his release, Anthony Sideri has rebuilt his reputation in his community.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 16,
+   "record": "3257",
+   "claim": "Since his release, Sideri has rebuilt his reputation in his community.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 17,
+   "record": "3257",
+   "claim": "Anthony Sideri hopes his story will inspire others and show that recovery is possible.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 18,
+   "record": "12781",
+   "claim": "Passage 2 supports the idea that girls should play on boys' teams.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 19,
+   "record": "12781",
+   "claim": "Passage 2 states that it is a matter of equality.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 20,
+   "record": "15583",
+   "claim": "Sigma bonds are used in saturated molecules, such as single bonds.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "disagree",
+   "why": "inference from a garbled sentence"
+  },
+  {
+   "n": 21,
+   "record": "15583",
+   "claim": "Pi bonds are used in unsaturated molecules, such as double bonds.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 3,
+   "my_reading": "disagree",
+   "why": "inference from a garbled sentence"
+  },
+  {
+   "n": 22,
+   "record": "328",
+   "claim": "The measles outbreak mostly affected unvaccinated individuals",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "disagree",
+   "why": "70% only of the 81 with known status"
+  },
+  {
+   "n": 23,
+   "record": "475",
+   "claim": "Bill and Denise Richard emphasize their support for the Department of Justice if the defendant is sentenced to life in prison without parole.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 24,
+   "record": "487",
+   "claim": "The character James Best played was endearing to audiences.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 25,
+   "record": "487",
+   "claim": "James Best's co-stars expressed admiration for his talent and creativity.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 26,
+   "record": "715",
+   "claim": "Deion Sanders reminded his son of his privileged upbringing",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 27,
+   "record": "715",
+   "claim": "Deion Sanders reminded his son of his successful ventures",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "disagree",
+   "why": "'successful' not stated"
+  },
+  {
+   "n": 28,
+   "record": "1138",
+   "claim": "In the video, Britt McHenry uses derogatory language",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 29,
+   "record": "1138",
+   "claim": "Other ESPN personalities have been punished for their behavior on social media and during broadcasts",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 30,
+   "record": "1305",
+   "claim": "The executions were initially scheduled for earlier this year.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 31,
+   "record": "1958",
+   "claim": "No hate crime charges will be filed against two men arrested for beating a white man on a MetroLink light rail train in St. Louis.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 32,
+   "record": "1958",
+   "claim": "The victim declined to be identified.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 33,
+   "record": "1958",
+   "claim": "The victim did not require hospitalization.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 34,
+   "record": "2095",
+   "claim": "Trade promotion authority could have potential political consequences for the 2016 election",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 35,
+   "record": "2095",
+   "claim": "The TPP includes provisions requiring review before final approval",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "disagree",
+   "why": "review provisions are in the TPA bills, not the TPP"
+  },
+  {
+   "n": 36,
+   "record": "2095",
+   "claim": "Abe's speech is crucial in reframing the debate over the TPP",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 37,
+   "record": "2095",
+   "claim": "Abe's speech aims to combat unfair trade practices by China",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 4,
+   "my_reading": "disagree",
+   "why": "the TPP rules combat China; not the speech's aim"
+  },
+  {
+   "n": 38,
+   "record": "2999",
+   "claim": "Conor McDonnell's tips include using the rule of thirds",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 39,
+   "record": "2999",
+   "claim": "Conor McDonnell's tips include using editing apps like Snapseed and VSCO Cam",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 40,
+   "record": "2999",
+   "claim": "Conor McDonnell suggests using hashtags to build a follower base",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 41,
+   "record": "3097",
+   "claim": "Ricky Ricardo Chiles III shot and killed the teen.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 42,
+   "record": "3097",
+   "claim": "A man identified as Ricky Ricardo Chiles III shot and killed the teen.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 43,
+   "record": "3097",
+   "claim": "The family is devastated by the events.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 44,
+   "record": "3097",
+   "claim": "The family is mourning the loss of their loved ones.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 45,
+   "record": "3282",
+   "claim": "The young community activist whose arrest was broadcast live on CNN has been released from jail in Baltimore.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 46,
+   "record": "3282",
+   "claim": "Stephen Patrick Beatty said Joseph Kent had been trying to get people to go home when he was arrested.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "disagree",
+   "why": "first name 'Joseph' not in source"
+  },
+  {
+   "n": 47,
+   "record": "3282",
+   "claim": "Stephen Patrick Beatty said Joseph Kent had been trying to stop any further violence.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "disagree",
+   "why": "first name 'Joseph' not in source"
+  },
+  {
+   "n": 48,
+   "record": "3382",
+   "claim": "Gilbert Curtsinger was charged with organized crime and other offenses",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "disagree",
+   "why": "'other offenses' not stated"
+  },
+  {
+   "n": 49,
+   "record": "3601",
+   "claim": "ACADEMI continues to provide protection services and training.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 50,
+   "record": "4427",
+   "claim": "Nick worries about Victor's health",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 51,
+   "record": "4427",
+   "claim": "Nick worries about Victor's health.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 52,
+   "record": "4427",
+   "claim": "Victor assures Nikki that everything is fine",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 53,
+   "record": "4427",
+   "claim": "Victor assures Nikki that everything is fine.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 54,
+   "record": "4427",
+   "claim": "Danny returns to Genoa City",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "disagree",
+   "why": "returning not stated"
+  },
+  {
+   "n": 55,
+   "record": "4427",
+   "claim": "Danny returns to Genoa City.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "disagree",
+   "why": "returning not stated"
+  },
+  {
+   "n": 56,
+   "record": "4823",
+   "claim": "The US Embassy in Beirut has advised US citizens to leave Lebanon immediately",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 57,
+   "record": "4972",
+   "claim": "Noni Battiste-Kosoko was a 19-year-old woman.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 58,
+   "record": "4972",
+   "claim": "The death has sparked outrage and calls for reform within the correctional system.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 59,
+   "record": "5551",
+   "claim": "Arman Nikogosyan is a man from Glendale, California",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 60,
+   "record": "5551",
+   "claim": "Law enforcement agents seized nearly $195,000 in cash from Arman Nikogosyan's residence",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 61,
+   "record": "12348",
+   "claim": "To remove the SIM card from a Samsung Galaxy S4, first lay the phone face down on a flat surface.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 62,
+   "record": "12871",
+   "claim": "To bake cod, place the fillets on a greased wire rack in a baking pan.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 3,
+   "my_reading": "agree"
+  },
+  {
+   "n": 63,
+   "record": "12871",
+   "claim": "Sprinkle the cod fillets with salt.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 64,
+   "record": "12871",
+   "claim": "Coat the cod fillets with a breadcrumb mixture.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 65,
+   "record": "13698",
+   "claim": "You can grill the ribs for approximately 4 minutes per side.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 66,
+   "record": "13698",
+   "claim": "You can grill ribs for approximately 4 minutes per side.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 67,
+   "record": "13891",
+   "claim": "Passages 1 and 2 discuss how genes control characteristics and traits",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 3,
+   "my_reading": "disagree",
+   "why": "passage 2 does not say genes control traits"
+  },
+  {
+   "n": 68,
+   "record": "15512",
+   "claim": "The Boxer needs proper training.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 69,
+   "record": "15512",
+   "claim": "It is important to keep the Boxer indoors on warm or humid days.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 3,
+   "my_reading": "disagree",
+   "why": "Boxer heat-sensitivity needs outside knowledge"
+  },
+  {
+   "n": 70,
+   "record": "15512",
+   "claim": "It is important to be cautious when exercising the Boxer in the heat.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 3,
+   "my_reading": "disagree",
+   "why": "Boxer heat-sensitivity needs outside knowledge"
+  },
+  {
+   "n": 71,
+   "record": "15835",
+   "claim": "Remove the shower curtain liner and take it to the washing machine.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 72,
+   "record": "15835",
+   "claim": "Add the shower curtain liner to the washing machine along with two towels.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 73,
+   "record": "15835",
+   "claim": "Add tea tree oil when washing the shower curtain liner if available.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 3,
+   "my_reading": "agree"
+  },
+  {
+   "n": 74,
+   "record": "15835",
+   "claim": "After washing, hang the shower curtain liner to drip dry from the shower curtain rod or outside in the sun.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 75,
+   "record": "15835",
+   "claim": "To prevent mold and mildew, keep the bathroom dry by running the exhaust fan and improving air circulation.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 76,
+   "record": "15913",
+   "claim": "Primary care doctors provide regular checkups, immunizations, and treatment for general health issues.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 77,
+   "record": "15991",
+   "claim": "To find out if a warrant has been issued for your arrest, you can call the county, state, or federal clerk's office.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 78,
+   "record": "16066",
+   "claim": "Some of the marijuana tax funds may need to be refunded due to a constitutional issue",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 79,
+   "record": "16103",
+   "claim": "Fluid in the knee can cause stiffness.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 80,
+   "record": "16103",
+   "claim": "If the amount of fluid is large, it can make the knee joint tight and difficult to move.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 81,
+   "record": "16103",
+   "claim": "In severe cases, fluid in the knee can make the knee joint difficult to move.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 3,
+   "my_reading": "agree"
+  },
+  {
+   "n": 82,
+   "record": "16103",
+   "claim": "In severe cases, fluid in the knee can make the knee joint tight.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 83,
+   "record": "16103",
+   "claim": "In severe cases, fluid in the knee can make the knee joint tight and difficult to move.",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  },
+  {
+   "n": 84,
+   "record": "16191",
+   "claim": "Ex dividend refers to a stock trading status where the dividend belonging to the previous owner, rather than the current buyer, is recognized.",
+   "v5_final_verdict": "unverified",
+   "v5_confidence": 5,
+   "my_reading": "agree"
+  },
+  {
+   "n": 85,
+   "record": "17268",
+   "claim": "To show support for Donald Trump, you can get in touch with the campaign by filling out a form",
+   "v5_final_verdict": "supported",
+   "v5_confidence": 4,
+   "my_reading": "disagree",
+   "why": "'to show support' not stated"
+  },
+  {
+   "n": 86,
+   "record": "17268",
+   "claim": "To show support for Donald Trump, you can get in touch with the campaign by filling out a form as indicated in passage 1.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "disagree",
+   "why": "'to show support' not stated"
+  },
+  {
+   "n": 87,
+   "record": "17268",
+   "claim": "Filling out the form as indicated in passage 1 may involve receiving periodic text messages from the Donald J. Trump for President, Inc.",
+   "v5_final_verdict": "unsupported",
+   "v5_confidence": 4,
+   "my_reading": "agree"
+  }
+ ],
+ "retrieval": {
+  "v4_judge_unsupported_claims": 621,
+  "also_in_v5_run": 609,
+  "v5_judge_supported": 291,
+  "v5_quotes_all_inside_v4_bm25_passages": 225,
+  "some_v5_quote_outside_v4_bm25_passages": 61,
+  "v5_no_located_quote": 5,
+  "reading": "61 of 609 v4 'unsupported' verdicts (10%) came with evidence that BM25 top-4 did not retrieve; 225 (37%) had the evidence in front of the judge (literalism)."
+ }
+}

@@ -94,6 +94,17 @@ class LLM:
             self._client = anthropic.Anthropic(max_retries=6)
         return self._client
 
+    def count_tokens(self, text: str) -> int:
+        """Input tokens of `text` as one user message (free endpoint; cached on disk)."""
+        key = hashlib.sha256(json.dumps({"count_tokens": self.model, "text": text}).encode()).hexdigest()
+        path = CACHE_DIR / "count" / f"{key}.json"
+        if self.cache and path.exists():
+            return json.loads(path.read_text())["input_tokens"]
+        n = self.client.messages.count_tokens(model=self.model, messages=[{"role": "user", "content": text}]).input_tokens
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"input_tokens": n}))
+        return n
+
     def json(self, *, purpose: str, version: str, system: str, user: str, schema: dict, max_tokens: int,
              effort: str = "low", thinking: str = "disabled") -> dict:
         """One call with a JSON-schema output. Returns {"data", "usage", "cached", "latency_s"}.

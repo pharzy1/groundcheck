@@ -7,7 +7,7 @@ from . import judge as judge_mod
 from . import split as split_mod
 from .llm import DEFAULT_MODEL, LLM, Meter
 from .normalize import normalize
-from .retrieve import TOP_K, Retriever
+from .retrieve import TOP_K, Passage, Retriever
 from .types import Quote, Source, VerifyResult
 from .verify import PRONOUN, verify
 
@@ -15,7 +15,7 @@ from .verify import PRONOUN, verify
 @dataclass(frozen=True)
 class Config:
     split_prompt: str = "split-v4"
-    judge_prompt: str = "judge-v4"
+    judge_prompt: str = "judge-v5"
     coverage: bool = True       # re-split uncovered sentences once; report the rest as unchecked
     acronyms: bool = True       # acronym/demonym name equivalence in the verifier
     verifier: bool = True       # False = take the judge's verdict as-is (evaluation arm (b) only)
@@ -24,10 +24,11 @@ class Config:
                                                # merged dev 2026-12-15 (results/dev/grid.json)
     surname_rule: bool = True                  # soft-check relief for surname-only quotes
     compound_resplit: bool = True              # re-split claims with a compound subject once
+    full_source_tokens: int = 30_000           # judge sees whole documents if they fit; else BM25 top_k (0 = always BM25)
 
 
 BASELINE = Config(split_prompt="split-v1", judge_prompt="judge-v1", coverage=False, acronyms=False,
-                  compound_resplit=False, anchor_window=2, surname_rule=False)   # the Milestone 2 pipeline
+                  compound_resplit=False, anchor_window=2, surname_rule=False, full_source_tokens=0)   # the Milestone 2 pipeline
 
 
 @dataclass
@@ -48,6 +49,8 @@ class ClaimResult:
     forced_checkable: bool = False
     resplit: bool = False
     compound_resplit: bool = False
+    judge_confidence: int | None = None
+    dangling_pronoun: bool = False
 
 
 @dataclass
@@ -116,9 +119,15 @@ def check(answer: str, sources, *, config: Config = Config(), model: str = DEFAU
         dropped += more_dropped
     claims.sort(key=lambda c: c.spans[0])
 
+    full = None
+    if config.full_source_tokens:
+        joined = "\n".join(s.text for s in srcs)
+        if llm.count_tokens(joined) <= config.full_source_tokens:
+            full = [Passage(s.id, 0, len(s.text), s.text) for s in srcs]
+
     results = []
     for c in claims:
-        passages = retriever.top(c.text, config.top_k) if c.checkable else []
+        passages = (full or retriever.top(c.text, config.top_k)) if c.checkable else []
         if c.checkable:
             j = judge_mod.judge(c.text, passages, llm, config.judge_prompt)
         else:
@@ -137,13 +146,16 @@ def check(answer: str, sources, *, config: Config = Config(), model: str = DEFAU
             checked_entities=v.checked_entities,
             passages=[{"doc_id": p.doc_id, "start": p.start, "end": p.end} for p in passages],
             added_names=c.added_names, forced_checkable=c.forced_checkable, resplit=c.resplit,
-            compound_resplit=c.compound_resplit))
+            compound_resplit=c.compound_resplit, judge_confidence=j.get("confidence"),
+            dangling_pronoun=c.compound_resplit and split_mod.has_group_pronoun(c.text)))
 
     unchecked = [{"start": a, "end": b, "text": answer[a:b]} for a, b in regions]
     counts = {v: sum(r.verdict == v for r in results) for v in ("supported", "unverified", "contradicted", "unsupported", "not_checkable")}
     counts.update(
         claims=len(results), dropped=len(dropped), unchecked_regions=len(unchecked),
         uncovered_before_resplit=first_pass_uncovered, compound_claims_resplit=compound_changed,
+        judge_input="full_source" if full else "bm25",
+        dangling_pronoun=sum(r.dangling_pronoun for r in results),
         demoted_by_verifier=sum(r.judge_verdict != r.verdict for r in results),
         claims_with_pronoun=sum(bool(PRONOUN.search(r.claim)) for r in results),
         unresolved_reference=sum(any(f["code"] == "unresolved_reference" for f in r.failures) for r in results),
