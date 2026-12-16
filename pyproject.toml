@@ -19,7 +19,7 @@ groundcheck = "groundcheck.pytest_plugin"
 
 [project.optional-dependencies]
 llm = ["anthropic>=2.21", "rank_bm25>=0.2.2", "pypdf>=5"]
-dev = ["pytest>=8", "matplotlib>=3.8"]
+dev = ["pytest>=8", "matplotlib>=3.8", "certifi"]   # certifi: CA bundle for `make data` (python.org macOS builds have none)
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/groundcheck"]

@@ -5,9 +5,21 @@ The annotations are MIT; the source texts inside (MS MARCO passages, CNN/Daily M
 articles, Yelp records) carry their own terms, so nothing from data/ is committed to this repo.
 """
 import hashlib
+import ssl
 import sys
 import urllib.request
 from pathlib import Path
+
+try:   # python.org macOS builds ship without a CA bundle; certifi comes with the [dev] extra
+    import certifi
+    _SSL = ssl.create_default_context(cafile=certifi.where())
+except ImportError:
+    _SSL = ssl.create_default_context()
+
+
+def _retrieve(url: str, path: Path) -> None:
+    with urllib.request.urlopen(url, context=_SSL) as r:
+        path.write_bytes(r.read())
 
 COMMIT = "c103204b9ce28d6bbad859304bf30de72b8ed8fe"  # main on 2024-12-02, pinned 2026-12-15
 FILES = {
@@ -28,7 +40,7 @@ def main() -> int:
         if not p.exists():
             url = f"https://raw.githubusercontent.com/ParticleMedia/RAGTruth/{COMMIT}/dataset/{name}"
             print(f"downloading {url}")
-            urllib.request.urlretrieve(url, p)
+            _retrieve(url, p)
         got = sha256(p)
         if got != want:
             print(f"sha256 mismatch for {name}: {got}", file=sys.stderr)
