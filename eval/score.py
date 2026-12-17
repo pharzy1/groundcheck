@@ -105,6 +105,10 @@ def main():
              gold_positive_responses=new["gold_positive_responses"], checkable_claims=new["checkable_claims"])
     readme_text = (ROOT / "README.md").read_text()
     check("README results block", readme.block(d, cl) in readme_text)
+    import reanalysis as RA
+    ra = RA.compute(arms)
+    check("post-hoc matched reanalysis (results/test/posthoc-matched-reanalysis.json and .md)",
+          ra == json.loads(RA.OUT_JSON.read_text()) and RA.render(ra) == RA.OUT_MD.read_text())
     print("not recomputed (needs the judge's quote text): the near-miss / not-in-source split of the dropped quotes, "
           "and the post-hoc classes in results/test/posthoc-altered-quotes.json")
     if FAIL:

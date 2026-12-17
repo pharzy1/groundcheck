@@ -1,0 +1,181 @@
+{
+ "label": "reanalysis after the test run with a corrected comparison method; pre-registered numbers unchanged above",
+ "method": "curves at t >= 6 only (eval/metrics.py paired_bootstrap_operating); 1,000 paired resamples, seed 20261220; resamples where a curve can't reach the target are left out",
+ "lowest_reachable_false_alarm_rate": {
+  "(a) plain baseline": 0.111572,
+  "(c) old strict pipeline": 0.460699,
+  "(final)": 0.120524
+ },
+ "comparisons": {
+  "(final) vs (a)": [
+   {
+    "false_alarm_rate": 0.1116,
+    "pre_registered": {
+     "false_alarm_rate": 0.112,
+     "fs_ours": 0.184,
+     "fs_baseline": 0.166,
+     "diff": 0.018,
+     "diff_ci95": [
+      -0.022,
+      0.061
+     ],
+     "resamples_out_of_range": 0
+    },
+    "corrected": {
+     "false_alarm_rate": 0.112,
+     "fs_ours": "not reachable",
+     "fs_base": 0.166,
+     "resamples_not_reachable": 898
+    }
+   },
+   {
+    "false_alarm_rate": 0.1205,
+    "pre_registered": {
+     "false_alarm_rate": 0.12,
+     "fs_ours": 0.166,
+     "fs_baseline": 0.16,
+     "diff": 0.006,
+     "diff_ci95": [
+      -0.022,
+      0.047
+     ],
+     "resamples_out_of_range": 0
+    },
+    "corrected": {
+     "false_alarm_rate": 0.121,
+     "fs_ours": 0.166,
+     "fs_base": 0.16,
+     "diff": 0.006,
+     "diff_ci95": [
+      -0.025,
+      0.036
+     ],
+     "resamples_not_reachable": 508
+    }
+   },
+   {
+    "false_alarm_rate": 0.1638,
+    "pre_registered": {
+     "false_alarm_rate": 0.164,
+     "fs_ours": 0.135,
+     "fs_baseline": 0.133,
+     "diff": 0.002,
+     "diff_ci95": [
+      -0.016,
+      0.022
+     ],
+     "resamples_out_of_range": 0
+    },
+    "corrected": {
+     "false_alarm_rate": 0.164,
+     "fs_ours": 0.135,
+     "fs_base": 0.133,
+     "diff": 0.002,
+     "diff_ci95": [
+      -0.016,
+      0.022
+     ],
+     "resamples_not_reachable": 0
+    }
+   },
+   {
+    "false_alarm_rate": 0.3793,
+    "pre_registered": {
+     "false_alarm_rate": 0.379,
+     "fs_ours": 0.067,
+     "fs_baseline": 0.08,
+     "diff": -0.013,
+     "diff_ci95": [
+      -0.034,
+      0.006
+     ],
+     "resamples_out_of_range": 0
+    },
+    "corrected": {
+     "false_alarm_rate": 0.379,
+     "fs_ours": 0.067,
+     "fs_base": 0.08,
+     "diff": -0.013,
+     "diff_ci95": [
+      -0.034,
+      0.006
+     ],
+     "resamples_not_reachable": 0
+    }
+   }
+  ],
+  "(final) vs (c)": [
+   {
+    "false_alarm_rate": 0.1116,
+    "pre_registered": {
+     "false_alarm_rate": 0.112,
+     "fs_ours": null,
+     "fs_baseline": null,
+     "diff": null,
+     "diff_ci95": null,
+     "resamples_out_of_range": 1000
+    },
+    "corrected": {
+     "false_alarm_rate": 0.112,
+     "fs_ours": "not reachable",
+     "fs_base": "not reachable",
+     "resamples_not_reachable": 1000
+    }
+   },
+   {
+    "false_alarm_rate": 0.1205,
+    "pre_registered": {
+     "false_alarm_rate": 0.12,
+     "fs_ours": null,
+     "fs_baseline": null,
+     "diff": null,
+     "diff_ci95": null,
+     "resamples_out_of_range": 1000
+    },
+    "corrected": {
+     "false_alarm_rate": 0.121,
+     "fs_ours": 0.166,
+     "fs_base": "not reachable",
+     "resamples_not_reachable": 1000
+    }
+   },
+   {
+    "false_alarm_rate": 0.1638,
+    "pre_registered": {
+     "false_alarm_rate": 0.164,
+     "fs_ours": null,
+     "fs_baseline": null,
+     "diff": null,
+     "diff_ci95": null,
+     "resamples_out_of_range": 1000
+    },
+    "corrected": {
+     "false_alarm_rate": 0.164,
+     "fs_ours": 0.135,
+     "fs_base": "not reachable",
+     "resamples_not_reachable": 1000
+    }
+   },
+   {
+    "false_alarm_rate": 0.3793,
+    "pre_registered": {
+     "false_alarm_rate": 0.379,
+     "fs_ours": 0.067,
+     "fs_baseline": 0.238,
+     "diff": -0.171,
+     "diff_ci95": [
+      -0.372,
+      -0.06
+     ],
+     "resamples_out_of_range": 0
+    },
+    "corrected": {
+     "false_alarm_rate": 0.379,
+     "fs_ours": 0.067,
+     "fs_base": "not reachable",
+     "resamples_not_reachable": 1000
+    }
+   }
+  ]
+ }
+}
