@@ -164,3 +164,47 @@ def paired_bootstrap(rows_ours, arm, policy, rows_base, fa_target, n=1000, seed=
             "fs_ours": round(point[0], 3) if point else None, "fs_baseline": round(point[1], 3) if point else None,
             "diff": round(point[2], 3) if point else None, "diff_ci95": ci,
             "resamples_out_of_range": n - len(ok)}
+
+
+# --- matched rates on operating thresholds only (added 2026-12-16, after the test run) ------------
+
+MIN_T = 6   # below this a curve calls claims the judge said were unsupported "supported"
+
+
+def _by_row(items):
+    d = {}
+    for i, s, g in items:
+        d.setdefault(i, []).append((s, g))
+    return d
+
+
+def paired_bootstrap_operating(rows_o, arm_o, rows_b, arm_b, fa_target, n=1000, seed=20261220, min_t=MIN_T):
+    """Like paired_bootstrap, but each curve is used only at thresholds t >= min_t, where a claim is
+    called supported only if the judge said "supported". A false-alarm rate a system reaches only at
+    lower thresholds is "not reachable". Interpolation between neighbouring thresholds as in fs_at;
+    no extrapolation. Resamples where either curve can't reach the target are counted and left out."""
+    bo = _by_row(items_for(rows_o, arm_o, "strict"))
+    bb = _by_row(items_for(rows_b, arm_b, "strict"))
+
+    def at(sample):
+        co = [p for p in curve_points([x for j in sample for x in bo.get(j, [])]) if p[0] >= min_t]
+        cb = [p for p in curve_points([x for j in sample for x in bb.get(j, [])]) if p[0] >= min_t]
+        return fs_at(co, fa_target), fs_at(cb, fa_target)
+    idx = list(range(len(rows_o)))
+    fo, fb = at(idx)
+    rng = random.Random(seed)
+    ds = []
+    for _ in range(n):
+        a, b = at([rng.choice(idx) for _ in idx])
+        if a is not None and b is not None:
+            ds.append(a - b)
+    ds.sort()
+    out = {"false_alarm_rate": round(fa_target, 3),
+           "fs_ours": round(fo, 3) if fo is not None else "not reachable",
+           "fs_base": round(fb, 3) if fb is not None else "not reachable"}
+    if fo is not None and fb is not None:
+        out["diff"] = round(fo - fb, 3)
+        out["diff_ci95"] = ([round(ds[int(0.025 * len(ds))], 3), round(ds[max(0, int(0.975 * len(ds)) - 1)], 3)]
+                            if ds else None)
+    out["resamples_not_reachable"] = n - len(ds)
+    return out

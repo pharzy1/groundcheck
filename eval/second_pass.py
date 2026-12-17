@@ -25,7 +25,6 @@ resamples where either curve can't reach the target are counted and left out of 
   python eval/second_pass.py --max-cost 1.00     # the run (writes results/dev/second-pass.json)
   python eval/second_pass.py --replay            # rescore from the LLM cache only ($0); keeps the run's cost fields
 """
-import random
 import argparse
 import json
 import math
@@ -104,43 +103,8 @@ def entailed(claim: str, quotes: list[str], llm: LLM) -> bool:
                     schema=SCHEMA, max_tokens=200)["data"]["entailed"]
 
 
-MIN_T = 6   # thresholds below this call judge-"unsupported" claims supported
-
-
-def _by_row(items):
-    d = {}
-    for i, s, g in items:
-        d.setdefault(i, []).append((s, g))
-    return d
-
-
-def matched(rows_o, arm_o, rows_b, arm_b, fa_target, n=None, seed=None):
-    """FS(ours) - FS(base) at the same false-alarm rate, both curves restricted to t >= MIN_T."""
-    n, seed = n or T.N_BOOT, seed or T.SEED
-    io, ib = M.items_for(rows_o, arm_o, "strict"), M.items_for(rows_b, arm_b, "strict")
-    bo, bb = _by_row(io), _by_row(ib)
-
-    def at(sample):
-        co = [(t, fa, fs) for t, fa, fs in M.curve_points([x for j in sample for x in bo.get(j, [])]) if t >= MIN_T]
-        cb = [(t, fa, fs) for t, fa, fs in M.curve_points([x for j in sample for x in bb.get(j, [])]) if t >= MIN_T]
-        return M.fs_at(co, fa_target), M.fs_at(cb, fa_target)
-    idx = list(range(len(rows_o)))
-    fo, fb = at(idx)
-    rng = random.Random(seed)
-    ds = []
-    for _ in range(n):
-        a, b = at([rng.choice(idx) for _ in idx])
-        if a is not None and b is not None:
-            ds.append(a - b)
-    ds.sort()
-    out = {"false_alarm_rate": round(fa_target, 3),
-           "fs_ours": round(fo, 3) if fo is not None else "not reachable",
-           "fs_base": round(fb, 3) if fb is not None else "not reachable"}
-    if fo is not None and fb is not None:
-        out["diff"] = round(fo - fb, 3)
-        out["diff_ci95"] = [round(ds[int(0.025 * len(ds))], 3), round(ds[max(0, int(0.975 * len(ds)) - 1)], 3)]
-    out["resamples_not_reachable"] = n - len(ds)
-    return out
+def matched(rows_o, arm_o, rows_b, arm_b, fa_target):
+    return M.paired_bootstrap_operating(rows_o, arm_o, rows_b, arm_b, fa_target, n=T.N_BOOT, seed=T.SEED)
 
 
 def apply(rows, llm, workers=6):
