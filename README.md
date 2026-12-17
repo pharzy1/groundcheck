@@ -56,8 +56,13 @@ Cost per 1,000 checkable claims (Claude Haiku 5.5, both including $0.061 of spli
   rewordings in our sample (a pronoun replaced by the person's name, a dropped word). Verification
   turns "almost always" into "always".
 - **Our original design, deterministic checks on numbers, names, anchors and pronouns, refused 46%
-  of correct claims and didn't beat a confidence threshold.** This was tested on dev and confirmed
-  on test.
+  of correct claims on test.** On dev, none of the number, name, anchor or pronoun rules caught
+  hallucinations more efficiently than raising a confidence threshold (per-rule table:
+  `rules_on_top_of_b` and `rules_on_top_of_quoting_baseline` in
+  [`results/dev/final-decision.json`](results/dev/final-decision.json)). On test, a matched
+  comparison isn't possible: even at its strictest setting the plain judge refuses fewer correct
+  claims (41.5% false alarms, 7.2% false-supported) than the rule-based design (46.1%, 5.4%). See
+  the [reanalysis](results/test/posthoc-matched-reanalysis.md).
 
 *Dev only, not the held-out test:* a second-pass check that asks whether a claim's verified quotes
 alone entail it rejected mostly correct claims (163 of 175) and couldn't reach the shipped
