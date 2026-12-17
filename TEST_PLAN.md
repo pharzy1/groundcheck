@@ -124,3 +124,7 @@ project cap is enforced on every call.
   `results/test/scored-claims.json` and cost/latency in `results/test/cost-latency.json`, both by
   `eval/export_scored.py` from the run's own outputs and usage log. `make score` recomputes the test
   numbers from them and RAGTruth's labels.
+- Reanalysis after the test run with a corrected comparison method (curves used only at thresholds
+  >= 6, "not reachable" otherwise), from `results/test/scored-claims.json` only:
+  `results/test/posthoc-matched-reanalysis.md` (`eval/reanalysis.py`, checked by `make score`). The
+  pre-registered matched numbers above and in `test-results.json` are unchanged.

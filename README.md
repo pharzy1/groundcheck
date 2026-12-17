@@ -47,7 +47,10 @@ Cost per 1,000 checkable claims (Claude Haiku 5.5, both including $0.061 of spli
 
 - **On held-out test, groundcheck ties a plain one-call LLM judge on finding hallucinations; it
   isn't more accurate.** At matched false-alarm rates, the difference in false-supported rate is
-  between −1.3 and +1.8 points, and every 95% interval includes zero.
+  between −1.3 and +1.8 points, and every 95% interval includes zero. A later reanalysis with a
+  corrected comparison method (each system only at thresholds it would actually run) gives the
+  same conclusion: −1.3 to +0.6 points at the three reachable rates, every interval including zero
+  ([reanalysis](results/test/posthoc-matched-reanalysis.md), done after the test run).
 - **Every quote it shows exists word for word in the source (0 of 6,020).** The judge's own quotes
   were already nearly always exact: about 1.5 per 1,000 changed content, and those were harmless
   rewordings in our sample (a pronoun replaced by the person's name, a dropped word). Verification
