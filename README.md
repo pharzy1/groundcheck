@@ -55,7 +55,7 @@ Cost per 1,000 checkable claims (Claude Haiku 5.5, both including $0.061 of spli
   were already nearly always exact: about 1.5 per 1,000 changed content, and those were harmless
   rewordings in our sample (a pronoun replaced by the person's name, a dropped word). Verification
   turns "almost always" into "always".
-- **Our original design, deterministic checks on numbers, names, anchors and pronouns, refused 46%
+- **Original design, deterministic checks on numbers, names, anchors and pronouns, refused 46%
   of correct claims on test.** On dev, none of the number, name, anchor or pronoun rules caught
   hallucinations more efficiently than raising a confidence threshold (per-rule table:
   `rules_on_top_of_b` and `rules_on_top_of_quoting_baseline` in
