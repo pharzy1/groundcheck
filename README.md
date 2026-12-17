@@ -43,7 +43,7 @@ Configuration, metrics and thresholds were fixed in TEST_PLAN.md before the run 
 Cost per 1,000 checkable claims (Claude Haiku 5.5, both including $0.061 of splitting): groundcheck $0.261, plain judge $0.205. Median latency per claim check (uncached API call): groundcheck 0.79 s, plain judge 0.57 s; splitting takes 2.49 s per answer (median). From `results/test/cost-latency.json`.
 <!-- results:end -->
 
-## What we found
+## What was found
 
 - **On held-out test, groundcheck ties a plain one-call LLM judge on finding hallucinations; it
   isn't more accurate.** At matched false-alarm rates, the difference in false-supported rate is
